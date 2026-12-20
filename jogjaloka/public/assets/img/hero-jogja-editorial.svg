@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">Ilustrasi peta editorial kawasan wisata Yogyakarta</title>
+  <desc id="desc">Ilustrasi grafis hangat bergaya majalah yang menampilkan garis peta Kota Yogyakarta, siluet atap joglo, Tugu, dan penanda lokasi UMKM terverifikasi.</desc>
+  <defs>
+    <pattern id="kawungSoft" width="48" height="48" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#6B4226" stroke-opacity="0.08" stroke-width="1">
+        <circle cx="24" cy="24" r="7"/>
+        <ellipse cx="24" cy="12" rx="5" ry="10"/>
+        <ellipse cx="24" cy="36" rx="5" ry="10"/>
+        <ellipse cx="12" cy="24" rx="10" ry="5"/>
+        <ellipse cx="36" cy="24" rx="10" ry="5"/>
+      </g>
+    </pattern>
+  </defs>
+
+  <!-- Kertas dasar krem hangat -->
+  <rect width="800" height="600" fill="#F1E8D8"/>
+  <rect width="800" height="600" fill="url(#kawungSoft)"/>
+
+  <!-- Lingkaran aksen matahari sore -->
+  <circle cx="585" cy="145" r="95" fill="#E8D5B7"/>
+  <circle cx="585" cy="145" r="68" fill="#DFC39B" opacity="0.65"/>
+
+  <!-- Garis jaringan jalan / sumbu filosofis -->
+  <g stroke="#FAF5EC" stroke-width="10" fill="none" stroke-linecap="round">
+    <path d="M400 0 L400 600"/>
+    <path d="M110 210 Q320 190 700 230"/>
+    <path d="M90 365 Q410 345 730 390"/>
+    <path d="M210 110 L265 520"/>
+    <path d="M600 180 L555 540"/>
+  </g>
+  <g stroke="#B8862B" stroke-opacity="0.45" stroke-width="2" fill="none" stroke-dasharray="6 8">
+    <path d="M400 20 L400 580"/>
+    <path d="M110 210 Q320 190 700 230"/>
+    <path d="M90 365 Q410 345 730 390"/>
+  </g>
+
+  <!-- Blok kawasan lembut -->
+  <rect x="292" y="232" width="88" height="106" rx="4" fill="#E6D9C3" stroke="#C7B59A"/>
+  <rect x="422" y="246" width="110" height="84" rx="4" fill="#E6D9C3" stroke="#C7B59A"/>
+  <rect x="242" y="392" width="136" height="96" rx="4" fill="#E4D7C0" stroke="#C7B59A"/>
+  <rect x="426" y="405" width="118" height="72" rx="4" fill="#E4D7C0" stroke="#C7B59A"/>
+
+  <!-- Siluet Tugu Yogyakarta di tengah atas sumbu -->
+  <g transform="translate(400, 128)">
+    <polygon points="0,-46 5,-10 -5,-10" fill="#1F3A5F"/>
+    <rect x="-8" y="-10" width="16" height="36" fill="#1F3A5F"/>
+    <rect x="-14" y="26" width="28" height="10" fill="#6B4226"/>
+    <rect x="-20" y="36" width="40" height="8" fill="#6B4226"/>
+    <circle cx="0" cy="-50" r="4" fill="#B8862B"/>
+  </g>
+
+  <!-- Siluet atap joglo minimalis (kanan bawah) -->
+  <g transform="translate(615, 455)">
+    <polygon points="-64,28 0,-12 64,28" fill="#6B4226" opacity="0.22"/>
+    <polygon points="-32,8 0,-28 32,8" fill="#6B4226" opacity="0.32"/>
+    <rect x="-46" y="28" width="92" height="22" fill="#6B4226" opacity="0.18"/>
+  </g>
+
+  <!-- Pin lokasi kawasan wisata (marker editorial) -->
+  <!-- Malioboro -->
+  <g transform="translate(400, 268)">
+    <circle r="22" fill="#A3452A" opacity="0.14"/>
+    <path d="M0-24c-8.3 0-15 6.6-15 14.7C-15 1.3 0 18 0 18s15-16.7 15-27.3C15-17.4 8.3-24 0-24z" fill="#A3452A" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cy="-9" r="5" fill="#FAF5EC"/>
+  </g>
+  <!-- Taman Sari -->
+  <g transform="translate(278, 376)">
+    <circle r="18" fill="#1F3A5F" opacity="0.14"/>
+    <path d="M0-20c-7 0-12.5 5.5-12.5 12.2C-12.5 1 0 15 0 15s12.5-14 12.5-22.8C12.5-14.5 7-20 0-20z" fill="#1F3A5F" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cy="-7.5" r="4" fill="#FAF5EC"/>
+  </g>
+  <!-- Kotagede -->
+  <g transform="translate(570, 355)">
+    <circle r="18" fill="#2F6B4F" opacity="0.14"/>
+    <path d="M0-20c-7 0-12.5 5.5-12.5 12.2C-12.5 1 0 15 0 15s12.5-14 12.5-22.8C12.5-14.5 7-20 0-20z" fill="#2F6B4F" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cy="-7.5" r="4" fill="#FAF5EC"/>
+  </g>
+  <!-- Prawirotaman -->
+  <g transform="translate(465, 458)">
+    <path d="M0-18c-6.2 0-11 4.9-11 10.8C-11 0.8 0 13.5 0 13.5s11-12.7 11-20.7C11-13.1 6.2-18 0-18z" fill="#6B4226" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cy="-6.8" r="3.6" fill="#FAF5EC"/>
+  </g>
+
+  <!-- Label tipografi kawasan pada ilustrasi -->
+  <g font-family="Georgia, serif" font-size="18" fill="#2B1D14" font-weight="600">
+    <text x="424" y="264">Malioboro</text>
+    <text x="165" y="372">Taman Sari</text>
+    <text x="594" y="352">Kotagede</text>
+    <text x="342" y="476">Prawirotaman</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="12" letter-spacing="2" fill="#5C4A3D" font-weight="700">
+    <text x="36" y="46">KOTA YOGYAKARTA</text>
+    <text x="36" y="66" fill="#6B4226">7.7956° LS · 110.3695° BT</text>
+  </g>
+
+  <!-- Kompas sederhana kanan atas -->
+  <g transform="translate(728, 66)">
+    <circle r="26" fill="#FAF5EC" stroke="#B8862B" stroke-width="1.5"/>
+    <polygon points="0,-17 5,0 0,17 -5,0" fill="#1F3A5F"/>
+    <polygon points="0,-17 5,0 0,0" fill="#A3452A"/>
+    <text y="-21" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#2B1D14">U</text>
+  </g>
+
+  <!-- Bingkai dalam tipis -->
+  <rect x="18" y="18" width="764" height="564" rx="2" fill="none" stroke="#B8862B" stroke-opacity="0.55" stroke-width="1"/>
+</svg>

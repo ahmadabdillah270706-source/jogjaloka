@@ -1,0 +1,129 @@
+# JogjaLoka
+
+Sistem Pemetaan dan Promosi UMKM Terverifikasi berbasis web untuk kawasan wisata Kota Yogyakarta.
+Dikembangkan untuk **Dinas Perindustrian, Koperasi, Usaha Kecil dan Menengah Kota Yogyakarta** sebagai proyek mata kuliah **Pengembangan Aplikasi Berbasis Web (SIF302)**.
+
+---
+
+## Ringkasan Peran & Fitur
+
+- **Wisatawan (tanpa login):** mencari UMKM berdasarkan nama, kategori, kata kunci produk, kawasan wisata, dan jarak terdekat (*Geolocation*), melihat peta interaktif, halaman detail, dan tautan navigasi rute eksternal.
+- **Pelaku UMKM (login):** mendaftarkan usaha dengan pin lokasi di peta, mengatur jam operasional, dan mengelola produk miliknya sendiri.
+- **Admin Dinas (login):** memantau antrian verifikasi, menyaring status/kategori, serta menyetujui atau menolak pendaftaran (catatan wajib saat menolak).
+
+**Sengaja tidak dibuat:** pembayaran online, pemesanan, chat, rekomendasi AI, dan unggah video (opsional hanya kolom `video_url` berisi tautan).
+
+---
+
+## Stack Teknologi
+
+- **Front-end:** HTML5 semantik, CSS murni (tanpa Bootstrap/Tailwind), Vanilla JavaScript ES Modules (`<script type="module">`).
+- **Back-end:** PHP 8.x + PDO tipis (tanpa Composer/framework). Ekstensi yang dipakai: `pdo_mysql`, `mbstring`, `fileinfo`.
+- **Database:** MySQL / MariaDB XAMPP (`ENGINE=InnoDB`, `utf8mb4_unicode_ci`, tanpa `JSON`, tanpa `ST_Distance_Sphere`).
+- **Peta:** Leaflet + OpenStreetMap (file Leaflet disimpan lokal di `public/assets/vendor/leaflet/` tanpa CDN pada Tahap 3).
+
+---
+
+## Struktur Folder
+
+```text
+jogjaloka/
+├── .htaccess                  # Mengarahkan root ke public/
+├── .gitignore                 # Mengabaikan config.php & unggahan lokal
+├── README.md
+├── public/
+│   ├── index.html             # Beranda (eksplorasi & peta)
+│   ├── umkm.html              # Detail UMKM
+│   ├── masuk.html             # Login pelaku & admin
+│   ├── daftar.html            # Registrasi pelaku UMKM
+│   ├── 404.html               # Halaman galat 404
+│   ├── .htaccess              # RewriteBase /jogjaloka/public/, api/* -> api/index.php
+│   ├── dashboard/
+│   │   ├── umkm.html          # Dashboard pelaku UMKM
+│   │   └── admin.html         # Dashboard admin dinas
+│   ├── api/index.php          # Front controller API JSON
+│   ├── data/                  # Data mock JSON (Tahap 3)
+│   ├── uploads/               # Unggahan foto (eksekusi PHP dimatikan via .htaccess)
+│   └── assets/
+│       ├── css/               # main.css (@import saja), base/, layout/, components/, pages/
+│       ├── js/                # config.js, core/, datasource/, services/, components/, utils/, pages/
+│       ├── img/               # Ilustrasi & aset SVG lokal
+│       └── vendor/leaflet/    # Library Leaflet lokal (Tahap 3)
+├── app/                       # Ditutup dari akses browser (.htaccess: Require all denied)
+│   ├── config/                # config.example.php (salin ke config.php)
+│   ├── Core/
+│   ├── Controllers/
+│   └── Repositories/
+├── database/                  # Ditutup dari akses browser (.htaccess)
+│   └── migrations/
+├── docs/                      # Ditutup dari akses browser (.htaccess)
+└── tests/                     # Ditutup dari akses browser (.htaccess)
+```
+
+---
+
+## Pemasangan di XAMPP (Windows)
+
+1. Salin atau buat *directory junction* folder `jogjaloka/` ke:
+   ```text
+   C:\xampp\htdocs\jogjaloka\
+   ```
+   Contoh perintah PowerShell (*junction* agar perubahan di repo langsung terlihat di XAMPP):
+   ```powershell
+   New-Item -ItemType Junction -Path "C:\xampp\htdocs\jogjaloka" -Target "PATH\KE\PABW-JOGJALOKA\jogjaloka"
+   ```
+2. Buka **XAMPP Control Panel**, lalu klik **Start** pada **Apache** dan **MySQL**.
+3. Pastikan modul `mod_rewrite` aktif dan `AllowOverride All` berlaku untuk `htdocs` di `C:\xampp\apache\conf\httpd.conf` (umumnya sudah aktif bawaan XAMPP).
+4. Buka browser dan akses:
+   ```text
+   http://localhost/jogjaloka/public/
+   ```
+5. (Tahap 4+) Salin `app/config/config.example.php` menjadi `app/config/config.php`, lalu isi kata sandi database. File `config.php` diabaikan Git.
+
+---
+
+## Impor Database via phpMyAdmin (Tahap 2)
+
+1. Buka `http://localhost/phpmyadmin/`.
+2. Buat database baru bernama `jogjaloka` dengan *collation* `utf8mb4_unicode_ci`.
+3. Pilih database `jogjaloka` → tab **Import** → impor file berikut secara berurutan:
+   - `database/schema.sql`
+   - `database/seed.sql`
+   - `database/create_user.sql` *(opsional/direkomendasikan untuk membuat user `jogjaloka_app` dengan hak terbatas)*
+4. Setiap perubahan skema selanjutnya disimpan sebagai file bernomor di `database/migrations/` (mis. `002_nama_perubahan.sql`), **bukan** dari ekspor penuh phpMyAdmin.
+
+---
+
+## Pemeriksaan Sebelum Selesai
+
+1. Apache dan MySQL di XAMPP Control Panel berstatus **Running**.
+2. `mod_rewrite` aktif dan `AllowOverride All` untuk `htdocs`.
+3. Uji keamanan folder terproteksi:
+   - `http://localhost/jogjaloka/app/` harus menghasilkan **403 Forbidden**.
+   - `http://localhost/jogjaloka/database/schema.sql` harus menghasilkan **403 Forbidden**.
+4. Akun demo *(kredensial lengkap diisi pada Tahap 2)* — **wajib ganti kata sandi** sebelum deployment non-lokal.
+5. **Jika port 80 atau 3306 bentrok:**
+   - Port Apache (mis. `8080`): ubah `Listen 8080` di `httpd.conf`, sesuaikan `BASE_PATH` di `public/assets/js/config.js` bila path folder ikut berubah, lalu akses `http://localhost:8080/jogjaloka/public/`.
+   - Port MySQL (mis. `3307`): ubah `port=3307` di `C:\xampp\mysql\bin\my.ini`, lalu sesuaikan `'port' => 3307` di `app/config/config.php`.
+
+---
+
+## Asumsi & Catatan Desain
+
+- **Tema Editorial Elegant:** menggunakan palet krem `#FAF5EC`, terakota `#A3452A`, indigo `#1F3A5F`, sogan `#6B4226`, dan emas keraton `#B8862B` khusus untuk garis/ornamen dekoratif (bukan teks kecil). Seluruh pasangan teks/latar diverifikasi memenuhi kontras WCAG 2.2 AA (≥ 4,5:1).
+- **Mode gelap:** sengaja tidak diaktifkan otomatis via `prefers-color-scheme` agar tampilan utama selalu konsisten dengan identitas visual krem editorial pada saat demonstrasi. Preferensi `prefers-reduced-motion` dihormati penuh.
+- **Konfigurasi PHP XAMPP:** batas unggah foto 2 MB. Jika foto ditolak karena melebihi batas PHP, pastikan `upload_max_filesize` dan `post_max_size` di `C:\xampp\php\php.ini` bernilai minimal `4M` lalu mulai ulang Apache.
+- **Sesi PHP lokal:** `httponly = true`, `samesite = Lax`, dan `secure` hanya diaktifkan jika koneksi HTTPS tersedia karena XAMPP lokal menggunakan HTTP.
+- **Mode data:** saat ini `USE_MOCK = true` di `public/assets/js/config.js`.
+
+---
+
+## Status Tahapan
+
+- [x] **Tahap 1 — Fondasi:** struktur folder, token desain, reset, tipografi, header/footer, `config.js`, `.htaccess` keamanan, `README.md`, dan beranda statis bertema.
+- [ ] **Tahap 2 — Database & seed**
+- [ ] **Tahap 3 — Mode mock (F-01 s.d. F-04 dengan Leaflet lokal)**
+- [ ] **Tahap 4 — API PHP (endpoint publik)**
+- [ ] **Tahap 5 — Auth & dashboard pelaku UMKM**
+- [ ] **Tahap 6 — Dashboard admin dinas**
+- [ ] **Tahap 7 — Pemolesan, audit aksesibilitas & checklist uji expo**

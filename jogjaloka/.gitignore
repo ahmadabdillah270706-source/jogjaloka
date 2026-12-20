@@ -1,0 +1,15 @@
+# Konfigurasi lokal (mengandung kredensial DB)
+app/config/config.php
+
+# File unggahan pengguna (pertahankan .htaccess dan .gitkeep)
+public/uploads/*
+!public/uploads/.htaccess
+!public/uploads/.gitkeep
+
+# Berkas sistem & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

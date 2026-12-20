@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JogjaLoka — Peta &amp; Promosi UMKM Terverifikasi Kota Yogyakarta</title>
+  <meta name="description" content="Temukan UMKM kuliner, batik, kerajinan, dan oleh-oleh terverifikasi di kawasan wisata Kota Yogyakarta secara mudah dan terpercaya.">
+
+  <!-- Google Fonts dengan fallback sistem yang tetap rapi bila luring -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="./index.html" aria-label="Beranda JogjaLoka">
+        <img class="brand__mark" src="./assets/img/logo-jogjaloka.svg" alt="" width="38" height="38">
+        <span class="brand__text">
+          <span class="brand__name">JogjaLoka</span>
+          <span class="brand__tagline">UMKM Terverifikasi</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="navigasi-utama"
+        aria-label="Buka atau tutup menu navigasi"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <nav class="site-nav" id="navigasi-utama" data-site-nav aria-label="Navigasi utama">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="./index.html" aria-current="page">Beranda</a></li>
+          <li><a class="site-nav__link" href="#jelajah-umkm">Jelajah Peta</a></li>
+          <li><a class="site-nav__link" href="#kawasan-wisata">Kawasan</a></li>
+          <li><a class="site-nav__link" href="#tentang-verifikasi">Verifikasi</a></li>
+        </ul>
+        <div class="site-nav__actions">
+          <a class="btn btn--secondary btn--sm" href="./masuk.html">Masuk</a>
+          <a class="btn btn--primary btn--sm" href="./daftar.html">Daftarkan Usaha</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <!-- Hero editorial asimetris -->
+    <section class="hero" aria-labelledby="judul-hero">
+      <div class="hero__pattern kawung-pattern" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow eyebrow--accent">
+            <span>Edisi Kota Yogyakarta</span>
+            <span aria-hidden="true">·</span>
+            <span>Dinas Perindagkop UKM</span>
+          </p>
+          <h1 class="hero__title" id="judul-hero">
+            Menemukan <em>karya lokal</em> di setiap sudut wisata Jogja
+          </h1>
+          <p class="hero__lead">
+            Peta terpadu dan katalog kurasi UMKM terverifikasi di sekitar Malioboro,
+            Taman Sari, Prawirotaman, Kotagede, hingga Alun-alun Kidul — agar wisatawan
+            mudah berkunjung langsung ke pelaku usaha tepercaya.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#jelajah-umkm">Jelajahi UMKM</a>
+            <a class="btn btn--secondary btn--lg" href="./daftar.html">Ajukan Verifikasi Usaha</a>
+          </div>
+          <dl class="hero__stats" aria-label="Ringkasan data contoh">
+            <div class="hero-stat">
+              <dt class="hero-stat__label">Kawasan wisata utama</dt>
+              <dd class="hero-stat__value num-tabular">5</dd>
+            </div>
+            <div class="hero-stat">
+              <dt class="hero-stat__label">Kategori usaha lokal</dt>
+              <dd class="hero-stat__value num-tabular">6+</dd>
+            </div>
+            <div class="hero-stat">
+              <dt class="hero-stat__label">Kurasi oleh dinas</dt>
+              <dd class="hero-stat__value">100%</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-figure__frame">
+            <img
+              src="./assets/img/hero-jogja-editorial.svg"
+              alt="Ilustrasi peta editorial kawasan wisata Kota Yogyakarta yang menandai Malioboro, Taman Sari, Kotagede, dan Prawirotaman"
+              width="800"
+              height="600"
+            >
+          </div>
+          <figcaption class="hero-figure__caption">
+            <span class="map-figure__fig-label">Figur 01</span>
+            <span>Ilustrasi sumbu kawasan wisata prioritas Kota Yogyakarta</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Bagian pencarian, daftar UMKM & peta (pratinjau statis Tahap 1) -->
+    <section class="section" id="jelajah-umkm" aria-labelledby="judul-jelajah">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Direktori Terkurasi</p>
+          <div class="section-header__meta">
+            <h2 id="judul-jelajah">Cari UMKM &amp; telusuri lokasinya</h2>
+            <p class="text-small text-muted">Menampilkan 3 pratinjau editorial (Tahap 1 — fondasi statis)</p>
+          </div>
+        </header>
+
+        <div class="explorer-toolbar">
+          <form class="search-panel" id="home-search-form" role="search" aria-label="Pencarian UMKM Yogyakarta">
+            <div class="search-bar">
+              <div class="search-bar__field">
+                <label class="sr-only" for="search-query">Cari nama usaha atau produk</label>
+                <input
+                  id="search-query"
+                  class="search-bar__input"
+                  type="search"
+                  name="q"
+                  placeholder="Cari gudeg, batik tulis, perak Kotagede, atau nama usaha…"
+                  autocomplete="off"
+                >
+              </div>
+              <button type="submit" class="btn btn--primary">Cari UMKM</button>
+            </div>
+
+            <div class="filter-bar">
+              <div class="filter-bar__controls">
+                <div class="filter-group">
+                  <label class="filter-group__label" for="filter-category">Kategori</label>
+                  <select id="filter-category" class="filter-select" name="category">
+                    <option value="">Semua kategori</option>
+                    <option value="kuliner">Kuliner</option>
+                    <option value="kerajinan">Kerajinan</option>
+                    <option value="fashion-batik">Fashion / Batik</option>
+                    <option value="oleh-oleh">Oleh-oleh</option>
+                    <option value="jasa">Jasa</option>
+                    <option value="minuman">Minuman</option>
+                  </select>
+                </div>
+
+                <div class="filter-group">
+                  <label class="filter-group__label" for="filter-area">Kawasan Wisata</label>
+                  <select id="filter-area" class="filter-select" name="area">
+                    <option value="">Semua kawasan</option>
+                    <option value="malioboro">Malioboro</option>
+                    <option value="taman-sari">Taman Sari</option>
+                    <option value="prawirotaman">Prawirotaman</option>
+                    <option value="kotagede">Kotagede</option>
+                    <option value="alun-alun-kidul">Alun-alun Kidul</option>
+                  </select>
+                </div>
+
+                <div class="filter-actions">
+                  <button type="button" class="btn btn--outline-primary" id="btn-nearby">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3"/>
+                      <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+                      <circle cx="12" cy="12" r="7"/>
+                    </svg>
+                    <span>Dekat saya</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="chip-row" role="group" aria-label="Filter cepat kategori">
+                <button type="button" class="chip" aria-pressed="true">Semua</button>
+                <button type="button" class="chip" aria-pressed="false">Kuliner</button>
+                <button type="button" class="chip" aria-pressed="false">Fashion / Batik</button>
+                <button type="button" class="chip" aria-pressed="false">Kerajinan</button>
+                <button type="button" class="chip" aria-pressed="false">Oleh-oleh</button>
+                <button type="button" class="chip" aria-pressed="false">Minuman</button>
+              </div>
+            </div>
+          </form>
+
+          <p class="state-box state-box--info" id="search-status" role="status" aria-live="polite" hidden></p>
+        </div>
+
+        <div class="explorer-layout">
+          <!-- Daftar kartu contoh (alternatif daftar teks yang aksesibel untuk peta) -->
+          <div class="explorer-list" aria-label="Daftar UMKM terverifikasi">
+            <article class="umkm-card">
+              <div class="umkm-card__media">
+                <img
+                  class="umkm-card__img"
+                  src="./assets/img/card-kuliner.svg"
+                  alt="Ilustrasi kategori kuliner khas Yogyakarta untuk Pawon Gudeg Wijilan"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                >
+              </div>
+              <div class="umkm-card__body">
+                <div class="umkm-card__meta-top">
+                  <span class="badge badge--category">Kuliner</span>
+                  <span class="badge badge--verified">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                      <path d="M5 13l4 4L19 7"/>
+                    </svg>
+                    Terverifikasi
+                  </span>
+                </div>
+                <h3 class="umkm-card__title"><a href="./umkm.html?id=1">Pawon Gudeg Wijilan</a></h3>
+                <p class="umkm-card__area">Kawasan Alun-alun Kidul · Buka 07.00–21.00 WIB</p>
+                <p class="umkm-card__desc">
+                  Gudeg kendil resep keluarga dengan sambal krecek dan ayam kampung ungkep gula kelapa.
+                </p>
+                <div class="umkm-card__footer">
+                  <span class="text-small text-muted num-tabular">Mulai Rp18.000</span>
+                  <a class="btn btn--secondary btn--sm" href="./umkm.html?id=1">Lihat detail</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="umkm-card">
+              <div class="umkm-card__media">
+                <img
+                  class="umkm-card__img"
+                  src="./assets/img/card-batik.svg"
+                  alt="Ilustrasi motif batik kawung indigo untuk Sanggar Batik Sogan"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                >
+              </div>
+              <div class="umkm-card__body">
+                <div class="umkm-card__meta-top">
+                  <span class="badge badge--category">Fashion / Batik</span>
+                  <span class="badge badge--verified">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                      <path d="M5 13l4 4L19 7"/>
+                    </svg>
+                    Terverifikasi
+                  </span>
+                </div>
+                <h3 class="umkm-card__title"><a href="./umkm.html?id=2">Sanggar Batik Sogan</a></h3>
+                <p class="umkm-card__area">Kawasan Taman Sari · Buka 09.00–17.00 WIB</p>
+                <p class="umkm-card__desc">
+                  Kain batik tulis dan cap pewarna alam dengan motif klasik kawung, parang, dan truntum.
+                </p>
+                <div class="umkm-card__footer">
+                  <span class="text-small text-muted num-tabular">Mulai Rp95.000</span>
+                  <a class="btn btn--secondary btn--sm" href="./umkm.html?id=2">Lihat detail</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="umkm-card">
+              <div class="umkm-card__media">
+                <img
+                  class="umkm-card__img"
+                  src="./assets/img/card-kerajinan.svg"
+                  alt="Ilustrasi ornamen kerajinan tangan perak untuk Kriya Perak Kemasan"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                >
+              </div>
+              <div class="umkm-card__body">
+                <div class="umkm-card__meta-top">
+                  <span class="badge badge--category">Kerajinan</span>
+                  <span class="badge badge--verified">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                      <path d="M5 13l4 4L19 7"/>
+                    </svg>
+                    Terverifikasi
+                  </span>
+                </div>
+                <h3 class="umkm-card__title"><a href="./umkm.html?id=3">Kriya Perak Kemasan</a></h3>
+                <p class="umkm-card__area">Kawasan Kotagede · Buka 08.30–17.30 WIB</p>
+                <p class="umkm-card__desc">
+                  Perhiasan perak filigri tempa tangan khas Kotagede, dibuat langsung oleh perajin lokal.
+                </p>
+                <div class="umkm-card__footer">
+                  <span class="text-small text-muted num-tabular">Mulai Rp120.000</span>
+                  <a class="btn btn--secondary btn--sm" href="./umkm.html?id=3">Lihat detail</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Bingkai peta interaktif bergaya figur majalah -->
+          <figure class="map-figure map-figure--sticky" aria-labelledby="keterangan-peta">
+            <div class="map-figure__canvas" role="region" aria-label="Area peta interaktif UMKM Kota Yogyakarta">
+              <div class="map-figure__placeholder">
+                <p class="eyebrow eyebrow--indigo">Peta Interaktif</p>
+                <h3>Leaflet + OpenStreetMap</h3>
+                <p class="text-small text-muted">
+                  Area ini akan memuat peta interaktif lokal (tanpa CDN) beserta marker
+                  yang sinkron dengan daftar UMKM pada Tahap 3. Seluruh informasi lokasi
+                  tetap dapat diakses melalui daftar teks di samping.
+                </p>
+                <a class="btn btn--outline-primary btn--sm" href="#kawasan-wisata">Lihat 5 kawasan wisata</a>
+              </div>
+            </div>
+            <figcaption class="map-figure__caption" id="keterangan-peta">
+              <span class="map-figure__fig-label">Figur 02 · Peta Sebaran</span>
+              <span>Koordinat pusat: Kota Yogyakarta (7,7956° LS · 110,3695° BT)</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kawasan wisata prioritas -->
+    <section class="section section--alt" id="kawasan-wisata" aria-labelledby="judul-kawasan">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Peta Kawasan</p>
+          <div class="section-header__meta">
+            <h2 id="judul-kawasan">Lima kawasan wisata prioritas</h2>
+            <p class="text-small text-muted">Pilih kawasan untuk menyaring direktori UMKM</p>
+          </div>
+        </header>
+
+        <div class="grid grid--areas">
+          <a class="area-card" href="#jelajah-umkm">
+            <span class="area-card__title">Malioboro</span>
+            <span class="area-card__sub">Oleh-oleh, kuliner, batik</span>
+          </a>
+          <a class="area-card" href="#jelajah-umkm">
+            <span class="area-card__title">Taman Sari</span>
+            <span class="area-card__sub">Sanggar batik &amp; kriya</span>
+          </a>
+          <a class="area-card" href="#jelajah-umkm">
+            <span class="area-card__title">Prawirotaman</span>
+            <span class="area-card__sub">Kopi, kuliner &amp; mode</span>
+          </a>
+          <a class="area-card" href="#jelajah-umkm">
+            <span class="area-card__title">Kotagede</span>
+            <span class="area-card__sub">Perak &amp; jajanan lawas</span>
+          </a>
+          <a class="area-card" href="#jelajah-umkm">
+            <span class="area-card__title">Alun-alun Kidul</span>
+            <span class="area-card__sub">Kuliner malam &amp; minuman</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang proses verifikasi dinas -->
+    <section class="section" id="tentang-verifikasi" aria-labelledby="judul-verifikasi">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Standar Kurasi</p>
+          <h2 id="judul-verifikasi">Mengapa label Terverifikasi penting</h2>
+        </header>
+
+        <div class="grid grid--cards grid--cards-3">
+          <article class="feature-card">
+            <span class="feature-card__index num-tabular" aria-hidden="true">01</span>
+            <h3>Pengajuan Mandiri Pelaku</h3>
+            <p class="text-small text-muted">
+              Pelaku usaha mendaftarkan profil lengkap, titik koordinat pada peta,
+              jam operasional, serta katalog produk dan harga rupiah secara terbuka.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__index num-tabular" aria-hidden="true">02</span>
+            <h3>Pemeriksaan Admin Dinas</h3>
+            <p class="text-small text-muted">
+              Setiap pengajuan masuk ke antrian verifikasi Dinas Perindagkop UKM
+              Kota Yogyakarta dan dicatat riwayat keputusannya.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__index num-tabular" aria-hidden="true">03</span>
+            <h3>Tampil ke Wisatawan</h3>
+            <p class="text-small text-muted">
+              Hanya usaha berstatus terverifikasi yang muncul di peta publik. Perubahan
+              nama atau lokasi otomatis memicu tinjauan ulang demi akurasi data.
+            </p>
+          </article>
+        </div>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="ornament-divider__mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l5 10-5 10-5-10 5-10z"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="cta-band">
+          <div>
+            <p class="eyebrow eyebrow--accent">Untuk Pelaku UMKM</p>
+            <h2>Usaha Anda berada di kawasan wisata Yogyakarta?</h2>
+            <p class="lead">
+              Daftarkan profil usaha secara gratis agar mudah ditemukan wisatawan melalui
+              pencarian kategori dan peta interaktif terpusat.
+            </p>
+          </div>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="./daftar.html">Daftarkan Usaha</a>
+            <a class="btn btn--secondary btn--lg" href="./masuk.html">Masuk Akun</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="./index.html" aria-label="JogjaLoka">
+            <img class="brand__mark" src="./assets/img/logo-jogjaloka.svg" alt="" width="34" height="34">
+            <span class="brand__text">
+              <span class="brand__name">JogjaLoka</span>
+              <span class="brand__tagline">Kota Yogyakarta</span>
+            </span>
+          </a>
+          <p class="site-footer__brand-desc">
+            Sistem Pemetaan dan Promosi UMKM Terverifikasi berbasis web untuk
+            kawasan wisata Kota Yogyakarta.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="site-footer__heading">Navigasi</h2>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="./index.html">Beranda</a></li>
+            <li><a class="site-footer__link" href="#jelajah-umkm">Jelajah Peta</a></li>
+            <li><a class="site-footer__link" href="#kawasan-wisata">Kawasan Wisata</a></li>
+            <li><a class="site-footer__link" href="./daftar.html">Daftar UMKM</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="site-footer__heading">Portal</h2>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="./masuk.html">Masuk Pelaku &amp; Admin</a></li>
+            <li><a class="site-footer__link" href="./dashboard/umkm.html">Dashboard Pelaku</a></li>
+            <li><a class="site-footer__link" href="./dashboard/admin.html">Dashboard Admin</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="site-footer__heading">Klien &amp; Kurator</h2>
+          <p class="site-footer__note">
+            Dinas Perindustrian, Koperasi, Usaha Kecil dan Menengah Kota Yogyakarta.
+            Proyek mata kuliah Pengembangan Aplikasi Berbasis Web (SIF302).
+          </p>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>&copy; <span data-current-year>2026</span> JogjaLoka · Kelompok 9 SIF302.</p>
+        <p>Seluruh data pada tahap fondasi bersifat contoh fiktif untuk demonstrasi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/js/pages/home.js"></script>
+</body>
+</html>

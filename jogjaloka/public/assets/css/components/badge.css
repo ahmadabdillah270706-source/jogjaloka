@@ -1,0 +1,52 @@
+/* Lencana status & kategori — tidak mengandalkan warna saja */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge--verified,
+.badge--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: rgba(47, 107, 79, 0.28);
+}
+
+.badge--pending,
+.badge--warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: rgba(138, 90, 0, 0.28);
+}
+
+.badge--rejected,
+.badge--error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  border-color: rgba(161, 43, 43, 0.28);
+}
+
+.badge--category {
+  background-color: var(--color-secondary-soft);
+  color: var(--color-secondary);
+  border-color: rgba(31, 58, 95, 0.18);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+}
+
+.badge--neutral {
+  background-color: var(--color-surface-warm);
+  color: var(--color-sogan);
+  border-color: var(--color-border);
+}

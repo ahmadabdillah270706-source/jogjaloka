@@ -1,0 +1,120 @@
+/*
+ * JogjaLoka Design Tokens — "Editorial Elegant"
+ * Inspirasi visual: majalah budaya Yogyakarta (krem kertas, batik sogan, indigo, emas keraton).
+ *
+ * Catatan kontras WCAG 2.2 AA (telah diverifikasi):
+ * - #2B1D14 pada #FAF5EC = 15.01:1 | pada #F1E8D8 = 13.41:1 | pada #FFFFFF = 16.30:1
+ * - #5C4A3D pada #FAF5EC =  7.73:1 | pada #F1E8D8 =  6.90:1 | pada #FFFFFF =  8.39:1
+ * - #A3452A pada #FAF5EC =  5.62:1 | pada #F1E8D8 =  5.02:1 | putih di atas #A3452A = 6.10:1
+ * - #1F3A5F pada #FAF5EC = 10.57:1 | putih di atas #1F3A5F = 11.48:1
+ * - #6B4226 pada #FAF5EC =  7.95:1 | putih di atas #6B4226 = 8.63:1
+ * - #2F6B4F pada #FAF5EC =  5.79:1 | #8A5A00 pada #FAF5EC = 5.46:1 | #A12B2B pada #FAF5EC = 6.68:1
+ * - #B8862B (emas keraton) = 2.98:1 -> HANYA untuk ornamen/garis/ikon dekoratif, BUKAN teks kecil.
+ */
+
+:root {
+  /* Palet permukaan & teks */
+  --color-bg: #faf5ec;
+  --color-bg-alt: #f1e8d8;
+  --color-surface: #ffffff;
+  --color-surface-warm: #f7f0e4;
+
+  --color-text: #2b1d14;
+  --color-text-muted: #5c4a3d;
+  --color-text-inverse: #faf5ec;
+
+  /* Palet aksen kultural */
+  --color-primary: #a3452a;         /* Terakota */
+  --color-primary-hover: #87361f;
+  --color-primary-soft: #f5e5df;
+
+  --color-secondary: #1f3a5f;       /* Indigo */
+  --color-secondary-hover: #162b47;
+  --color-secondary-soft: #e6ecf3;
+
+  --color-sogan: #6b4226;           /* Cokelat sogan */
+  --color-gold: #b8862b;            /* Emas keraton (hanya dekoratif!) */
+
+  /* Garis & batas */
+  --color-border: #dfd3bf;
+  --color-border-strong: #c7b59a;
+  --color-hairline-gold: rgba(184, 134, 43, 0.52);
+  --color-hairline-sogan: rgba(107, 66, 38, 0.24);
+
+  /* Warna status (semua >= 4.5:1 terhadap latar terang terkait) */
+  --color-success: #2f6b4f;
+  --color-success-bg: #e8f1ec;
+  --color-warning: #8a5a00;
+  --color-warning-bg: #f8eed8;
+  --color-error: #a12b2b;
+  --color-error-bg: #f8e7e7;
+
+  /* Fokus keyboard (kontras tinggi, >= 3px) */
+  --color-focus: #1f3a5f;
+  --focus-ring: 3px solid var(--color-focus);
+  --focus-offset: 3px;
+
+  /* Tipografi */
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Skala tipografi modular (mobile-first, clamp fluid) */
+  --text-xs: 0.78rem;     /* ~13px - label kapital kecil */
+  --text-sm: 0.9rem;      /* ~15px - keterangan & metadata */
+  --text-base: 1.0625rem; /* 17px - teks isi utama */
+  --text-md: 1.125rem;    /* 18px - lead paragraf */
+  --text-lg: 1.3rem;      /* ~21px - subjudul kartu */
+  --text-xl: 1.6rem;      /* ~26px - h3 */
+  --text-2xl: clamp(1.75rem, 1.45rem + 1.2vw, 2.35rem); /* h2 */
+  --text-3xl: clamp(2.35rem, 1.85rem + 2.4vw, 3.65rem); /* h1 hero */
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.28;
+  --leading-body: 1.65;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-eyebrow: 0.14em;
+
+  --measure: 66ch;
+
+  /* Spasi (skala berbasis 4px / rem) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  /* Radius (kecil, editorial, bukan membulat berlebihan) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Bayangan sangat halus, bernuansa hangat cokelat sogan */
+  --shadow-xs: 0 1px 2px rgba(43, 29, 20, 0.05);
+  --shadow-sm: 0 4px 14px rgba(43, 29, 20, 0.06);
+  --shadow-md: 0 10px 28px rgba(43, 29, 20, 0.09);
+
+  /* Layout */
+  --container-max: 1220px;
+  --container-narrow: 760px;
+  --header-height: 76px;
+  --tap-min: 44px;
+
+  /* Transisi halus */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+
+  /* Z-index terkelola */
+  --z-base: 1;
+  --z-header: 20;
+  --z-overlay: 40;
+  --z-toast: 60;
+  --z-skip: 100;
+}

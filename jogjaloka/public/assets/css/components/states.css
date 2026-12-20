@@ -1,0 +1,50 @@
+/* Keadaan memuat, kosong, dan galat */
+
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.state-box--center {
+  align-items: center;
+  text-align: center;
+}
+
+.state-box--error {
+  border-color: rgba(161, 43, 43, 0.35);
+  background-color: var(--color-error-bg);
+}
+
+.state-box--info {
+  border-left: 4px solid var(--color-secondary);
+  background-color: var(--color-secondary-soft);
+}
+
+.state-box__title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--color-text);
+}
+
+.state-box__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  max-width: 52ch;
+}
+
+.skeleton {
+  background-color: var(--color-bg-alt);
+  border-radius: var(--radius-xs);
+  animation: jl-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes jl-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}

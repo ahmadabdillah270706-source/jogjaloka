@@ -1,0 +1,15 @@
+# Arahkan seluruh akses root jogjaloka/ ke folder public/
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /jogjaloka/
+
+    # Biarkan akses langsung ke folder public/ tetap berjalan
+    RewriteCond %{REQUEST_URI} !^/jogjaloka/public/
+    RewriteRule ^(.*)$ public/$1 [L,R=302]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    RedirectMatch 302 ^/jogjaloka/?$ /jogjaloka/public/
+</IfModule>

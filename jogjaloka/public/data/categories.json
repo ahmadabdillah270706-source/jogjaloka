@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "name": "Kuliner",
+        "slug": "kuliner"
+    },
+    {
+        "id": 2,
+        "name": "Kerajinan",
+        "slug": "kerajinan"
+    },
+    {
+        "id": 3,
+        "name": "Fashion / Batik",
+        "slug": "fashion-batik"
+    },
+    {
+        "id": 4,
+        "name": "Oleh-oleh",
+        "slug": "oleh-oleh"
+    },
+    {
+        "id": 5,
+        "name": "Jasa",
+        "slug": "jasa"
+    },
+    {
+        "id": 6,
+        "name": "Minuman",
+        "slug": "minuman"
+    }
+]

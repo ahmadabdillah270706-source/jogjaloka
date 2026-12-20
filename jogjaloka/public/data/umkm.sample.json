@@ -1,0 +1,1398 @@
+[
+    {
+        "id": 1,
+        "category_id": 1,
+        "category_name": "Kuliner",
+        "category_slug": "kuliner",
+        "area_id": 5,
+        "area_name": "Alun-alun Kidul",
+        "area_slug": "alun-alun-kidul",
+        "name": "Pawon Gudeg Wijilan",
+        "slug": "pawon-gudeg-wijilan",
+        "description": "Gudeg kendil resep keluarga tiga generasi yang dimasak perlahan menggunakan kayu bakar, disajikan hangat bersama sambal krecek pedas manis, areh kental, dan ayam kampung ungkep gula kelapa.",
+        "address": "Jl. Wijilan No. 28, Panembahan, Kraton, Kota Yogyakarta",
+        "latitude": -7.80495,
+        "longitude": 110.36662,
+        "phone": "081227100101",
+        "video_url": null,
+        "status": "verified",
+        "cover_photo": "assets/img/card-kuliner.svg",
+        "cover_alt": "Ilustrasi kuliner khas untuk Pawon Gudeg Wijilan",
+        "min_price": 18000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "07:00",
+                "close_time": "21:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "07:00",
+                "close_time": "21:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "07:00",
+                "close_time": "21:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "07:00",
+                "close_time": "21:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "07:00",
+                "close_time": "21:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "07:00",
+                "close_time": "21:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "07:00",
+                "close_time": "21:30",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 1,
+                "name": "Nasi Gudeg Telur Krecek",
+                "description": "Porsi nasi hangat, gudeg nangka muda, telur pindang, areh, dan sambal krecek.",
+                "price": 18000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 2,
+                "name": "Nasi Gudeg Ayam Suwir",
+                "description": "Gudeg komplet dengan suwiran ayam kampung ungkep bumbu manis gurih.",
+                "price": 26000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 3,
+                "name": "Paket Kendil Keluarga (4 Porsi)",
+                "description": "Kemasan kendil tanah liat tahan hingga 24 jam, cocok untuk oleh-oleh.",
+                "price": 115000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 1,
+                "file_path": "assets/img/card-kuliner.svg",
+                "alt_text": "Ilustrasi kuliner khas untuk Pawon Gudeg Wijilan",
+                "is_cover": true
+            },
+            {
+                "id": 2,
+                "file_path": "assets/img/hero-jogja-editorial.svg",
+                "alt_text": "Peta sumbu wisata sekitar Wijilan dan Alun-alun Kidul",
+                "is_cover": false
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "category_id": 3,
+        "category_name": "Fashion / Batik",
+        "category_slug": "fashion-batik",
+        "area_id": 2,
+        "area_name": "Taman Sari",
+        "area_slug": "taman-sari",
+        "name": "Sanggar Batik Sogan",
+        "slug": "sanggar-batik-sogan",
+        "description": "Studio batik tulis dan cap pewarna alam yang mempertahankan motif klasik kawung, parang, dan truntum. Pengunjung dapat melihat langsung proses pencantingan dan pewarnaan indigo.",
+        "address": "Jl. Taman No. 14, Patehan, Kraton, Kota Yogyakarta",
+        "latitude": -7.80965,
+        "longitude": 110.35998,
+        "phone": "081227100102",
+        "video_url": null,
+        "status": "verified",
+        "cover_photo": "assets/img/card-batik.svg",
+        "cover_alt": "Ilustrasi motif batik kawung untuk Sanggar Batik Sogan",
+        "min_price": 95000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": null,
+                "close_time": null,
+                "is_closed": true
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "09:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "09:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "09:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "09:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "09:00",
+                "close_time": "17:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "09:00",
+                "close_time": "16:00",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 4,
+                "name": "Selendang Batik Cap Kawung",
+                "description": "Katun primisima pewarna alam ukuran 55 x 200 cm.",
+                "price": 95000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 5,
+                "name": "Kain Batik Tulis Sogan Parang",
+                "description": "Batik tulis asli ukuran 240 x 115 cm dengan pewarna kulit mahoni dan tingi.",
+                "price": 385000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 6,
+                "name": "Kelas Singkat Mencanting (2 Jam)",
+                "description": "Termasuk kain sapu tangan, canting, dan panduan langsung perajin.",
+                "price": 120000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 3,
+                "file_path": "assets/img/card-batik.svg",
+                "alt_text": "Ilustrasi motif batik kawung untuk Sanggar Batik Sogan",
+                "is_cover": true
+            },
+            {
+                "id": 4,
+                "file_path": "assets/img/hero-jogja-editorial.svg",
+                "alt_text": "Ilustrasi kawasan wisata Taman Sari",
+                "is_cover": false
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "category_id": 2,
+        "category_name": "Kerajinan",
+        "category_slug": "kerajinan",
+        "area_id": 4,
+        "area_name": "Kotagede",
+        "area_slug": "kotagede",
+        "name": "Kriya Perak Kemasan",
+        "slug": "kriya-perak-kemasan",
+        "description": "Bengkel perhiasan perak filigri tempa tangan khas Kotagede. Menghasilkan bros, cincin, liontin, dan miniatur dokar dengan pengerjaan detail oleh perajin berpengalaman.",
+        "address": "Jl. Kemasan No. 41, Prenggan, Kotagede, Kota Yogyakarta",
+        "latitude": -7.82788,
+        "longitude": 110.39912,
+        "phone": "081227100103",
+        "video_url": null,
+        "status": "verified",
+        "cover_photo": "assets/img/card-kerajinan.svg",
+        "cover_alt": "Ilustrasi kerajinan perak untuk Kriya Perak Kemasan",
+        "min_price": 120000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "08:30",
+                "close_time": "17:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "08:30",
+                "close_time": "17:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "08:30",
+                "close_time": "17:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "08:30",
+                "close_time": "17:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "08:30",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "08:30",
+                "close_time": "18:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "09:00",
+                "close_time": "16:30",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 7,
+                "name": "Cincin Perak Filigri Daun",
+                "description": "Perak 925 tempa tangan motif sulur daun khas Kotagede.",
+                "price": 120000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 8,
+                "name": "Bros Perak Motif Gunungan",
+                "description": "Aksesori kebaya dan selendang dengan detail ukir halus.",
+                "price": 185000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 9,
+                "name": "Miniatur Andong Perak Berlapis",
+                "description": "Cendera mata eksklusif dalam kotak kaca beludru.",
+                "price": 450000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 5,
+                "file_path": "assets/img/card-kerajinan.svg",
+                "alt_text": "Ilustrasi kerajinan perak untuk Kriya Perak Kemasan",
+                "is_cover": true
+            },
+            {
+                "id": 6,
+                "file_path": "assets/img/hero-jogja-editorial.svg",
+                "alt_text": "Ilustrasi kawasan bersejarah Kotagede",
+                "is_cover": false
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "category_id": 4,
+        "category_name": "Oleh-oleh",
+        "category_slug": "oleh-oleh",
+        "area_id": 1,
+        "area_name": "Malioboro",
+        "area_slug": "malioboro",
+        "name": "Bakpia Lempuyangan Dapur Sari",
+        "slug": "bakpia-lempuyangan-dapur-sari",
+        "description": "Bakpia panggang berkulit lembut tanpa bahan pengawet dengan isian kacang hijau kupas, kumbu hitam, keju panggang, dan pandan wangi. Diproduksi segar setiap pagi dekat jalur Malioboro.",
+        "address": "Jl. Mataram No. 52, Suryatmajan, Danurejan, Kota Yogyakarta",
+        "latitude": -7.79184,
+        "longitude": 110.36795,
+        "phone": "081227100104",
+        "video_url": null,
+        "status": "verified",
+        "cover_photo": "assets/img/card-oleh-oleh.svg",
+        "cover_alt": "Ilustrasi kotak oleh-oleh Bakpia Lempuyangan Dapur Sari",
+        "min_price": 38000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "07:30",
+                "close_time": "20:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "07:30",
+                "close_time": "20:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "07:30",
+                "close_time": "20:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "07:30",
+                "close_time": "20:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "07:30",
+                "close_time": "20:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "07:00",
+                "close_time": "21:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "07:00",
+                "close_time": "21:00",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 10,
+                "name": "Bakpia Kacang Hijau (Isi 15)",
+                "description": "Kulit tipis lembut dengan isian kacang hijau kupas halus.",
+                "price": 38000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 11,
+                "name": "Bakpia Kumbu Hitam (Isi 15)",
+                "description": "Cita rasa legit kacang hitam panggang khas resep lama.",
+                "price": 40000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 12,
+                "name": "Bakpia Keju Panggang (Isi 15)",
+                "description": "Perpaduan manis gurih keju cheddar dalam balutan kulit hangat.",
+                "price": 45000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 7,
+                "file_path": "assets/img/card-oleh-oleh.svg",
+                "alt_text": "Ilustrasi kotak oleh-oleh Bakpia Lempuyangan Dapur Sari",
+                "is_cover": true
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "category_id": 6,
+        "category_name": "Minuman",
+        "category_slug": "minuman",
+        "area_id": 3,
+        "area_name": "Prawirotaman",
+        "area_slug": "prawirotaman",
+        "name": "Kopi Arang Tugu & Prawiro",
+        "slug": "kopi-arang-tugu-prawiro",
+        "description": "Kedai kopi santai bergaya rumah lawas yang memadukan seduhan biji kopi nusantara, kopi joss arang panas, serta teh rempah khas Jawa untuk menemani sore di kawasan Prawirotaman.",
+        "address": "Jl. Prawirotaman No. 22, Brontokusuman, Mergangsan, Kota Yogyakarta",
+        "latitude": -7.81862,
+        "longitude": 110.37145,
+        "phone": "081227100105",
+        "video_url": null,
+        "status": "verified",
+        "cover_photo": "assets/img/card-minuman.svg",
+        "cover_alt": "Ilustrasi cangkir kopi hangat untuk Kopi Arang Tugu & Prawiro",
+        "min_price": 12000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "15:00",
+                "close_time": "23:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "15:00",
+                "close_time": "23:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "15:00",
+                "close_time": "23:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "15:00",
+                "close_time": "23:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "15:00",
+                "close_time": "23:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "14:00",
+                "close_time": "23:59",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "14:00",
+                "close_time": "23:00",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 13,
+                "name": "Kopi Joss Arang Panas",
+                "description": "Kopi tubruk hitam dengan bara arang kayu jati hangat khas Jogja.",
+                "price": 12000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 14,
+                "name": "Es Kopi Susu Gula Aren",
+                "description": "Espresso house blend dengan susu segar dan gula kelapa lokal.",
+                "price": 22000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 15,
+                "name": "Biji Kopi Nusantara 200g",
+                "description": "Sangrai medium-dark siap seduh untuk dibawa pulang.",
+                "price": 65000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 8,
+                "file_path": "assets/img/card-minuman.svg",
+                "alt_text": "Ilustrasi cangkir kopi hangat untuk Kopi Arang Tugu & Prawiro",
+                "is_cover": true
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "category_id": 1,
+        "category_name": "Kuliner",
+        "category_slug": "kuliner",
+        "area_id": 5,
+        "area_name": "Alun-alun Kidul",
+        "area_slug": "alun-alun-kidul",
+        "name": "Warung Brongkos Alkid",
+        "slug": "warung-brongkos-alkid",
+        "description": "Warung makan tradisional di sisi selatan Kraton yang menyajikan nasi brongkos kluwek gurih, tahu bacem, dan oseng tempe pedas dengan porsi hangat untuk santap malam keluarga.",
+        "address": "Jl. Alun-Alun Selatan No. 9, Patehan, Kraton, Kota Yogyakarta",
+        "latitude": -7.81242,
+        "longitude": 110.36385,
+        "phone": "081227100106",
+        "video_url": null,
+        "status": "verified",
+        "cover_photo": "assets/img/card-kuliner.svg",
+        "cover_alt": "Ilustrasi hidangan tradisional Warung Brongkos Alkid",
+        "min_price": 14000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "10:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": null,
+                "close_time": null,
+                "is_closed": true
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "10:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "10:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "10:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "10:00",
+                "close_time": "22:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "10:00",
+                "close_time": "22:30",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 16,
+                "name": "Nasi Brongkos Telur & Tahu",
+                "description": "Kuah kluwek rempah gurih dengan kacang tolo, tahu, dan telur pindang.",
+                "price": 20000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 17,
+                "name": "Nasi Brongkos Koyor Sapi",
+                "description": "Brongkos klasik dengan potongan koyor sapi empuk bumbu pedas.",
+                "price": 30000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 18,
+                "name": "Tahu & Tempe Bacem (Porsi 4)",
+                "description": "Dimasak dengan air kelapa, ketumbar, dan gula jawa.",
+                "price": 14000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 9,
+                "file_path": "assets/img/card-kuliner.svg",
+                "alt_text": "Ilustrasi hidangan tradisional Warung Brongkos Alkid",
+                "is_cover": true
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "category_id": 3,
+        "category_name": "Fashion / Batik",
+        "category_slug": "fashion-batik",
+        "area_id": 2,
+        "area_name": "Taman Sari",
+        "area_slug": "taman-sari",
+        "name": "Batik Cap Indigo Tamansari",
+        "slug": "batik-cap-indigo-tamansari",
+        "description": "Koleksi busana siap pakai berbahan katun prima dan linen dengan motif batik cap modern bernuansa biru indigo serta sogan cokelat yang ringan dipakai berwisata.",
+        "address": "Jl. Ngasem No. 19, Kadipaten, Kraton, Kota Yogyakarta",
+        "latitude": -7.80845,
+        "longitude": 110.35872,
+        "phone": "081227100107",
+        "video_url": null,
+        "status": "verified",
+        "cover_photo": "assets/img/card-batik.svg",
+        "cover_alt": "Ilustrasi motif indigo untuk Batik Cap Indigo Tamansari",
+        "min_price": 68000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "09:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "09:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "09:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "09:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "09:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "09:00",
+                "close_time": "18:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "09:00",
+                "close_time": "17:00",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 19,
+                "name": "Kemeja Batik Indigo Pendek",
+                "description": "Katun ringan motif geometris modern untuk pria.",
+                "price": 175000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 20,
+                "name": "Tunik Linen Cap Truntum",
+                "description": "Potongan santai bernuansa biru tua dan krem hangat.",
+                "price": 235000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 21,
+                "name": "Tote Bag Kanvas Batik",
+                "description": "Tas belanja harian dengan aksen saku kain batik cap.",
+                "price": 68000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 10,
+                "file_path": "assets/img/card-batik.svg",
+                "alt_text": "Ilustrasi motif indigo untuk Batik Cap Indigo Tamansari",
+                "is_cover": true
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "category_id": 6,
+        "category_name": "Minuman",
+        "category_slug": "minuman",
+        "area_id": 4,
+        "area_name": "Kotagede",
+        "area_slug": "kotagede",
+        "name": "Wedang Uwuh Mbok Marni",
+        "slug": "wedang-uwuh-mbok-marni",
+        "description": "Racikan minuman hangat tradisional dari serutan kayu secang, jahe emprit bakar, cengkeh, kapulaga, dan gula batu asli. Tersedia dalam sajian gelas hangat maupun paket seduh oleh-oleh.",
+        "address": "Jl. Mondorakan No. 63, Prenggan, Kotagede, Kota Yogyakarta",
+        "latitude": -7.82942,
+        "longitude": 110.39745,
+        "phone": "081227100108",
+        "video_url": null,
+        "status": "verified",
+        "cover_photo": "assets/img/card-minuman.svg",
+        "cover_alt": "Ilustrasi wedang rempah hangat Mbok Marni",
+        "min_price": 10000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "08:00",
+                "close_time": "19:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "08:00",
+                "close_time": "19:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "08:00",
+                "close_time": "19:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "08:00",
+                "close_time": "19:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "08:00",
+                "close_time": "19:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "08:00",
+                "close_time": "20:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "08:00",
+                "close_time": "20:00",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 22,
+                "name": "Wedang Uwuh Seduh Hangat",
+                "description": "Sajian rempah segar dengan gula batu di cangkir gerabah.",
+                "price": 10000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 23,
+                "name": "Paket Wedang Uwuh Kering (Isi 10)",
+                "description": "Kemasan kertas kraft lengkap dengan gula batu siap seduh.",
+                "price": 35000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 24,
+                "name": "Sirup Jahe Secang 250ml",
+                "description": "Konsentrat rempah alami tanpa pemanis buatan.",
+                "price": 42000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 11,
+                "file_path": "assets/img/card-minuman.svg",
+                "alt_text": "Ilustrasi wedang rempah hangat Mbok Marni",
+                "is_cover": true
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "category_id": 2,
+        "category_name": "Kerajinan",
+        "category_slug": "kerajinan",
+        "area_id": 2,
+        "area_name": "Taman Sari",
+        "area_slug": "taman-sari",
+        "name": "Anyaman Bambu Njeron Beteng",
+        "slug": "anyaman-bambu-njeron-beteng",
+        "description": "Kerajinan anyaman bambu apus ramah lingkungan seperti tas jinjing, tudung saji, kap lampu meja, dan keranjang piknik dengan sentuhan finishing rotan yang rapi.",
+        "address": "Jl. Rotowijayan No. 11, Kadipaten, Kraton, Kota Yogyakarta",
+        "latitude": -7.80692,
+        "longitude": 110.36124,
+        "phone": "081227100109",
+        "video_url": null,
+        "status": "verified",
+        "cover_photo": "assets/img/card-kerajinan.svg",
+        "cover_alt": "Ilustrasi kerajinan tangan Anyaman Bambu Njeron Beteng",
+        "min_price": 75000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "08:30",
+                "close_time": "16:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "08:30",
+                "close_time": "16:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "08:30",
+                "close_time": "16:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "08:30",
+                "close_time": "16:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "08:30",
+                "close_time": "16:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "08:30",
+                "close_time": "16:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": null,
+                "close_time": null,
+                "is_closed": true
+            }
+        ],
+        "products": [
+            {
+                "id": 25,
+                "name": "Tas Jinjing Anyam Mini",
+                "description": "Anyaman bambu apus rapi dengan pegangan kulit sintetis.",
+                "price": 75000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 26,
+                "name": "Kap Lampu Meja Silinder",
+                "description": "Menghasilkan bayangan hangat untuk ruang tamu atau kamar.",
+                "price": 135000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 27,
+                "name": "Tudung Saji Rotan Bambu",
+                "description": "Diameter 45 cm, ringan dan kokoh dengan tepian anyam silang.",
+                "price": 95000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 12,
+                "file_path": "assets/img/card-kerajinan.svg",
+                "alt_text": "Ilustrasi kerajinan tangan Anyaman Bambu Njeron Beteng",
+                "is_cover": true
+            }
+        ]
+    },
+    {
+        "id": 10,
+        "category_id": 4,
+        "category_name": "Oleh-oleh",
+        "category_slug": "oleh-oleh",
+        "area_id": 4,
+        "area_name": "Kotagede",
+        "area_slug": "kotagede",
+        "name": "Yangko & Kipo Lawas Kotagede",
+        "slug": "yangko-kipo-lawas-kotagede",
+        "description": "Jajanan pasar legendaris khas Kotagede berbahan ketan pilihan. Kipo dipanggang di atas wajan tanah liat dengan isi enten-enten kelapa manis, berpadu tekstur kenyal yangko.",
+        "address": "Jl. Tegalgendu No. 18, Prenggan, Kotagede, Kota Yogyakarta",
+        "latitude": -7.83015,
+        "longitude": 110.39638,
+        "phone": "081227100110",
+        "video_url": null,
+        "status": "verified",
+        "cover_photo": "assets/img/card-oleh-oleh.svg",
+        "cover_alt": "Ilustrasi jajanan khas Yangko & Kipo Lawas Kotagede",
+        "min_price": 18000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "07:00",
+                "close_time": "18:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "07:00",
+                "close_time": "18:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "07:00",
+                "close_time": "18:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "07:00",
+                "close_time": "18:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "07:00",
+                "close_time": "18:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "07:00",
+                "close_time": "19:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "07:00",
+                "close_time": "19:00",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 28,
+                "name": "Kipo Panggang Kotagede (Isi 10)",
+                "description": "Dibungkus daun pisang, isi enten-enten kelapa gula jawa.",
+                "price": 18000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 29,
+                "name": "Yangko Aneka Rasa (Isi 20)",
+                "description": "Varian kacang tanah, pandan, cokelat, dan stroberi.",
+                "price": 28000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 30,
+                "name": "Paket Nostalgia Kotagede",
+                "description": "Kombinasi satu kotak yangko dan dua bungkus kipo segar.",
+                "price": 48000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 13,
+                "file_path": "assets/img/card-oleh-oleh.svg",
+                "alt_text": "Ilustrasi jajanan khas Yangko & Kipo Lawas Kotagede",
+                "is_cover": true
+            }
+        ]
+    },
+    {
+        "id": 11,
+        "category_id": 5,
+        "category_name": "Jasa",
+        "category_slug": "jasa",
+        "area_id": 1,
+        "area_name": "Malioboro",
+        "area_slug": "malioboro",
+        "name": "Pemandu Jelajah Malioboro",
+        "slug": "pemandu-jelajah-malioboro",
+        "description": "Layanan jalan kaki berpemandu mengenal sejarah sumbu filosofis, arsitektur Indis, lorong pasar tradisional, serta rekomendasi titik foto dan kuliner lokal di sekitar Malioboro.",
+        "address": "Jl. Malioboro No. 88 (Titik Kumpul Teras), Sosromenduran, Gedong Tengen, Kota Yogyakarta",
+        "latitude": -7.79318,
+        "longitude": 110.36592,
+        "phone": "081227100111",
+        "video_url": null,
+        "status": "verified",
+        "cover_photo": "assets/img/card-jasa.svg",
+        "cover_alt": "Ilustrasi kompas wisata Pemandu Jelajah Malioboro",
+        "min_price": 75000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "08:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "08:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "08:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "08:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "08:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "07:30",
+                "close_time": "18:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "07:30",
+                "close_time": "18:00",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 31,
+                "name": "Jalan Pagi Sumbu Filosofis (2 Jam)",
+                "description": "Rute Stasiun Tugu, Malioboro, hingga Pasar Beringharjo.",
+                "price": 75000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 32,
+                "name": "Jelajah Kuliner Senja (2,5 Jam)",
+                "description": "Panduan titik jajanan legendaris dengan cerita sejarah lokal.",
+                "price": 95000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 33,
+                "name": "Tur Privat Kelompok (maks. 6 orang)",
+                "description": "Jadwal fleksibel sesuai minat sejarah, foto, atau belanja.",
+                "price": 320000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 14,
+                "file_path": "assets/img/card-jasa.svg",
+                "alt_text": "Ilustrasi kompas wisata Pemandu Jelajah Malioboro",
+                "is_cover": true
+            }
+        ]
+    },
+    {
+        "id": 12,
+        "category_id": 1,
+        "category_name": "Kuliner",
+        "category_slug": "kuliner",
+        "area_id": 3,
+        "area_name": "Prawirotaman",
+        "area_slug": "prawirotaman",
+        "name": "Kedai Sate Klathak Pojok",
+        "slug": "kedai-sate-klathak-pojok",
+        "description": "Sate kambing muda tusuk jeruji besi berbumbu garam dan bawang putih yang dibakar di atas arang panas, disajikan bersama kuah gulai gurih hangat.",
+        "address": "Jl. Parangtritis No. 45, Brontokusuman, Mergangsan, Kota Yogyakarta",
+        "latitude": -7.81995,
+        "longitude": 110.36942,
+        "phone": "081227100112",
+        "video_url": null,
+        "status": "pending",
+        "cover_photo": "assets/img/card-kuliner.svg",
+        "cover_alt": "Ilustrasi kuliner Kedai Sate Klathak Pojok",
+        "min_price": 12000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "17:00",
+                "close_time": "23:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "17:00",
+                "close_time": "23:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "17:00",
+                "close_time": "23:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "17:00",
+                "close_time": "23:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "17:00",
+                "close_time": "23:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "17:00",
+                "close_time": "23:59",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "17:00",
+                "close_time": "23:00",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 34,
+                "name": "Sate Klathak (2 Tusuk)",
+                "description": "Disajikan bersama nasi putih hangat dan kuah gulai.",
+                "price": 32000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 35,
+                "name": "Tongseng Kambing Pedas",
+                "description": "Kuah rempah kol dan tomat segar dengan irisan cabai rawit.",
+                "price": 34000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 36,
+                "name": "Teh Poci Gula Batu",
+                "description": "Seduhan teh melati wangi dalam poci tanah liat.",
+                "price": 12000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 15,
+                "file_path": "assets/img/card-kuliner.svg",
+                "alt_text": "Ilustrasi kuliner Kedai Sate Klathak Pojok",
+                "is_cover": true
+            }
+        ]
+    },
+    {
+        "id": 13,
+        "category_id": 2,
+        "category_name": "Kerajinan",
+        "category_slug": "kerajinan",
+        "area_id": 5,
+        "area_name": "Alun-alun Kidul",
+        "area_slug": "alun-alun-kidul",
+        "name": "Studio Lukis Wayang Kertas",
+        "slug": "studio-lukis-wayang-kertas",
+        "description": "Karya miniatur tokoh wayang dan pembatas buku berbahan kertas daur ulang yang dilukis tangan dengan cat akrilik bernuansa sogan, merah terakota, dan emas.",
+        "address": "Jl. Gading No. 7, Patehan, Kraton, Kota Yogyakarta",
+        "latitude": -7.81365,
+        "longitude": 110.36218,
+        "phone": "081227100113",
+        "video_url": null,
+        "status": "pending",
+        "cover_photo": "assets/img/card-kerajinan.svg",
+        "cover_alt": "Ilustrasi seni lukis Studio Lukis Wayang Kertas",
+        "min_price": 25000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "10:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "10:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "10:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "10:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "10:00",
+                "close_time": "17:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "10:00",
+                "close_time": "18:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": null,
+                "close_time": null,
+                "is_closed": true
+            }
+        ],
+        "products": [
+            {
+                "id": 37,
+                "name": "Pembatas Buku Wayang",
+                "description": "Kertas daur ulang lukis tangan dengan rumbai benang katun.",
+                "price": 25000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 38,
+                "name": "Bingkai Mini Tokoh Punakawan",
+                "description": "Ukuran 20 x 25 cm siap pajang dengan bingkai kayu jati.",
+                "price": 110000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 39,
+                "name": "Kartu Pos Ilustrasi Jogja (Set 4)",
+                "description": "Cetakan kertas tekstur bernuansa sogan dan krem.",
+                "price": 35000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 16,
+                "file_path": "assets/img/card-kerajinan.svg",
+                "alt_text": "Ilustrasi seni lukis Studio Lukis Wayang Kertas",
+                "is_cover": true
+            }
+        ]
+    },
+    {
+        "id": 14,
+        "category_id": 4,
+        "category_name": "Oleh-oleh",
+        "category_slug": "oleh-oleh",
+        "area_id": 1,
+        "area_name": "Malioboro",
+        "area_slug": "malioboro",
+        "name": "Toko Oleh-oleh Nusantara Baru",
+        "slug": "toko-oleh-oleh-nusantara-baru",
+        "description": "Menjual aneka camilan kering, kaus wisata, dan gantungan kunci di kawasan pusat belanja Malioboro.",
+        "address": "Jl. Sosrowijayan No. 3, Gedong Tengen, Kota Yogyakarta",
+        "latitude": -7.79112,
+        "longitude": 110.36478,
+        "phone": "081227100114",
+        "video_url": null,
+        "status": "rejected",
+        "cover_photo": "assets/img/card-oleh-oleh.svg",
+        "cover_alt": "Ilustrasi kategori oleh-oleh Toko Oleh-oleh Nusantara Baru",
+        "min_price": 10000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "09:00",
+                "close_time": "21:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "09:00",
+                "close_time": "21:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "09:00",
+                "close_time": "21:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "09:00",
+                "close_time": "21:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "09:00",
+                "close_time": "21:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "09:00",
+                "close_time": "21:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "09:00",
+                "close_time": "21:30",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 40,
+                "name": "Keripik Pisang Cokelat 200g",
+                "description": "Keripik pisang renyah balut cokelat manis.",
+                "price": 22000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 41,
+                "name": "Gantungan Kunci Kayu",
+                "description": "Cendera mata kayu sablon sederhana.",
+                "price": 10000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": [
+            {
+                "id": 17,
+                "file_path": "assets/img/card-oleh-oleh.svg",
+                "alt_text": "Ilustrasi kategori oleh-oleh Toko Oleh-oleh Nusantara Baru",
+                "is_cover": true
+            }
+        ]
+    }
+]

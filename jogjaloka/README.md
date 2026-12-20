@@ -131,7 +131,7 @@ jogjaloka/
 
 - [x] **Tahap 1 — Fondasi:** struktur folder, token desain, reset, tipografi, header/footer, `config.js`, `.htaccess` keamanan, `README.md`, dan beranda statis bertema.
 - [x] **Tahap 2 — Database & seed:** `schema.sql` (3NF, kompatibel MariaDB/MySQL), `seed.sql` (2 role, 6 kategori, 5 kawasan, 4 akun, 14 UMKM, 98 jam operasional, 41 produk, jejak verifikasi), dan `create_user.sql`.
-- [ ] **Tahap 3 — Mode mock (F-01 s.d. F-04 dengan Leaflet lokal + tile OSM nyata)**
+- [x] **Tahap 3 — Mode mock (F-01 s.d. F-04 dengan Leaflet lokal + tile OSM nyata):** `categories.json`, `areas.json`, `umkm.sample.json`, `jsonSource.js`, `geo.js` (Haversine + Geolocation ramah), `mapView.js` (marker kustom lokal, popup aman, fallback offline), sinkronisasi kartu↔marker, dan halaman detail lengkap dengan tabel jam WIB, produk Rp, mini-peta, serta tautan rute Google Maps.
 - [ ] **Tahap 4 — API PHP (endpoint publik)**
 - [ ] **Tahap 5 — Auth & dashboard pelaku UMKM**
 - [ ] **Tahap 6 — Dashboard admin dinas**

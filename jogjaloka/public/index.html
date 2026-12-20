@@ -11,7 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="./assets/css/main.css">
+  <script defer src="./assets/vendor/leaflet/leaflet.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
@@ -78,18 +80,18 @@
             <a class="btn btn--primary btn--lg" href="#jelajah-umkm">Jelajahi UMKM</a>
             <a class="btn btn--secondary btn--lg" href="./daftar.html">Ajukan Verifikasi Usaha</a>
           </div>
-          <dl class="hero__stats" aria-label="Ringkasan data contoh">
+          <dl class="hero__stats" aria-label="Ringkasan direktori">
             <div class="hero-stat">
-              <dt class="hero-stat__label">Kawasan wisata utama</dt>
-              <dd class="hero-stat__value num-tabular">5</dd>
+              <dt class="hero-stat__label">UMKM terverifikasi</dt>
+              <dd class="hero-stat__value num-tabular" id="stat-umkm-count">11</dd>
             </div>
             <div class="hero-stat">
-              <dt class="hero-stat__label">Kategori usaha lokal</dt>
-              <dd class="hero-stat__value num-tabular">6+</dd>
+              <dt class="hero-stat__label">Kategori usaha</dt>
+              <dd class="hero-stat__value num-tabular" id="stat-category-count">6</dd>
             </div>
             <div class="hero-stat">
-              <dt class="hero-stat__label">Kurasi oleh dinas</dt>
-              <dd class="hero-stat__value">100%</dd>
+              <dt class="hero-stat__label">Kawasan wisata</dt>
+              <dd class="hero-stat__value num-tabular" id="stat-area-count">5</dd>
             </div>
           </dl>
         </div>
@@ -118,7 +120,7 @@
           <p class="eyebrow">Direktori Terkurasi</p>
           <div class="section-header__meta">
             <h2 id="judul-jelajah">Cari UMKM &amp; telusuri lokasinya</h2>
-            <p class="text-small text-muted">Menampilkan 3 pratinjau editorial (Tahap 1 — fondasi statis)</p>
+            <p class="text-small text-muted" id="results-count" role="status" aria-live="polite">Memuat direktori UMKM…</p>
           </div>
         </header>
 
@@ -167,7 +169,7 @@
                 </div>
 
                 <div class="filter-actions">
-                  <button type="button" class="btn btn--outline-primary" id="btn-nearby">
+                  <button type="button" class="btn btn--outline-primary" id="btn-nearby" aria-pressed="false">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <circle cx="12" cy="12" r="3"/>
                       <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
@@ -175,17 +177,11 @@
                     </svg>
                     <span>Dekat saya</span>
                   </button>
+                  <button type="button" class="btn btn--ghost" id="btn-reset-filter">Reset</button>
                 </div>
               </div>
 
-              <div class="chip-row" role="group" aria-label="Filter cepat kategori">
-                <button type="button" class="chip" aria-pressed="true">Semua</button>
-                <button type="button" class="chip" aria-pressed="false">Kuliner</button>
-                <button type="button" class="chip" aria-pressed="false">Fashion / Batik</button>
-                <button type="button" class="chip" aria-pressed="false">Kerajinan</button>
-                <button type="button" class="chip" aria-pressed="false">Oleh-oleh</button>
-                <button type="button" class="chip" aria-pressed="false">Minuman</button>
-              </div>
+              <div class="chip-row" id="category-chips" role="group" aria-label="Filter cepat kategori"></div>
             </div>
           </form>
 
@@ -193,125 +189,26 @@
         </div>
 
         <div class="explorer-layout">
-          <!-- Daftar kartu contoh (alternatif daftar teks yang aksesibel untuk peta) -->
-          <div class="explorer-list" aria-label="Daftar UMKM terverifikasi">
-            <article class="umkm-card">
-              <div class="umkm-card__media">
-                <img
-                  class="umkm-card__img"
-                  src="./assets/img/card-kuliner.svg"
-                  alt="Ilustrasi kategori kuliner khas Yogyakarta untuk Pawon Gudeg Wijilan"
-                  width="640"
-                  height="480"
-                  loading="lazy"
-                >
-              </div>
-              <div class="umkm-card__body">
-                <div class="umkm-card__meta-top">
-                  <span class="badge badge--category">Kuliner</span>
-                  <span class="badge badge--verified">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                      <path d="M5 13l4 4L19 7"/>
-                    </svg>
-                    Terverifikasi
-                  </span>
-                </div>
-                <h3 class="umkm-card__title"><a href="./umkm.html?id=1">Pawon Gudeg Wijilan</a></h3>
-                <p class="umkm-card__area">Kawasan Alun-alun Kidul · Buka 07.00–21.00 WIB</p>
-                <p class="umkm-card__desc">
-                  Gudeg kendil resep keluarga dengan sambal krecek dan ayam kampung ungkep gula kelapa.
-                </p>
-                <div class="umkm-card__footer">
-                  <span class="text-small text-muted num-tabular">Mulai Rp18.000</span>
-                  <a class="btn btn--secondary btn--sm" href="./umkm.html?id=1">Lihat detail</a>
-                </div>
-              </div>
-            </article>
+          <!-- Daftar UMKM dinamis (alternatif daftar teks aksesibel untuk peta) -->
+          <div class="explorer-list" id="umkm-list" aria-label="Daftar UMKM terverifikasi"></div>
 
-            <article class="umkm-card">
-              <div class="umkm-card__media">
-                <img
-                  class="umkm-card__img"
-                  src="./assets/img/card-batik.svg"
-                  alt="Ilustrasi motif batik kawung indigo untuk Sanggar Batik Sogan"
-                  width="640"
-                  height="480"
-                  loading="lazy"
-                >
-              </div>
-              <div class="umkm-card__body">
-                <div class="umkm-card__meta-top">
-                  <span class="badge badge--category">Fashion / Batik</span>
-                  <span class="badge badge--verified">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                      <path d="M5 13l4 4L19 7"/>
-                    </svg>
-                    Terverifikasi
-                  </span>
-                </div>
-                <h3 class="umkm-card__title"><a href="./umkm.html?id=2">Sanggar Batik Sogan</a></h3>
-                <p class="umkm-card__area">Kawasan Taman Sari · Buka 09.00–17.00 WIB</p>
-                <p class="umkm-card__desc">
-                  Kain batik tulis dan cap pewarna alam dengan motif klasik kawung, parang, dan truntum.
-                </p>
-                <div class="umkm-card__footer">
-                  <span class="text-small text-muted num-tabular">Mulai Rp95.000</span>
-                  <a class="btn btn--secondary btn--sm" href="./umkm.html?id=2">Lihat detail</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="umkm-card">
-              <div class="umkm-card__media">
-                <img
-                  class="umkm-card__img"
-                  src="./assets/img/card-kerajinan.svg"
-                  alt="Ilustrasi ornamen kerajinan tangan perak untuk Kriya Perak Kemasan"
-                  width="640"
-                  height="480"
-                  loading="lazy"
-                >
-              </div>
-              <div class="umkm-card__body">
-                <div class="umkm-card__meta-top">
-                  <span class="badge badge--category">Kerajinan</span>
-                  <span class="badge badge--verified">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                      <path d="M5 13l4 4L19 7"/>
-                    </svg>
-                    Terverifikasi
-                  </span>
-                </div>
-                <h3 class="umkm-card__title"><a href="./umkm.html?id=3">Kriya Perak Kemasan</a></h3>
-                <p class="umkm-card__area">Kawasan Kotagede · Buka 08.30–17.30 WIB</p>
-                <p class="umkm-card__desc">
-                  Perhiasan perak filigri tempa tangan khas Kotagede, dibuat langsung oleh perajin lokal.
-                </p>
-                <div class="umkm-card__footer">
-                  <span class="text-small text-muted num-tabular">Mulai Rp120.000</span>
-                  <a class="btn btn--secondary btn--sm" href="./umkm.html?id=3">Lihat detail</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Bingkai peta interaktif bergaya figur majalah -->
+          <!-- Bingkai peta interaktif Leaflet + OpenStreetMap -->
           <figure class="map-figure map-figure--sticky" aria-labelledby="keterangan-peta">
-            <div class="map-figure__canvas" role="region" aria-label="Area peta interaktif UMKM Kota Yogyakarta">
+            <div id="map-status"></div>
+            <div
+              class="map-figure__canvas"
+              id="umkm-map"
+              role="region"
+              aria-label="Peta interaktif UMKM terverifikasi Kota Yogyakarta"
+            >
               <div class="map-figure__placeholder">
-                <p class="eyebrow eyebrow--indigo">Peta Interaktif</p>
-                <h3>Leaflet + OpenStreetMap</h3>
-                <p class="text-small text-muted">
-                  Area ini akan memuat peta interaktif lokal (tanpa CDN) beserta marker
-                  yang sinkron dengan daftar UMKM pada Tahap 3. Seluruh informasi lokasi
-                  tetap dapat diakses melalui daftar teks di samping.
-                </p>
-                <a class="btn btn--outline-primary btn--sm" href="#kawasan-wisata">Lihat 5 kawasan wisata</a>
+                <p class="eyebrow eyebrow--indigo">Memuat Peta</p>
+                <h3>Menyiapkan peta Kota Yogyakarta…</h3>
               </div>
             </div>
             <figcaption class="map-figure__caption" id="keterangan-peta">
               <span class="map-figure__fig-label">Figur 02 · Peta Sebaran</span>
-              <span>Koordinat pusat: Kota Yogyakarta (7,7956° LS · 110,3695° BT)</span>
+              <span>Klik marker untuk ringkasan · Gunakan daftar di samping sebagai alternatif keyboard</span>
             </figcaption>
           </figure>
         </div>
@@ -330,23 +227,23 @@
         </header>
 
         <div class="grid grid--areas">
-          <a class="area-card" href="#jelajah-umkm">
+          <a class="area-card" href="#jelajah-umkm" data-area-slug="malioboro">
             <span class="area-card__title">Malioboro</span>
-            <span class="area-card__sub">Oleh-oleh, kuliner, batik</span>
+            <span class="area-card__sub">Oleh-oleh, jasa &amp; kuliner</span>
           </a>
-          <a class="area-card" href="#jelajah-umkm">
+          <a class="area-card" href="#jelajah-umkm" data-area-slug="taman-sari">
             <span class="area-card__title">Taman Sari</span>
             <span class="area-card__sub">Sanggar batik &amp; kriya</span>
           </a>
-          <a class="area-card" href="#jelajah-umkm">
+          <a class="area-card" href="#jelajah-umkm" data-area-slug="prawirotaman">
             <span class="area-card__title">Prawirotaman</span>
             <span class="area-card__sub">Kopi, kuliner &amp; mode</span>
           </a>
-          <a class="area-card" href="#jelajah-umkm">
+          <a class="area-card" href="#jelajah-umkm" data-area-slug="kotagede">
             <span class="area-card__title">Kotagede</span>
             <span class="area-card__sub">Perak &amp; jajanan lawas</span>
           </a>
-          <a class="area-card" href="#jelajah-umkm">
+          <a class="area-card" href="#jelajah-umkm" data-area-slug="alun-alun-kidul">
             <span class="area-card__title">Alun-alun Kidul</span>
             <span class="area-card__sub">Kuliner malam &amp; minuman</span>
           </a>

@@ -53,6 +53,88 @@
   color: var(--color-sogan);
 }
 
+/* Banner peringatan bila tile gagal dimuat / offline */
+.map-offline-banner {
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid rgba(138, 90, 0, 0.35);
+  border-left: 4px solid var(--color-warning);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* Popup kustom Leaflet selaras palet JogjaLoka */
+.jl-leaflet-popup .leaflet-popup-content-wrapper {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+
+.jl-leaflet-popup .leaflet-popup-content {
+  margin: 0.85rem 1rem;
+  font-family: var(--font-sans);
+}
+
+.jl-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.jl-popup__cat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-secondary);
+}
+
+.jl-popup__title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.jl-popup__meta {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.jl-popup__dist {
+  font-weight: 600;
+  color: var(--color-sogan);
+}
+
+.jl-popup__btn {
+  margin-top: 0.4rem;
+  align-self: flex-start;
+}
+
+/* Pastikan atribusi OSM selalu terbaca jelas */
+.leaflet-container .leaflet-control-attribution {
+  font-size: 11px;
+  background-color: rgba(250, 245, 236, 0.92);
+  color: var(--color-text);
+  padding: 2px 6px;
+}
+
+.leaflet-container .leaflet-control-attribution a {
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
+
+.map-figure__canvas--mini {
+  min-height: 280px;
+  height: 300px;
+}
+
 /* Marker kustom Leaflet selaras palet JogjaLoka */
 .jl-marker {
   display: flex;

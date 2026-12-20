@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-hidden="true">
+  <rect width="640" height="480" fill="#F6EFE2"/>
+  <rect x="20" y="20" width="600" height="440" fill="none" stroke="#B8862B" stroke-opacity="0.55" stroke-width="1.5"/>
+  <!-- Ilustrasi kotak oleh-oleh bakpia berpita -->
+  <g transform="translate(320, 225)">
+    <rect x="-110" y="-56" width="220" height="122" rx="6" fill="#E8D7BC" stroke="#6B4226" stroke-width="3.5"/>
+    <rect x="-118" y="-70" width="236" height="32" rx="4" fill="#A3452A"/>
+    <rect x="-14" y="-70" width="28" height="136" fill="#1F3A5F" opacity="0.88"/>
+    <path d="M0 -70c-22-26-44-22-40 0h40z" fill="#1F3A5F"/>
+    <path d="M0 -70c22-26 44-22 40 0H0z" fill="#1F3A5F"/>
+    <circle cx="-62" cy="18" r="14" fill="#FAF5EC" stroke="#6B4226" stroke-width="2"/>
+    <circle cx="62" cy="18" r="14" fill="#FAF5EC" stroke="#6B4226" stroke-width="2"/>
+  </g>
+  <text x="320" y="410" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#6B4226">OLEH-OLEH KHAS</text>
+</svg>

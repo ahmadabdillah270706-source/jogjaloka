@@ -16,6 +16,9 @@ export const CONFIG = Object.freeze({
   uploadsBase: `${BASE_PATH}/uploads`,
   timezone: 'Asia/Jakarta',
   defaultMapCenter: [-7.7956, 110.3695], // Pusat Kota Yogyakarta
-  defaultMapZoom: 13,
+  defaultMapZoom: 14,
+  maxMapZoom: 19,
+  tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  tileAttribution: '&copy; OpenStreetMap contributors',
   nearbyRadiusKm: 3,
 });

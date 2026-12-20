@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-hidden="true">
+  <rect width="640" height="480" fill="#ECE6DC"/>
+  <rect x="20" y="20" width="600" height="440" fill="none" stroke="#B8862B" stroke-opacity="0.55" stroke-width="1.5"/>
+  <!-- Ilustrasi kompas / layanan wisata & jasa -->
+  <g transform="translate(320, 222)">
+    <circle r="96" fill="#FAF5EC" stroke="#1F3A5F" stroke-width="4"/>
+    <circle r="76" fill="none" stroke="#B8862B" stroke-width="2" stroke-dasharray="6 6"/>
+    <polygon points="0,-64 16,0 0,64 -16,0" fill="#1F3A5F"/>
+    <polygon points="0,-64 16,0 0,0" fill="#A3452A"/>
+    <circle r="8" fill="#FAF5EC"/>
+  </g>
+  <text x="320" y="410" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#1F3A5F">JASA &amp; WISATA</text>
+</svg>

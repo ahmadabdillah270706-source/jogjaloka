@@ -20,7 +20,7 @@ Dikembangkan untuk **Dinas Perindustrian, Koperasi, Usaha Kecil dan Menengah Kot
 - **Front-end:** HTML5 semantik, CSS murni (tanpa Bootstrap/Tailwind), Vanilla JavaScript ES Modules (`<script type="module">`).
 - **Back-end:** PHP 8.x + PDO tipis (tanpa Composer/framework). Ekstensi yang dipakai: `pdo_mysql`, `mbstring`, `fileinfo`.
 - **Database:** MySQL / MariaDB XAMPP (`ENGINE=InnoDB`, `utf8mb4_unicode_ci`, tanpa `JSON`, tanpa `ST_Distance_Sphere`).
-- **Peta:** Leaflet + OpenStreetMap (file Leaflet disimpan lokal di `public/assets/vendor/leaflet/` tanpa CDN pada Tahap 3).
+- **Peta:** Leaflet (disimpan lokal di `public/assets/vendor/leaflet/` tanpa CDN pada Tahap 3) dengan tile layer OpenStreetMap (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`), pusat awal Yogyakarta (`-7.7956, 110.3695`), zoom awal `14`, `maxZoom: 19`, atribusi wajib `© OpenStreetMap contributors`, ikon marker kustom lokal, *Geolocation* + Haversine untuk tombol "Dekat saya", marker geser di form pelaku, tautan rute Google Maps tanpa API key, serta pesan ramah & daftar teks cadangan bila offline.
 
 ---
 
@@ -101,7 +101,16 @@ jogjaloka/
 3. Uji keamanan folder terproteksi:
    - `http://localhost/jogjaloka/app/` harus menghasilkan **403 Forbidden**.
    - `http://localhost/jogjaloka/database/schema.sql` harus menghasilkan **403 Forbidden**.
-4. Akun demo *(kredensial lengkap diisi pada Tahap 2)* — **wajib ganti kata sandi** sebelum deployment non-lokal.
+4. **Akun demo (seed) — WAJIB ganti kata sandi sebelum penggunaan non-lokal:**
+
+   | Peran | Email | Kata Sandi Demo |
+   | --- | --- | --- |
+   | Admin Dinas | `admin@jogjaloka.local` | `AdminJogja#2026` |
+   | Pelaku UMKM 1 | `sari@jogjaloka.local` | `PelakuJogja#2026` |
+   | Pelaku UMKM 2 | `budi@jogjaloka.local` | `PelakuJogja#2026` |
+   | Pelaku UMKM 3 | `dewi@jogjaloka.local` | `PelakuJogja#2026` |
+
+   *(Seluruh kata sandi disimpan dalam bentuk hash bcrypt via `password_hash` di `database/seed.sql`.)*
 5. **Jika port 80 atau 3306 bentrok:**
    - Port Apache (mis. `8080`): ubah `Listen 8080` di `httpd.conf`, sesuaikan `BASE_PATH` di `public/assets/js/config.js` bila path folder ikut berubah, lalu akses `http://localhost:8080/jogjaloka/public/`.
    - Port MySQL (mis. `3307`): ubah `port=3307` di `C:\xampp\mysql\bin\my.ini`, lalu sesuaikan `'port' => 3307` di `app/config/config.php`.
@@ -121,8 +130,8 @@ jogjaloka/
 ## Status Tahapan
 
 - [x] **Tahap 1 — Fondasi:** struktur folder, token desain, reset, tipografi, header/footer, `config.js`, `.htaccess` keamanan, `README.md`, dan beranda statis bertema.
-- [ ] **Tahap 2 — Database & seed**
-- [ ] **Tahap 3 — Mode mock (F-01 s.d. F-04 dengan Leaflet lokal)**
+- [x] **Tahap 2 — Database & seed:** `schema.sql` (3NF, kompatibel MariaDB/MySQL), `seed.sql` (2 role, 6 kategori, 5 kawasan, 4 akun, 14 UMKM, 98 jam operasional, 41 produk, jejak verifikasi), dan `create_user.sql`.
+- [ ] **Tahap 3 — Mode mock (F-01 s.d. F-04 dengan Leaflet lokal + tile OSM nyata)**
 - [ ] **Tahap 4 — API PHP (endpoint publik)**
 - [ ] **Tahap 5 — Auth & dashboard pelaku UMKM**
 - [ ] **Tahap 6 — Dashboard admin dinas**

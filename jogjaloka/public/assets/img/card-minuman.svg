@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-hidden="true">
+  <rect width="640" height="480" fill="#F2EAE0"/>
+  <rect x="20" y="20" width="600" height="440" fill="none" stroke="#B8862B" stroke-opacity="0.55" stroke-width="1.5"/>
+  <!-- Ilustrasi cangkir wedang / kopi hangat -->
+  <g transform="translate(320, 232)">
+    <ellipse cx="0" cy="70" rx="108" ry="18" fill="#E3D5BE"/>
+    <path d="M-74-36h148v58c0 34-26 52-74 52s-74-18-74-52v-58z" fill="#6B4226"/>
+    <path d="M74-16h20c20 0 32 10 32 26s-12 26-32 26H74" fill="none" stroke="#6B4226" stroke-width="12" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-36" rx="74" ry="12" fill="#A3452A"/>
+    <path d="M-30-66c-8-14 8-22 0-36" fill="none" stroke="#1F3A5F" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+    <path d="M0-72c-8-14 8-22 0-36" fill="none" stroke="#1F3A5F" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+    <path d="M30-66c-8-14 8-22 0-36" fill="none" stroke="#1F3A5F" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  </g>
+  <text x="320" y="410" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#6B4226">MINUMAN &amp; KOPI</text>
+</svg>

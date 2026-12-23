@@ -11,6 +11,7 @@
 </head>
 <body>
   <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
   <header class="site-header">
     <div class="container site-header__bar">
       <a class="brand" href="./index.html" aria-label="Beranda JogjaLoka">
@@ -20,7 +21,7 @@
           <span class="brand__tagline">UMKM Terverifikasi</span>
         </span>
       </a>
-      <a class="btn btn--secondary btn--sm" href="./index.html">Beranda</a>
+      <a class="btn btn--secondary btn--sm" href="./index.html">Kembali ke Beranda</a>
     </div>
   </header>
 
@@ -28,24 +29,56 @@
     <div class="container">
       <section class="auth-card" aria-labelledby="judul-daftar">
         <p class="eyebrow eyebrow--accent">Pendaftaran Pelaku</p>
-        <h1 id="judul-daftar" style="font-size:var(--text-2xl);margin-top:var(--space-2);">Daftarkan akun UMKM Anda</h1>
-        <p class="text-small text-muted" style="margin-top:var(--space-2);">
-          Formulir registrasi dengan validasi sisi klien dan server akan diaktifkan pada Tahap 5.
+        <h1 class="auth-card__title" id="judul-daftar">Daftarkan akun UMKM Anda</h1>
+        <p class="auth-card__lead">
+          Buat akun pelaku usaha untuk mendaftarkan profil, lokasi peta, jam operasional, dan produk Anda agar diverifikasi Dinas Perindagkop UKM Kota Yogyakarta.
         </p>
-        <hr class="editorial-rule">
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="./index.html">Kembali ke Beranda</a>
-          <a class="btn btn--secondary" href="./masuk.html">Sudah punya akun? Masuk</a>
-        </div>
+
+        <div id="reg-error" class="form-summary-error" role="alert" aria-live="assertive" hidden style="margin-top:var(--space-4);"></div>
+
+        <form id="register-form" class="form-stack" novalidate style="margin-top:var(--space-5);">
+          <div class="form-field">
+            <label class="form-label" for="reg-name">Nama lengkap<span class="form-label__req" aria-hidden="true">*</span></label>
+            <input id="reg-name" name="name" type="text" class="form-control" autocomplete="name" required aria-describedby="reg-name-err">
+            <p id="reg-name-err" class="form-error" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="reg-email">Email<span class="form-label__req" aria-hidden="true">*</span></label>
+            <input id="reg-email" name="email" type="email" class="form-control" autocomplete="email" required aria-describedby="reg-email-err" placeholder="nama@contoh.id">
+            <p id="reg-email-err" class="form-error" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="reg-phone">Nomor telepon / WhatsApp</label>
+            <input id="reg-phone" name="phone" type="tel" class="form-control" autocomplete="tel" placeholder="0812xxxxxxxx" aria-describedby="reg-phone-hint">
+            <p id="reg-phone-hint" class="form-hint">Opsional, memudahkan koordinasi verifikasi dinas.</p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="reg-password">Kata sandi<span class="form-label__req" aria-hidden="true">*</span></label>
+            <input id="reg-password" name="password" type="password" class="form-control" autocomplete="new-password" required aria-describedby="reg-password-hint reg-password-err">
+            <p id="reg-password-hint" class="form-hint">Minimal 8 karakter.</p>
+            <p id="reg-password-err" class="form-error" hidden></p>
+          </div>
+
+          <button type="submit" id="reg-submit" class="btn btn--primary btn--lg">Buat Akun Pelaku UMKM</button>
+        </form>
+
+        <p class="auth-card__footer">
+          Sudah punya akun? <a href="./masuk.html">Masuk di sini</a>.
+        </p>
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container site-footer__bottom" style="margin-top:0;border-top:0;padding-top:0;">
-      <p>&copy; <span data-current-year>2026</span> JogjaLoka · Kota Yogyakarta.</p>
+      <p>&copy; <span data-current-year>2026</span> JogjaLoka · Kelompok 9 SIF302.</p>
+      <p>Dinas Perindustrian, Koperasi, Usaha Kecil dan Menengah Kota Yogyakarta.</p>
     </div>
   </footer>
-  <script type="module" src="./assets/js/pages/home.js"></script>
+
+  <script type="module" src="./assets/js/pages/register.js"></script>
 </body>
 </html>

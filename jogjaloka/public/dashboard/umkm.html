@@ -7,10 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="../assets/css/main.css">
+  <script defer src="../assets/vendor/leaflet/leaflet.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
   <header class="site-header">
     <div class="container site-header__bar">
       <a class="brand" href="../index.html" aria-label="Beranda JogjaLoka">
@@ -20,22 +23,186 @@
           <span class="brand__tagline">Dashboard Pelaku</span>
         </span>
       </a>
-      <a class="btn btn--secondary btn--sm" href="../index.html">Kembali ke Beranda</a>
+      <nav class="site-nav" style="display:flex;position:static;background:none;border:0;box-shadow:none;padding:0;gap:0.5rem;" aria-label="Menu akun pelaku">
+        <a class="btn btn--secondary btn--sm" href="../index.html">Lihat Peta Publik</a>
+        <button type="button" id="btn-logout" class="btn btn--ghost btn--sm">Keluar</button>
+      </nav>
     </div>
   </header>
 
   <main id="konten-utama" class="dashboard-shell">
     <div class="container">
-      <div class="state-box">
-        <p class="eyebrow eyebrow--indigo">Dashboard Pelaku UMKM</p>
-        <h1 style="font-size:var(--text-2xl);">Area pengelolaan usaha</h1>
-        <p class="state-box__text">
-          Halaman ini akan dilindungi autentikasi klien (guard.js) dan server (sesi PHP)
-          pada Tahap 5 untuk mengelola profil UMKM, pin lokasi peta, jam operasional, dan produk.
-        </p>
-        <a class="btn btn--primary" href="../masuk.html">Menuju halaman Masuk</a>
+      <header class="dashboard-header">
+        <p class="eyebrow eyebrow--indigo">Portal Pelaku UMKM</p>
+        <div class="dashboard-header__row">
+          <div>
+            <h1 style="font-size:var(--text-2xl);">Kelola Usaha &amp; Produk</h1>
+            <p class="text-small text-muted" id="pelaku-welcome">Memeriksa sesi akun…</p>
+          </div>
+          <button type="button" id="btn-new-umkm" class="btn btn--primary">+ Daftarkan Usaha Baru</button>
+        </div>
+      </header>
+
+      <div id="dashboard-guard-state" class="state-box" role="status" aria-live="polite">
+        <p class="state-box__text">Memuat dashboard pelaku UMKM…</p>
+      </div>
+
+      <div id="dashboard-content" class="dashboard-layout dashboard-layout--pelaku" hidden>
+        <!-- Kolom kiri: daftar usaha milik pelaku -->
+        <aside class="dashboard-panel" aria-labelledby="judul-usaha-saya">
+          <h2 id="judul-usaha-saya" class="dashboard-panel__title">Usaha Saya</h2>
+          <div id="owner-umkm-list" class="owner-umkm-list"></div>
+        </aside>
+
+        <!-- Kolom kanan: form profil + pin peta + jam operasional + foto + produk -->
+        <div class="form-stack" style="gap:var(--space-5);">
+          <div id="umkm-status-banner" hidden></div>
+
+          <section class="dashboard-panel" aria-labelledby="judul-form-umkm">
+            <h2 id="judul-form-umkm" class="dashboard-panel__title">Profil &amp; Lokasi Usaha</h2>
+            <p class="text-small text-muted" style="margin-bottom:var(--space-4);">
+              Geser pin pada peta (atau klik lokasi) untuk mengisi koordinat usaha secara akurat.
+              Mengubah <strong>nama</strong>, <strong>alamat</strong>, atau <strong>titik lokasi</strong> pada usaha yang sudah terverifikasi akan mengembalikan status ke <em>Menunggu Verifikasi</em>.
+            </p>
+
+            <div id="umkm-form-error" class="form-summary-error" role="alert" aria-live="assertive" hidden style="margin-bottom:var(--space-4);"></div>
+
+            <form id="umkm-form" class="form-stack" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="umkm-name">Nama usaha<span class="form-label__req" aria-hidden="true">*</span></label>
+                <input id="umkm-name" name="name" type="text" class="form-control" required maxlength="150">
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label class="form-label" for="umkm-category">Kategori<span class="form-label__req" aria-hidden="true">*</span></label>
+                  <select id="umkm-category" name="category_id" class="form-control" required></select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="umkm-area">Kawasan wisata</label>
+                  <select id="umkm-area" name="area_id" class="form-control"></select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="umkm-desc">Deskripsi usaha<span class="form-label__req" aria-hidden="true">*</span></label>
+                <textarea id="umkm-desc" name="description" class="form-control" required placeholder="Ceritakan produk unggulan, bahan, atau keunikan usaha Anda (minimal 15 karakter)."></textarea>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="umkm-address">Alamat lengkap<span class="form-label__req" aria-hidden="true">*</span></label>
+                <input id="umkm-address" name="address" type="text" class="form-control" required maxlength="255">
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label class="form-label" for="umkm-phone">Telepon / WhatsApp</label>
+                  <input id="umkm-phone" name="phone" type="tel" class="form-control" maxlength="30" placeholder="0812xxxxxxxx">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="umkm-video">Tautan video profil (opsional)</label>
+                  <input id="umkm-video" name="video_url" type="url" class="form-control" placeholder="https://...">
+                </div>
+              </div>
+
+              <!-- Peta pin lokasi geser -->
+              <div class="form-field">
+                <span class="form-label">Titik lokasi di peta<span class="form-label__req" aria-hidden="true">*</span></span>
+                <div id="picker-map-status"></div>
+                <div id="picker-map" class="map-figure__canvas map-figure__canvas--mini" aria-label="Peta pemilih koordinat usaha — geser pin atau klik titik lokasi"></div>
+                <div class="form-grid-2" style="margin-top:var(--space-2);">
+                  <div class="form-field">
+                    <label class="form-label" for="umkm-lat">Latitude</label>
+                    <input id="umkm-lat" name="latitude" type="number" step="0.000001" class="form-control num-tabular" required>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="umkm-lng">Longitude</label>
+                    <input id="umkm-lng" name="longitude" type="number" step="0.000001" class="form-control num-tabular" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Editor jam operasional 7 hari -->
+              <div class="form-field">
+                <span class="form-label">Jam operasional (WIB)</span>
+                <div id="hours-editor" class="hours-editor"></div>
+              </div>
+
+              <div class="hero__actions">
+                <button type="submit" id="umkm-submit" class="btn btn--primary btn--lg">Simpan &amp; Ajukan Verifikasi</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Panel unggah foto & kelola produk (muncul setelah UMKM tersimpan) -->
+          <section id="photo-panel" class="dashboard-panel" aria-labelledby="judul-foto" hidden>
+            <h2 id="judul-foto" class="dashboard-panel__title">Unggah Foto Usaha</h2>
+            <form id="photo-form" class="form-stack">
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label class="form-label" for="photo-file">Berkas foto (JPG/PNG/WEBP, maks. 2 MB)</label>
+                  <input id="photo-file" name="photo" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" required>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="photo-alt">Keterangan singkat (alt text)</label>
+                  <input id="photo-alt" name="alt_text" type="text" class="form-control" placeholder="Contoh: Tampak depan gerai">
+                </div>
+              </div>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="photo-cover" name="is_cover">
+                <span>Jadikan sebagai foto sampul utama</span>
+              </label>
+              <div>
+                <button type="submit" id="photo-submit" class="btn btn--secondary">Unggah Foto</button>
+              </div>
+            </form>
+          </section>
+
+          <section id="product-panel" class="dashboard-panel" aria-labelledby="judul-kelola-produk" hidden>
+            <h2 id="judul-kelola-produk" class="dashboard-panel__title">Kelola Produk &amp; Harga</h2>
+            <p class="text-small text-muted" style="margin-bottom:var(--space-4);">
+              Menambah, mengubah, atau menghapus produk <strong>tidak</strong> mengembalikan status verifikasi usaha.
+            </p>
+
+            <form id="product-form" class="form-stack" style="padding-bottom:var(--space-4);border-bottom:1px solid var(--color-hairline-sogan);margin-bottom:var(--space-4);" novalidate>
+              <input type="hidden" id="prod-id" value="">
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label class="form-label" for="prod-name">Nama produk<span class="form-label__req" aria-hidden="true">*</span></label>
+                  <input id="prod-name" type="text" class="form-control" required maxlength="140">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="prod-price">Harga (Rp)<span class="form-label__req" aria-hidden="true">*</span></label>
+                  <input id="prod-price" type="number" min="0" step="500" class="form-control num-tabular" required>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="prod-desc">Deskripsi singkat</label>
+                <input id="prod-desc" type="text" class="form-control" maxlength="255">
+              </div>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="prod-available" checked>
+                <span>Produk tersedia</span>
+              </label>
+              <div class="hero__actions">
+                <button type="submit" id="prod-submit" class="btn btn--primary btn--sm">Tambah Produk</button>
+                <button type="button" id="prod-cancel" class="btn btn--ghost btn--sm" hidden>Batal ubah</button>
+              </div>
+            </form>
+
+            <div id="owner-product-list"></div>
+          </section>
+        </div>
       </div>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <p>&copy; <span data-current-year>2026</span> JogjaLoka · Portal Pelaku UMKM.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/pages/dashboardUmkm.js"></script>
 </body>
 </html>

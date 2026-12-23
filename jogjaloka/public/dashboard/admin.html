@@ -7,10 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="../assets/css/main.css">
+  <script defer src="../assets/vendor/leaflet/leaflet.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
   <header class="site-header">
     <div class="container site-header__bar">
       <a class="brand" href="../index.html" aria-label="Beranda JogjaLoka">
@@ -20,22 +23,148 @@
           <span class="brand__tagline">Admin Dinas</span>
         </span>
       </a>
-      <a class="btn btn--secondary btn--sm" href="../index.html">Kembali ke Beranda</a>
+      <nav class="site-nav" style="display:flex;position:static;background:none;border:0;box-shadow:none;padding:0;gap:0.5rem;" aria-label="Menu admin dinas">
+        <a class="btn btn--secondary btn--sm" href="../index.html">Lihat Peta Publik</a>
+        <button type="button" id="btn-logout" class="btn btn--ghost btn--sm">Keluar</button>
+      </nav>
     </div>
   </header>
 
   <main id="konten-utama" class="dashboard-shell">
     <div class="container">
-      <div class="state-box">
-        <p class="eyebrow eyebrow--indigo">Dashboard Admin Dinas</p>
-        <h1 style="font-size:var(--text-2xl);">Antrian verifikasi UMKM</h1>
-        <p class="state-box__text">
-          Halaman kurasi untuk Dinas Perindagkop UKM Kota Yogyakarta (filter status/kategori,
-          setujui atau tolak dengan catatan wajib, serta riwayat verifikasi) akan dibangun pada Tahap 6.
-        </p>
-        <a class="btn btn--primary" href="../masuk.html">Menuju halaman Masuk</a>
+      <header class="dashboard-header">
+        <p class="eyebrow eyebrow--indigo">Dinas Perindagkop UKM Kota Yogyakarta</p>
+        <div class="dashboard-header__row">
+          <div>
+            <h1 style="font-size:var(--text-2xl);">Antrian Verifikasi UMKM</h1>
+            <p class="text-small text-muted" id="admin-welcome">Memeriksa sesi admin…</p>
+          </div>
+        </div>
+      </header>
+
+      <div id="admin-guard-state" class="state-box" role="status" aria-live="polite">
+        <p class="state-box__text">Memuat data verifikasi dinas…</p>
+      </div>
+
+      <div id="admin-content" hidden>
+        <!-- Ringkasan status -->
+        <section class="stat-grid" aria-label="Ringkasan jumlah UMKM berdasarkan status">
+          <div class="stat-card">
+            <p class="stat-card__label">Menunggu</p>
+            <p class="stat-card__value num-tabular" id="stat-pending">0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-card__label">Terverifikasi</p>
+            <p class="stat-card__value num-tabular" id="stat-verified">0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-card__label">Ditolak</p>
+            <p class="stat-card__value num-tabular" id="stat-rejected">0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-card__label">Total</p>
+            <p class="stat-card__value num-tabular" id="stat-total">0</p>
+          </div>
+        </section>
+
+        <!-- Filter admin -->
+        <section class="dashboard-panel" style="margin-bottom:var(--space-5);" aria-label="Filter antrian UMKM">
+          <div class="filter-bar__controls" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));display:grid;gap:var(--space-3);">
+            <div class="filter-group">
+              <label class="filter-group__label" for="admin-filter-status">Status</label>
+              <select id="admin-filter-status" class="filter-select">
+                <option value="">Semua status</option>
+                <option value="pending">Menunggu verifikasi</option>
+                <option value="verified">Terverifikasi</option>
+                <option value="rejected">Ditolak</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-group__label" for="admin-filter-category">Kategori</label>
+              <select id="admin-filter-category" class="filter-select">
+                <option value="">Semua kategori</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-group__label" for="admin-filter-q">Cari nama usaha / pemilik</label>
+              <input id="admin-filter-q" type="search" class="filter-select" placeholder="Ketik kata kunci…">
+            </div>
+          </div>
+        </section>
+
+        <div class="dashboard-layout dashboard-layout--admin">
+          <!-- Tabel antrian -->
+          <section class="dashboard-panel" aria-labelledby="judul-tabel-antrian">
+            <h2 id="judul-tabel-antrian" class="dashboard-panel__title">Daftar Pengajuan</h2>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Usaha</th>
+                    <th scope="col">Kategori</th>
+                    <th scope="col">Pemilik</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-queue-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Panel detail & keputusan -->
+          <aside class="dashboard-panel" aria-labelledby="judul-panel-tinjau">
+            <h2 id="judul-panel-tinjau" class="dashboard-panel__title">Panel Tinjauan</h2>
+            <div id="admin-detail-panel">
+              <p class="text-small text-muted">Pilih salah satu baris UMKM di tabel untuk melihat detail, lokasi peta, dan mengambil keputusan verifikasi.</p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Tambah kategori / kawasan ringkas -->
+        <section class="dashboard-panel" style="margin-top:var(--space-5);" aria-labelledby="judul-master-data">
+          <h2 id="judul-master-data" class="dashboard-panel__title">Tambah Kategori / Kawasan Wisata</h2>
+          <div class="form-grid-2">
+            <form id="add-category-form" class="form-stack">
+              <div class="form-field">
+                <label class="form-label" for="new-cat-name">Nama kategori baru</label>
+                <input id="new-cat-name" type="text" class="form-control" required maxlength="80" placeholder="Mis. Aksesori">
+              </div>
+              <div>
+                <button type="submit" class="btn btn--secondary btn--sm">Tambah Kategori</button>
+              </div>
+            </form>
+            <form id="add-area-form" class="form-stack">
+              <div class="form-field">
+                <label class="form-label" for="new-area-name">Nama kawasan wisata baru</label>
+                <input id="new-area-name" type="text" class="form-control" required maxlength="100" placeholder="Mis. Sosrowijayan">
+              </div>
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label class="form-label" for="new-area-lat">Latitude</label>
+                  <input id="new-area-lat" type="number" step="0.000001" class="form-control num-tabular" required placeholder="-7.7920">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="new-area-lng">Longitude</label>
+                  <input id="new-area-lng" type="number" step="0.000001" class="form-control num-tabular" required placeholder="110.3650">
+                </div>
+              </div>
+              <div>
+                <button type="submit" class="btn btn--secondary btn--sm">Tambah Kawasan</button>
+              </div>
+            </form>
+          </div>
+        </section>
       </div>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <p>&copy; <span data-current-year>2026</span> JogjaLoka · Panel Admin Dinas Perindagkop UKM.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/pages/dashboardAdmin.js"></script>
 </body>
 </html>

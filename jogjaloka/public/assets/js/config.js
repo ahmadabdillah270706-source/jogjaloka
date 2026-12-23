@@ -5,7 +5,7 @@
  */
 export const BASE_PATH = '/jogjaloka/public';
 
-export const USE_MOCK = true;
+export const USE_MOCK = false;
 
 export const CONFIG = Object.freeze({
   appName: 'JogjaLoka',

@@ -1,7 +1,30 @@
-/* Gaya halaman dashboard pelaku UMKM & admin dinas (disiapkan untuk Tahap 5–6) */
+/* Gaya dashboard pelaku UMKM & admin dinas */
 
 .dashboard-shell {
-  padding-block: var(--space-6);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.dashboard-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-hairline-gold);
+}
+
+.dashboard-header__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
 }
 
 .dashboard-panel {
@@ -12,6 +35,153 @@
   box-shadow: var(--shadow-xs);
 }
 
+.dashboard-panel__title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-hairline-sogan);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.stat-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+}
+
+.stat-card__label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  font-weight: 700;
+  color: var(--color-sogan);
+}
+
+.stat-card__value {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-text);
+  margin-top: var(--space-1);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.hours-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.hours-editor__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-warm);
+}
+
+.hours-editor__day {
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.hours-editor__times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hours-editor__times input[type="time"] {
+  min-height: 44px;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface);
+}
+
+.checkbox-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.checkbox-inline input {
+  width: 18px;
+  height: 18px;
+}
+
+/* Daftar UMKM milik pelaku */
+.owner-umkm-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.owner-umkm-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 100%;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.owner-umkm-btn:hover {
+  border-color: var(--color-primary);
+}
+
+.owner-umkm-btn.is-active {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+/* Baris produk di dashboard pelaku */
+.product-manage-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-hairline-sogan);
+}
+
+.product-manage-item:last-child {
+  border-bottom: 0;
+}
+
+.product-manage-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Tabel antrian admin */
 .table-scroll {
   overflow-x: auto;
 }
@@ -36,4 +206,79 @@
   letter-spacing: var(--tracking-wide);
   color: var(--color-sogan);
   background-color: var(--color-surface-warm);
+}
+
+.data-table tr.is-selected td {
+  background-color: var(--color-primary-soft);
+}
+
+.verif-log {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.verif-log__item {
+  padding: var(--space-3);
+  background-color: var(--color-surface-warm);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-gold);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-sm);
+}
+
+.rejection-banner {
+  padding: var(--space-4);
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid rgba(161, 43, 43, 0.35);
+  border-left: 4px solid var(--color-error);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+
+.pending-banner {
+  padding: var(--space-4);
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid rgba(138, 90, 0, 0.35);
+  border-left: 4px solid var(--color-warning);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .form-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hours-editor__row {
+    grid-template-columns: 110px 1fr auto;
+    align-items: center;
+  }
+
+  .product-manage-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-layout--pelaku {
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .dashboard-layout--admin {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+    align-items: start;
+  }
 }

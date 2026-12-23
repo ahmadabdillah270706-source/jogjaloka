@@ -2,6 +2,7 @@
  * Layanan data publik UMKM — memilih sumber JSON mock atau API PHP sesuai CONFIG.useMock.
  */
 import { CONFIG } from '../config.js';
+import { apiRequest } from '../core/api.js';
 import { jsonSource } from '../datasource/jsonSource.js';
 
 let cachedSource = null;
@@ -36,5 +37,21 @@ export const umkmService = {
   async getById(id) {
     const src = await getSource();
     return src.getUmkmById(id);
+  },
+
+  async mine() {
+    return apiRequest('umkm/mine');
+  },
+
+  async create(payload) {
+    return apiRequest('umkm', { method: 'POST', body: payload });
+  },
+
+  async update(id, payload) {
+    return apiRequest(`umkm/${encodeURIComponent(id)}`, { method: 'PUT', body: payload });
+  },
+
+  async uploadPhoto(id, formData) {
+    return apiRequest(`umkm/${encodeURIComponent(id)}/photos`, { method: 'POST', body: formData });
   },
 };

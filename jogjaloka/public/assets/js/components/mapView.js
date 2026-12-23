@@ -152,8 +152,22 @@ export function createMapView(container, options = {}) {
   tileLayer.addTo(map);
   updateOfflineState();
 
-  // Pastikan dimensi container dihitung ulang setelah layout selesai
+  // Pastikan dimensi container dihitung ulang setelah layout selesai & saat ukuran layar berubah
   window.setTimeout(() => map.invalidateSize(), 120);
+  let resizeRaf = null;
+  const scheduleInvalidate = () => {
+    if (resizeRaf !== null) return;
+    resizeRaf = window.requestAnimationFrame(() => {
+      map.invalidateSize({ animate: false });
+      resizeRaf = null;
+    });
+  };
+  if (typeof window.ResizeObserver === 'function') {
+    const ro = new window.ResizeObserver(scheduleInvalidate);
+    ro.observe(container);
+  } else {
+    window.addEventListener('resize', scheduleInvalidate, { passive: true });
+  }
 
   const markersLayer = L.layerGroup().addTo(map);
   const markerMap = new Map();

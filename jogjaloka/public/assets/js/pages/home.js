@@ -12,6 +12,114 @@ import { showToast } from '../components/toast.js';
 
 initSiteChrome();
 
+function initHomeNavHighlight() {
+  const nav = qs('[data-site-nav]');
+  const toggle = qs('[data-nav-toggle]');
+  if (!nav) return;
+
+  const links = Array.from(nav.querySelectorAll('.site-nav__link'));
+  if (links.length === 0) return;
+
+  const homeLink = links.find((a) => {
+    const href = a.getAttribute('href') || '';
+    return href === './index.html' || href === 'index.html' || href === '#';
+  });
+
+  const sectionEntries = links
+    .map((link) => {
+      const href = link.getAttribute('href') || '';
+      if (!href.startsWith('#') || href.length < 2) return null;
+      const section = qs(href);
+      if (!section) return null;
+      return { link, section, hash: href };
+    })
+    .filter(Boolean);
+
+  function setActive(targetLink, isSection = false) {
+    links.forEach((link) => {
+      if (link === targetLink) {
+        link.setAttribute('aria-current', isSection ? 'location' : 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function closeMobileNav() {
+    if (nav.classList.contains('is-open')) {
+      nav.classList.remove('is-open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  let clickLockUntil = 0;
+
+  links.forEach((link) => {
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href') || '';
+      const isSection = href.startsWith('#') && href.length > 1;
+      setActive(link, isSection);
+      clickLockUntil = Date.now() + 750;
+      closeMobileNav();
+    });
+  });
+
+  function syncByHash() {
+    const hash = window.location.hash;
+    const match = sectionEntries.find((e) => e.hash === hash);
+    if (match) {
+      setActive(match.link, true);
+      return true;
+    }
+    if (homeLink) setActive(homeLink, false);
+    return false;
+  }
+
+  function syncByScroll() {
+    if (Date.now() < clickLockUntil) return;
+
+    const scrollY = window.scrollY;
+    const headerOffset = 140;
+    const atBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 60;
+
+    if (atBottom && sectionEntries.length > 0) {
+      setActive(sectionEntries[sectionEntries.length - 1].link, true);
+      return;
+    }
+
+    let current = null;
+    for (const entry of sectionEntries) {
+      const top = entry.section.getBoundingClientRect().top + scrollY - headerOffset;
+      if (scrollY >= top) {
+        current = entry;
+      }
+    }
+
+    if (current) {
+      setActive(current.link, true);
+    } else if (homeLink) {
+      setActive(homeLink, false);
+    }
+  }
+
+  window.addEventListener('hashchange', syncByHash);
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      syncByScroll();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  if (!syncByHash()) {
+    syncByScroll();
+  }
+}
+
+initHomeNavHighlight();
+
 const listContainer = qs('#umkm-list');
 const mapContainer = qs('#umkm-map');
 const mapStatusContainer = qs('#map-status');

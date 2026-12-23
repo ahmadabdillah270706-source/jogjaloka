@@ -1,22 +1,27 @@
 /* Bingkai peta bergaya figur majalah */
 
 .map-figure {
+  width: 100%;
+  min-width: 0;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  padding: var(--space-3);
+  padding: var(--space-2);
   box-shadow: var(--shadow-sm);
 }
 
 .map-figure__canvas {
   width: 100%;
-  min-height: 360px;
-  height: 440px;
+  min-height: 280px;
+  height: clamp(280px, 50svh, 390px);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xs);
   background-color: var(--color-bg-alt);
   overflow: hidden;
   position: relative;
+  /* Isolasi stacking context agar pane/kontrol Leaflet tidak menutupi header sticky */
+  isolation: isolate;
+  z-index: 1;
 }
 
 .map-figure__placeholder {
@@ -33,15 +38,16 @@
 }
 
 .map-figure__caption {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   padding-top: var(--space-2);
+  padding-inline: var(--space-1);
   border-top: 1px solid var(--color-hairline-sogan);
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
   color: var(--color-text-muted);
 }
 
@@ -78,6 +84,7 @@
 .jl-leaflet-popup .leaflet-popup-content {
   margin: 0.85rem 1rem;
   font-family: var(--font-sans);
+  max-width: min(240px, calc(100vw - 4.5rem));
 }
 
 .jl-popup {
@@ -131,8 +138,8 @@
 }
 
 .map-figure__canvas--mini {
-  min-height: 280px;
-  height: 300px;
+  min-height: 240px;
+  height: clamp(240px, 38svh, 320px);
 }
 
 /* Marker kustom Leaflet selaras palet JogjaLoka */
@@ -162,9 +169,34 @@
   transform: rotate(-45deg) scale(1.18);
 }
 
+@media (min-width: 640px) {
+  .map-figure {
+    padding: var(--space-3);
+  }
+
+  .map-figure__canvas {
+    height: clamp(340px, 54svh, 460px);
+  }
+
+  .map-figure__caption {
+    margin-top: var(--space-3);
+    padding-inline: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+}
+
 @media (min-width: 960px) {
   .map-figure__canvas {
-    height: 540px;
+    height: clamp(380px, calc(100svh - var(--header-height) - 9.5rem), 600px);
+  }
+
+  .map-figure__canvas--mini {
+    height: clamp(260px, 36svh, 320px);
   }
 
   .map-figure--sticky {

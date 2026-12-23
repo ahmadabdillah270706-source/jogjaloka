@@ -6,14 +6,34 @@
   <title>JogjaLoka — Peta &amp; Promosi UMKM Terverifikasi Kota Yogyakarta</title>
   <meta name="description" content="Temukan UMKM kuliner, batik, kerajinan, dan oleh-oleh terverifikasi di kawasan wisata Kota Yogyakarta secara mudah dan terpercaya.">
 
-  <!-- Google Fonts dengan fallback sistem yang tetap rapi bila luring -->
+  <!-- Preload foto LCP hero (hanya slide pertama; slide 2–4 dimuat malas) -->
+  <link rel="preload" as="image" href="./assets/img/hero-bg-tugu.webp" fetchpriority="high">
+
+  <!-- Google Fonts non-blocking dengan fallback sistem yang tetap rapi bila luring -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  >
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </noscript>
 
-  <link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./assets/css/main.css">
-  <script defer src="./assets/vendor/leaflet/leaflet.js"></script>
+  <!-- CSS Beranda tergabung & terminifikasi (1 permintaan; sumber modular di css/base, layout, components, pages) -->
+  <link rel="stylesheet" href="./assets/css/home.min.css">
+  <!-- CSS Leaflet dimuat non-blocking karena peta berada di bawah lipatan awal -->
+  <link rel="preload" as="style" href="./assets/vendor/leaflet/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css"></noscript>
+
+  <!-- Modulepreload agar ES Modules diunduh paralel tanpa rantai panjang -->
+  <link rel="modulepreload" href="./assets/js/config.js">
+  <link rel="modulepreload" href="./assets/js/core/dom.js">
+  <link rel="modulepreload" href="./assets/js/core/api.js">
+  <link rel="modulepreload" href="./assets/js/datasource/apiSource.js">
+  <link rel="modulepreload" href="./assets/js/services/umkm.js">
 </head>
 <body>
   <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
@@ -63,38 +83,38 @@
       <div class="hero__slideshow" aria-hidden="true">
         <img
           class="hero__slide is-active"
-          src="./assets/img/hero-bg-tugu.jpg"
+          src="./assets/img/hero-bg-tugu.webp"
           alt=""
-          width="1440"
-          height="810"
+          width="1280"
+          height="720"
           fetchpriority="high"
           decoding="async"
           data-label="Tugu Yogyakarta · Pagi"
         >
         <img
           class="hero__slide"
-          src="./assets/img/hero-bg-malioboro.jpg"
+          data-src="./assets/img/hero-bg-malioboro.webp"
           alt=""
-          width="1440"
-          height="810"
+          width="1280"
+          height="720"
           decoding="async"
           data-label="Jalan Malioboro · Senja"
         >
         <img
           class="hero__slide"
-          src="./assets/img/hero-bg-tamansari.jpg"
+          data-src="./assets/img/hero-bg-tamansari.webp"
           alt=""
-          width="1440"
-          height="810"
+          width="1280"
+          height="720"
           decoding="async"
           data-label="Taman Sari · Pagi"
         >
         <img
           class="hero__slide"
-          src="./assets/img/hero-bg-kotagede.jpg"
+          data-src="./assets/img/hero-bg-kotagede.webp"
           alt=""
-          width="1440"
-          height="810"
+          width="1280"
+          height="720"
           decoding="async"
           data-label="Kotagede · Pagi"
         >

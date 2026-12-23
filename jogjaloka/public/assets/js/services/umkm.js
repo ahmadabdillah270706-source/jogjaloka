@@ -3,18 +3,14 @@
  */
 import { CONFIG } from '../config.js';
 import { apiRequest } from '../core/api.js';
-import { jsonSource } from '../datasource/jsonSource.js';
+import { apiSource } from '../datasource/apiSource.js';
 
-let cachedSource = null;
+let cachedSource = CONFIG.useMock ? null : apiSource;
 
 async function getSource() {
   if (cachedSource) return cachedSource;
-  if (CONFIG.useMock) {
-    cachedSource = jsonSource;
-    return cachedSource;
-  }
-  const { apiSource } = await import('../datasource/apiSource.js');
-  cachedSource = apiSource;
+  const { jsonSource } = await import('../datasource/jsonSource.js');
+  cachedSource = jsonSource;
   return cachedSource;
 }
 

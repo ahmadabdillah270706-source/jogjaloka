@@ -2,6 +2,7 @@
  * Modul Beranda JogjaLoka — F-01 (pencarian & filter), F-02 (peta interaktif OSM),
  * sinkronisasi daftar <-> marker, serta Geolocation "Dekat saya" (Haversine).
  */
+import { BASE_PATH } from '../config.js';
 import { clearElement, el, initSiteChrome, qs } from '../core/dom.js';
 import { umkmService } from '../services/umkm.js';
 import { requestCurrentLocation } from '../services/geo.js';
@@ -134,8 +135,22 @@ function initHeroSlideshow() {
   let isPaused = prefersReduced;
   let timerId = null;
 
+  function hydrateSlide(img) {
+    if (!img) return;
+    const dataSrc = img.getAttribute('data-src');
+    if (dataSrc && !img.getAttribute('src')) {
+      img.setAttribute('src', dataSrc);
+      img.removeAttribute('data-src');
+    }
+  }
+
+  function hydrateRemainingSlides() {
+    slides.forEach((img) => hydrateSlide(img));
+  }
+
   function showSlide(index) {
     current = (index + slides.length) % slides.length;
+    hydrateSlide(slides[current]);
     slides.forEach((img, idx) => {
       img.classList.toggle('is-active', idx === current);
     });
@@ -182,7 +197,10 @@ function initHeroSlideshow() {
       isPaused = !isPaused;
       updateToggleUi();
       if (isPaused) stopTimer();
-      else startTimer();
+      else {
+        hydrateRemainingSlides();
+        startTimer();
+      }
     });
   }
 
@@ -193,7 +211,24 @@ function initHeroSlideshow() {
 
   updateToggleUi();
   showSlide(0);
-  startTimer();
+
+  // Muat slide 2–4 setelah halaman selesai render agar LCP/FCP tidak terhambat
+  const scheduleSlides = () => {
+    if (!isPaused) {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(hydrateRemainingSlides, { timeout: 2000 });
+      } else {
+        window.setTimeout(hydrateRemainingSlides, 1200);
+      }
+    }
+    startTimer();
+  };
+
+  if (document.readyState === 'complete') {
+    scheduleSlides();
+  } else {
+    window.addEventListener('load', scheduleSlides, { once: true });
+  }
 }
 
 initHeroSlideshow();
@@ -216,8 +251,74 @@ const state = {
 };
 
 let mapView = null;
+let mapInitPromise = null;
+let leafletScriptPromise = null;
+let latestItems = [];
 let filterBar = null;
 let highlightedCardId = null;
+
+function loadLeafletScript() {
+  if (typeof window.L !== 'undefined') return Promise.resolve();
+  if (leafletScriptPromise) return leafletScriptPromise;
+  leafletScriptPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = `${BASE_PATH}/assets/vendor/leaflet/leaflet.js`;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => {
+      leafletScriptPromise = null;
+      reject(new Error('Gagal memuat pustaka peta lokal.'));
+    };
+    document.head.appendChild(script);
+  });
+  return leafletScriptPromise;
+}
+
+function ensureMapReady() {
+  if (mapView) return Promise.resolve(mapView);
+  if (!mapContainer) return Promise.resolve(null);
+  if (mapInitPromise) return mapInitPromise;
+
+  mapInitPromise = loadLeafletScript()
+    .then(() => {
+      mapView = createMapView(mapContainer, {
+        ariaLabel: 'Peta interaktif UMKM terverifikasi Kota Yogyakarta',
+        statusContainer: mapStatusContainer,
+        onSelect: (id) => {
+          highlightCard(id, { scroll: true });
+        },
+      });
+      if (mapView) {
+        if (state.userLocation) {
+          mapView.setUserLocation(state.userLocation.lat, state.userLocation.lng, state.userLocation.accuracy);
+        }
+        mapView.setMarkers(latestItems, { fitBounds: true });
+      }
+      return mapView;
+    })
+    .catch((err) => {
+      console.error(err);
+      mapInitPromise = null;
+      return null;
+    });
+
+  return mapInitPromise;
+}
+
+function scheduleLazyMap() {
+  if (!mapContainer) return;
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        io.disconnect();
+        ensureMapReady();
+      }
+    }, { rootMargin: '260px 0px' });
+    io.observe(mapContainer);
+  } else {
+    ensureMapReady();
+  }
+}
 
 function setStatus(message, variant = 'info') {
   if (!statusBanner) return;
@@ -321,17 +422,32 @@ function renderList(items) {
   const fragment = document.createDocumentFragment();
   for (const item of items) {
     const card = createUmkmCard(item, {
-      onHighlight: (id) => {
+      onHighlight: async (id) => {
         highlightCard(id, { scroll: false });
-        if (mapView) {
-          mapView.highlight(id, { openPopup: true, pan: true });
-          mapContainer?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        mapContainer?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        const mv = await ensureMapReady();
+        if (mv) {
+          mv.highlight(id, { openPopup: true, pan: true });
         }
       },
     });
     fragment.appendChild(card);
   }
   listContainer.appendChild(fragment);
+}
+
+function applyResults(items) {
+  latestItems = items;
+  renderList(items);
+
+  if (mapView) {
+    mapView.setMarkers(items, { fitBounds: true });
+  }
+
+  if (countNode) {
+    const sortNote = state.userLocation ? ' · diurutkan dari yang terdekat' : '';
+    countNode.textContent = `Menampilkan ${items.length} UMKM terverifikasi${sortNote}`;
+  }
 }
 
 async function refreshResults() {
@@ -351,16 +467,7 @@ async function refreshResults() {
     }
 
     const items = await umkmService.list(queryParams);
-    renderList(items);
-
-    if (mapView) {
-      mapView.setMarkers(items, { fitBounds: true });
-    }
-
-    if (countNode) {
-      const sortNote = state.userLocation ? ' · diurutkan dari yang terdekat' : '';
-      countNode.textContent = `Menampilkan ${items.length} UMKM terverifikasi${sortNote}`;
-    }
+    applyResults(items);
   } catch (err) {
     console.error(err);
     renderError(err.message || 'Terjadi gangguan saat memuat data UMKM.');
@@ -394,8 +501,9 @@ async function handleNearby() {
   try {
     const loc = await requestCurrentLocation();
     state.userLocation = loc;
-    if (mapView) {
-      mapView.setUserLocation(loc.lat, loc.lng, loc.accuracy);
+    const mv = await ensureMapReady();
+    if (mv) {
+      mv.setUserLocation(loc.lat, loc.lng, loc.accuracy);
     }
     if (filterBar) filterBar.setNearbyActive(true);
     setStatus('Menampilkan UMKM terverifikasi yang diurutkan dari lokasi terdekat Anda.');
@@ -429,24 +537,28 @@ function bindAreaCards() {
 async function bootstrap() {
   if (!listContainer) return;
 
-  mapView = createMapView(mapContainer, {
-    ariaLabel: 'Peta interaktif UMKM terverifikasi Kota Yogyakarta',
-    statusContainer: mapStatusContainer,
-    onSelect: (id) => {
-      highlightCard(id, { scroll: true });
-    },
-  });
+  renderLoading();
+  scheduleLazyMap();
 
   try {
-    const [categories, areas, allVerified] = await Promise.all([
+    const hasInitialFilter = Boolean(state.q || state.category || state.area);
+    const initialQuery = {
+      q: state.q,
+      category: state.category,
+      area: state.area,
+    };
+
+    const [categories, areas, initialItems] = await Promise.all([
       umkmService.getCategories(),
       umkmService.getAreas(),
-      umkmService.list({}),
+      umkmService.list(initialQuery),
     ]);
 
-    if (heroUmkmCount) heroUmkmCount.textContent = String(allVerified.length);
     if (heroCatCount) heroCatCount.textContent = String(categories.length);
     if (heroAreaCount) heroAreaCount.textContent = String(areas.length);
+    if (!hasInitialFilter && heroUmkmCount) {
+      heroUmkmCount.textContent = String(initialItems.length);
+    }
 
     filterBar = initFilterBar({
       categories,
@@ -463,7 +575,24 @@ async function bootstrap() {
     });
 
     bindAreaCards();
-    await refreshResults();
+    updateUrlQuery();
+    applyResults(initialItems);
+
+    // Jika halaman dibuka dengan filter aktif, perbarui total UMKM hero di latar belakang
+    if (hasInitialFilter && heroUmkmCount) {
+      const updateTotal = () => {
+        umkmService.list({})
+          .then((all) => {
+            if (heroUmkmCount) heroUmkmCount.textContent = String(all.length);
+          })
+          .catch(() => {});
+      };
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(updateTotal, { timeout: 3000 });
+      } else {
+        window.setTimeout(updateTotal, 1500);
+      }
+    }
   } catch (err) {
     console.error(err);
     renderError(err.message || 'Gagal menginisialisasi direktori UMKM.');

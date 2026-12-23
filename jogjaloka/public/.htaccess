@@ -17,9 +17,40 @@ Options -Indexes -MultiViews
 # Halaman galat 404 kustom (path absolut dari DocumentRoot sesuai subfolder XAMPP)
 ErrorDocument 404 /jogjaloka/public/404.html
 
-# Header keamanan ringan (kompatibel Apache XAMPP)
+# Header keamanan ringan & kebijakan cache efisien (kompatibel Apache XAMPP)
 <IfModule mod_headers.c>
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Aset statis gambar, font, dan vendor Leaflet: cache panjang (1 tahun)
+    <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico|woff2?)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    # Berkas CSS dan JS lokal: cache 30 hari
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+
+    # Dokumen HTML & data JSON dinamis: selalu validasi ulang
+    <FilesMatch "\.(html|json)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# Kompresi teks bila mod_deflate diaktifkan di httpd.conf
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+# Fallback header Expires bila mod_expires diaktifkan di httpd.conf
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
 </IfModule>

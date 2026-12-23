@@ -120,6 +120,84 @@ function initHomeNavHighlight() {
 
 initHomeNavHighlight();
 
+function initHeroSlideshow() {
+  const slides = Array.from(document.querySelectorAll('.hero__slide'));
+  const dots = Array.from(document.querySelectorAll('.hero-dot'));
+  const labelNode = qs('#hero-slide-label');
+  const toggleBtn = qs('#hero-slide-toggle');
+  const toggleText = qs('#hero-slide-toggle-text');
+
+  if (slides.length <= 1) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0;
+  let isPaused = prefersReduced;
+  let timerId = null;
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((img, idx) => {
+      img.classList.toggle('is-active', idx === current);
+    });
+    dots.forEach((dot, idx) => {
+      dot.setAttribute('aria-pressed', String(idx === current));
+    });
+    if (labelNode) {
+      labelNode.textContent = slides[current].getAttribute('data-label') || '';
+    }
+  }
+
+  function updateToggleUi() {
+    if (!toggleBtn || !toggleText) return;
+    toggleBtn.setAttribute('aria-pressed', String(isPaused));
+    toggleBtn.setAttribute('aria-label', isPaused ? 'Putar pergantian foto latar' : 'Jeda pergantian foto latar');
+    toggleText.textContent = isPaused ? 'Putar' : 'Jeda';
+  }
+
+  function stopTimer() {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function startTimer() {
+    stopTimer();
+    if (isPaused || document.hidden) return;
+    timerId = window.setInterval(() => showSlide(current + 1), 6000);
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = Number(dot.getAttribute('data-slide-index'));
+      if (Number.isFinite(idx)) {
+        showSlide(idx);
+        startTimer();
+      }
+    });
+  });
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      updateToggleUi();
+      if (isPaused) stopTimer();
+      else startTimer();
+    });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopTimer();
+    else startTimer();
+  });
+
+  updateToggleUi();
+  showSlide(0);
+  startTimer();
+}
+
+initHeroSlideshow();
+
 const listContainer = qs('#umkm-list');
 const mapContainer = qs('#umkm-map');
 const mapStatusContainer = qs('#map-status');

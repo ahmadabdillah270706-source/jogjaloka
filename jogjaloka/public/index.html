@@ -58,8 +58,48 @@
   </header>
 
   <main id="konten-utama">
-    <!-- Hero editorial asimetris -->
+    <!-- Hero editorial asimetris dengan latar foto Yogyakarta berganti halus -->
     <section class="hero" aria-labelledby="judul-hero">
+      <div class="hero__slideshow" aria-hidden="true">
+        <img
+          class="hero__slide is-active"
+          src="./assets/img/hero-bg-tugu.jpg"
+          alt=""
+          width="1440"
+          height="810"
+          fetchpriority="high"
+          decoding="async"
+          data-label="Tugu Yogyakarta · Pagi"
+        >
+        <img
+          class="hero__slide"
+          src="./assets/img/hero-bg-malioboro.jpg"
+          alt=""
+          width="1440"
+          height="810"
+          decoding="async"
+          data-label="Jalan Malioboro · Senja"
+        >
+        <img
+          class="hero__slide"
+          src="./assets/img/hero-bg-tamansari.jpg"
+          alt=""
+          width="1440"
+          height="810"
+          decoding="async"
+          data-label="Taman Sari · Pagi"
+        >
+        <img
+          class="hero__slide"
+          src="./assets/img/hero-bg-kotagede.jpg"
+          alt=""
+          width="1440"
+          height="810"
+          decoding="async"
+          data-label="Kotagede · Pagi"
+        >
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
       <div class="hero__pattern kawung-pattern" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__content">
@@ -111,9 +151,24 @@
           </figcaption>
         </figure>
       </div>
+
+      <div class="container hero-slideshow-wrap">
+        <div class="hero-slideshow-bar" role="region" aria-label="Kontrol foto latar beranda">
+          <span class="hero-slideshow-bar__label" id="hero-slide-label" aria-live="off">Tugu Yogyakarta · Pagi</span>
+          <div class="hero-slideshow-bar__dots" role="group" aria-label="Pilih foto latar Yogyakarta" id="hero-slide-dots">
+            <button type="button" class="hero-dot" data-slide-index="0" aria-label="Tampilkan foto Tugu Yogyakarta" aria-pressed="true"></button>
+            <button type="button" class="hero-dot" data-slide-index="1" aria-label="Tampilkan foto Jalan Malioboro" aria-pressed="false"></button>
+            <button type="button" class="hero-dot" data-slide-index="2" aria-label="Tampilkan foto Taman Sari" aria-pressed="false"></button>
+            <button type="button" class="hero-dot" data-slide-index="3" aria-label="Tampilkan foto Kotagede" aria-pressed="false"></button>
+          </div>
+          <button type="button" class="hero-pause-btn" id="hero-slide-toggle" aria-pressed="false" aria-label="Jeda pergantian foto latar">
+            <span id="hero-slide-toggle-text">Jeda</span>
+          </button>
+        </div>
+      </div>
     </section>
 
-    <!-- Bagian pencarian, daftar UMKM & peta (pratinjau statis Tahap 1) -->
+    <!-- Bagian pencarian, daftar UMKM & peta -->
     <section class="section" id="jelajah-umkm" aria-labelledby="judul-jelajah">
       <div class="container">
         <header class="section-header">

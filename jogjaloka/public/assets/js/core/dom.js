@@ -21,6 +21,12 @@ export function el(tag, attrs = {}, children = []) {
       node.textContent = String(value);
     } else if (key === 'dataset' && typeof value === 'object') {
       Object.assign(node.dataset, value);
+    } else if (key === 'htmlFor') {
+      node.setAttribute('for', String(value));
+    } else if (key === 'colSpan') {
+      node.setAttribute('colspan', String(value));
+    } else if (key === 'tabIndex') {
+      node.setAttribute('tabindex', String(value));
     } else if (key.startsWith('on') && typeof value === 'function') {
       node.addEventListener(key.slice(2).toLowerCase(), value);
     } else {

@@ -83,9 +83,10 @@ function renderDetailPanel(umkm) {
     className: 'form-control',
     placeholder: 'Wajib diisi saat menolak (minimal 5 karakter), opsional saat menyetujui.',
     rows: 3,
+    'aria-describedby': 'verify-note-err',
   });
 
-  const actionError = el('p', { className: 'form-error', role: 'alert', hidden: true });
+  const actionError = el('p', { id: 'verify-note-err', className: 'form-error', role: 'alert', hidden: true });
 
   const approveBtn = el('button', {
     type: 'button',
@@ -101,10 +102,12 @@ function renderDetailPanel(umkm) {
 
   async function submitDecision(decision) {
     actionError.hidden = true;
+    noteInput.removeAttribute('aria-invalid');
     const note = noteInput.value.trim();
     if (decision === 'rejected' && note.length < 5) {
       actionError.textContent = 'Catatan wajib diisi minimal 5 karakter saat menolak pendaftaran.';
       actionError.hidden = false;
+      noteInput.setAttribute('aria-invalid', 'true');
       noteInput.focus();
       return;
     }

@@ -140,6 +140,18 @@
   border-top: 1px solid var(--color-hairline-sogan);
 }
 
+/* Navigasi ringkas untuk halaman dashboard (selalu terlihat, rapi mulai 320px) */
+.site-header__bar--wrap {
+  flex-wrap: wrap;
+}
+
+.site-nav-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 @media (min-width: 900px) {
   .nav-toggle {
     display: none;

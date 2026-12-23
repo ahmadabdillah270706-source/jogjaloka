@@ -123,7 +123,8 @@ jogjaloka/
 - **Mode gelap:** sengaja tidak diaktifkan otomatis via `prefers-color-scheme` agar tampilan utama selalu konsisten dengan identitas visual krem editorial pada saat demonstrasi. Preferensi `prefers-reduced-motion` dihormati penuh.
 - **Konfigurasi PHP XAMPP:** batas unggah foto 2 MB. Jika foto ditolak karena melebihi batas PHP, pastikan `upload_max_filesize` dan `post_max_size` di `C:\xampp\php\php.ini` bernilai minimal `4M` lalu mulai ulang Apache.
 - **Sesi PHP lokal:** `httponly = true`, `samesite = Lax`, dan `secure` hanya diaktifkan jika koneksi HTTPS tersedia karena XAMPP lokal menggunakan HTTP.
-- **Mode data:** saat ini `USE_MOCK = true` di `public/assets/js/config.js`.
+- **Mode data:** saat ini `USE_MOCK = false` di `public/assets/js/config.js` (terhubung langsung ke API PHP + MariaDB). Ubah ke `true` bila ingin menjalankan mode demo luring dari `public/data/*.json`.
+- **Dokumentasi tambahan:** referensi endpoint di `docs/api.md` dan skenario uji demo expo di `tests/checklist-expo.md`.
 
 ---
 
@@ -132,7 +133,7 @@ jogjaloka/
 - [x] **Tahap 1 — Fondasi:** struktur folder, token desain, reset, tipografi, header/footer, `config.js`, `.htaccess` keamanan, `README.md`, dan beranda statis bertema.
 - [x] **Tahap 2 — Database & seed:** `schema.sql` (3NF, kompatibel MariaDB/MySQL), `seed.sql` (2 role, 6 kategori, 5 kawasan, 4 akun, 14 UMKM, 98 jam operasional, 41 produk, jejak verifikasi), dan `create_user.sql`.
 - [x] **Tahap 3 — Mode mock (F-01 s.d. F-04 dengan Leaflet lokal + tile OSM nyata):** `categories.json`, `areas.json`, `umkm.sample.json`, `jsonSource.js`, `geo.js` (Haversine + Geolocation ramah), `mapView.js` (marker kustom lokal, popup aman, fallback offline), sinkronisasi kartu↔marker, dan halaman detail lengkap dengan tabel jam WIB, produk Rp, mini-peta, serta tautan rute Google Maps.
-- [ ] **Tahap 4 — API PHP (endpoint publik)**
-- [ ] **Tahap 5 — Auth & dashboard pelaku UMKM**
-- [ ] **Tahap 6 — Dashboard admin dinas**
-- [ ] **Tahap 7 — Pemolesan, audit aksesibilitas & checklist uji expo**
+- [x] **Tahap 4 — API PHP (endpoint publik):** `Core/` (`Database`, `Request`, `Response`, `Router`, `Auth`, `Validator`), `Repositories/`, `Controllers/`, `public/api/index.php`, `api.js`, `apiSource.js`, dan beralih ke `USE_MOCK = false`.
+- [x] **Tahap 5 — Auth & dashboard pelaku UMKM:** `masuk.html`, `daftar.html`, `dashboard/umkm.html`, `guard.js`, `session.js`, registrasi/login sesi PHP, pin lokasi geser di peta, jam operasional 7 hari, unggah foto (maks. 2 MB), CRUD produk, dan lencana status/catatan penolakan.
+- [x] **Tahap 6 — Dashboard admin dinas:** `dashboard/admin.html`, tabel antrian dengan filter status/kategori/pencarian, panel tinjauan + mini-peta, aksi setujui/tolak (catatan wajib saat menolak), jejak verifikasi, serta tambah kategori/kawasan baru.
+- [x] **Tahap 7 — Pemolesan, audit aksesibilitas & checklist uji expo:** perbaikan pemetaan `htmlFor`/`colSpan`/`tabIndex` di `dom.js`, `aria-describedby` + `aria-invalid` pada catatan penolakan admin, navigasi dashboard responsif mulai 320px tanpa inline style, `docs/api.md`, dan `tests/checklist-expo.md`.

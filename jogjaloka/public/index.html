@@ -23,7 +23,7 @@
   </noscript>
 
   <!-- CSS Beranda tergabung & terminifikasi (1 permintaan; sumber modular di css/base, layout, components, pages) -->
-  <link rel="stylesheet" href="./assets/css/home.min.css?v=6">
+  <link rel="stylesheet" href="./assets/css/home.min.css?v=7">
   <!-- CSS Leaflet dimuat non-blocking karena peta berada di bawah lipatan awal -->
   <link rel="preload" as="style" href="./assets/vendor/leaflet/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css"></noscript>
@@ -79,11 +79,11 @@
   </header>
 
   <main id="konten-utama">
-    <!-- Hero video sinematik layar penuh -->
+    <!-- Hero foto layar penuh Yogyakarta (crossfade halus, hanya tombol Jeda/Putar) -->
     <section class="hero" aria-labelledby="judul-hero">
       <div class="hero__media" aria-hidden="true">
         <img
-          class="hero__poster"
+          class="hero__slide is-active"
           src="./assets/img/hero-bg-tugu.webp"
           alt=""
           width="1280"
@@ -91,19 +91,30 @@
           fetchpriority="high"
           decoding="async"
         >
-        <video
-          class="hero__video"
-          id="hero-video"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          poster="./assets/img/hero-bg-tugu.webp"
-          aria-hidden="true"
+        <img
+          class="hero__slide"
+          data-src="./assets/img/hero-bg-malioboro.webp"
+          alt=""
+          width="1280"
+          height="720"
+          decoding="async"
         >
-          <source src="./assets/video/jogja-hero.mp4" type="video/mp4">
-        </video>
+        <img
+          class="hero__slide"
+          data-src="./assets/img/hero-bg-tamansari.webp"
+          alt=""
+          width="1280"
+          height="720"
+          decoding="async"
+        >
+        <img
+          class="hero__slide"
+          data-src="./assets/img/hero-bg-kotagede.webp"
+          alt=""
+          width="1280"
+          height="720"
+          decoding="async"
+        >
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
 
@@ -138,8 +149,8 @@
             <path d="M7 7l5 5 5-5M7 13l5 5 5-5"/>
           </svg>
         </a>
-        <button type="button" class="hero-pause-btn" id="hero-video-toggle" aria-pressed="false" aria-label="Jeda video latar beranda">
-          <span id="hero-video-toggle-text">Jeda</span>
+        <button type="button" class="hero-pause-btn" id="hero-slide-toggle" aria-pressed="false" aria-label="Jeda pergantian foto latar beranda">
+          <span id="hero-slide-toggle-text">Jeda</span>
         </button>
       </div>
     </section>

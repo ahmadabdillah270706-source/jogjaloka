@@ -11,7 +11,7 @@
  */
 import { BASE_PATH, CONFIG } from '../config.js';
 import { el, clearElement } from '../core/dom.js';
-import { formatDistance } from '../utils/format.js';
+import { formatDistance, buildRouteUrl } from '../utils/format.js';
 
 function createIcons(L) {
   return {
@@ -38,10 +38,10 @@ function createIcons(L) {
 
 function buildPopupNode(umkm, detailHref) {
   const wrap = el('div', { className: 'jl-popup' });
-  wrap.appendChild(el('p', { className: 'jl-popup__cat', text: umkm.category_name || 'UMKM' }));
   wrap.appendChild(el('h3', { className: 'jl-popup__title', text: umkm.name }));
-  if (umkm.area_name) {
-    wrap.appendChild(el('p', { className: 'jl-popup__meta', text: `Kawasan ${umkm.area_name}` }));
+  const sub = [umkm.category_name, umkm.area_name ? `Kawasan ${umkm.area_name}` : null].filter(Boolean).join(' · ');
+  if (sub) {
+    wrap.appendChild(el('p', { className: 'jl-popup__meta', text: sub }));
   }
   if (Number.isFinite(umkm.distance_km)) {
     wrap.appendChild(el('p', {
@@ -49,11 +49,23 @@ function buildPopupNode(umkm, detailHref) {
       text: `Jarak ± ${formatDistance(umkm.distance_km)}`,
     }));
   }
-  wrap.appendChild(el('a', {
-    className: 'btn btn--primary btn--sm jl-popup__btn',
-    href: detailHref,
-    text: 'Lihat detail',
-  }));
+  const routeUrl = buildRouteUrl(umkm.latitude, umkm.longitude);
+  const actions = el('div', { className: 'jl-popup__actions' }, [
+    el('a', {
+      className: 'btn btn--indigo btn--sm jl-popup__btn',
+      href: detailHref,
+      text: 'Lihat detail',
+    }),
+    el('a', {
+      className: 'btn btn--secondary btn--sm jl-popup__btn',
+      href: routeUrl,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      'aria-label': `Rute Google Maps ke ${umkm.name}`,
+      text: 'Rute',
+    }),
+  ]);
+  wrap.appendChild(actions);
   return wrap;
 }
 
@@ -117,9 +129,10 @@ export function createMapView(container, options = {}) {
     scrollWheelZoom: options.scrollWheelZoom ?? false,
   });
 
-  // Layer tile OpenStreetMap resmi dengan atribusi wajib
+  // Layer peta ringan & bersih (Esri World Topo Map) tanpa API key
   const tileLayer = L.tileLayer(CONFIG.tileUrl, {
     maxZoom,
+    maxNativeZoom: CONFIG.tileMaxNativeZoom || 18,
     attribution: CONFIG.tileAttribution,
   });
 

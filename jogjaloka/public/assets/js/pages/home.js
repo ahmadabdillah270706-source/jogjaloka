@@ -130,55 +130,94 @@ function initHomeNavHighlight() {
 
 initHomeNavHighlight();
 
-function initHeroVideo() {
-  const video = qs('#hero-video');
-  const toggleBtn = qs('#hero-video-toggle');
-  const toggleText = qs('#hero-video-toggle-text');
-  if (!video) return;
+function initHeroSlideshow() {
+  const slides = Array.from(document.querySelectorAll('.hero__slide'));
+  const toggleBtn = qs('#hero-slide-toggle');
+  const toggleText = qs('#hero-slide-toggle-text');
+  if (slides.length <= 1) return;
 
   const prefersReduced =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0;
   let isPaused = prefersReduced;
+  let timerId = null;
+
+  function hydrateRemaining() {
+    slides.forEach((img) => {
+      const dataSrc = img.getAttribute('data-src');
+      if (dataSrc && !img.getAttribute('src')) {
+        img.setAttribute('src', dataSrc);
+        img.removeAttribute('data-src');
+      }
+    });
+  }
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((img, idx) => {
+      img.classList.toggle('is-active', idx === current);
+    });
+  }
 
   function updateUi() {
     if (!toggleBtn || !toggleText) return;
     toggleBtn.setAttribute('aria-pressed', String(isPaused));
-    toggleBtn.setAttribute('aria-label', isPaused ? 'Putar video latar beranda' : 'Jeda video latar beranda');
+    toggleBtn.setAttribute('aria-label', isPaused ? 'Putar pergantian foto latar beranda' : 'Jeda pergantian foto latar beranda');
     toggleText.textContent = isPaused ? 'Putar' : 'Jeda';
   }
 
-  function applyPlayback() {
-    if (isPaused || document.hidden) {
-      video.pause();
-    } else {
-      const p = video.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          // Browser menolak autoplay: biarkan poster tampil tenang
-        });
-      }
+  function stopTimer() {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
     }
-    updateUi();
   }
 
-  // Jika berkas video gagal dimuat, sembunyikan elemen video agar poster WebP tampil bersih
-  video.addEventListener('error', () => {
-    video.hidden = true;
-    if (toggleBtn) toggleBtn.hidden = true;
-  });
+  function startTimer() {
+    stopTimer();
+    if (isPaused || document.hidden) return;
+    timerId = window.setInterval(() => showSlide(current + 1), 6000);
+  }
 
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
       isPaused = !isPaused;
-      applyPlayback();
+      updateUi();
+      if (isPaused) stopTimer();
+      else {
+        hydrateRemaining();
+        startTimer();
+      }
     });
   }
 
-  document.addEventListener('visibilitychange', applyPlayback);
-  applyPlayback();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopTimer();
+    else startTimer();
+  });
+
+  updateUi();
+  showSlide(0);
+
+  const schedule = () => {
+    if (!isPaused) {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(hydrateRemaining, { timeout: 2000 });
+      } else {
+        window.setTimeout(hydrateRemaining, 1200);
+      }
+    }
+    startTimer();
+  };
+
+  if (document.readyState === 'complete') {
+    schedule();
+  } else {
+    window.addEventListener('load', schedule, { once: true });
+  }
 }
 
-initHeroVideo();
+initHeroSlideshow();
 
 const listContainer = qs('#umkm-list');
 const mapContainer = qs('#umkm-map');

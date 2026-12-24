@@ -18,7 +18,8 @@ export const CONFIG = Object.freeze({
   defaultMapCenter: [-7.7956, 110.3695], // Pusat Kota Yogyakarta
   defaultMapZoom: 14,
   maxMapZoom: 19,
-  tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  tileAttribution: '&copy; OpenStreetMap contributors',
+  tileMaxNativeZoom: 18,
+  tileUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+  tileAttribution: 'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>',
   nearbyRadiusKm: 3,
 });

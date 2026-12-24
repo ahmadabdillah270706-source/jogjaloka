@@ -87,15 +87,11 @@ html.js-reveal [data-reveal].is-visible {
 }
 
 .hero__content {
-  animation: jl-hero-rise 680ms var(--ease-editorial) both;
+  animation: jl-hero-rise 720ms var(--ease-editorial) both;
 }
 
-.hero-figure {
-  animation: jl-hero-rise 780ms var(--ease-editorial) 90ms both;
-}
-
-.hero-slideshow-bar {
-  animation: jl-hero-rise 720ms var(--ease-editorial) 160ms both;
+.hero__bottom-bar {
+  animation: jl-hero-rise 760ms var(--ease-editorial) 140ms both;
 }
 
 /* Hormati preferensi pengurangan gerak (WCAG 2.2 AA) */
@@ -109,8 +105,7 @@ html.js-reveal [data-reveal].is-visible {
   }
 
   .hero__content,
-  .hero-figure,
-  .hero-slideshow-bar {
+  .hero__bottom-bar {
     animation: none !important;
   }
 }

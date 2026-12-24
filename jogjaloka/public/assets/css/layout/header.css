@@ -5,8 +5,93 @@
   top: 0;
   z-index: var(--z-header);
   background-color: rgba(250, 245, 236, 0.96);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-hairline-sogan);
+  transition: background-color var(--dur-base) var(--ease-editorial),
+              border-color var(--dur-base) var(--ease-editorial),
+              box-shadow var(--dur-base) var(--ease-editorial);
+}
+
+/* Mode transparan mengambang di atas video hero beranda (saat belum di-scroll) */
+.site-header--overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, rgba(20, 15, 11, 0.56) 0%, rgba(20, 15, 11, 0.22) 65%, rgba(20, 15, 11, 0) 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
+.site-header--overlay .brand__name,
+.site-header--overlay .brand__tagline {
+  color: #faf5ec;
+  transition: color var(--dur-base) var(--ease-editorial);
+}
+
+.site-header--overlay .brand__tagline {
+  color: rgba(250, 245, 236, 0.82);
+}
+
+.site-header--overlay .nav-toggle {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+.site-header--overlay .site-nav__actions .btn {
+  border-radius: 999px;
+}
+
+.site-header--overlay .site-nav__actions .btn--secondary {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+}
+
+.site-header--overlay .site-nav__actions .btn--secondary:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.site-header--overlay.is-scrolled {
+  background: rgba(250, 245, 236, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-color: var(--color-hairline-sogan);
+  box-shadow: var(--shadow-xs);
+}
+
+.site-header--overlay.is-scrolled .brand__name {
+  color: var(--color-text);
+}
+
+.site-header--overlay.is-scrolled .brand__tagline {
+  color: var(--color-sogan);
+}
+
+.site-header--overlay.is-scrolled .nav-toggle {
+  background-color: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.site-header--overlay.is-scrolled .site-nav__actions .btn--secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+  backdrop-filter: none;
+}
+
+.site-header--overlay.is-scrolled .site-nav__actions .btn--secondary:hover {
+  background-color: var(--color-bg-alt);
+  border-color: var(--color-sogan);
+  color: var(--color-text);
 }
 
 .site-header__bar {
@@ -206,6 +291,29 @@
   .site-nav__link[aria-current="location"]::after {
     transform: scaleX(1);
     opacity: 1;
+  }
+
+  /* Teks navigasi putih tajam saat mengambang di atas video hero desktop */
+  .site-header--overlay:not(.is-scrolled) .site-nav__link {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .site-header--overlay:not(.is-scrolled) .site-nav__link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .site-header--overlay:not(.is-scrolled) .site-nav__link[aria-current="page"],
+  .site-header--overlay:not(.is-scrolled) .site-nav__link[aria-current="location"] {
+    color: #f4a27e;
+  }
+
+  .site-header--overlay:not(.is-scrolled) .site-nav__link::after {
+    background-color: #f4a27e;
+  }
+
+  .site-header--overlay:not(.is-scrolled) .site-nav__actions {
+    border-left-color: rgba(255, 255, 255, 0.28);
   }
 
   .site-nav__actions {

@@ -23,7 +23,7 @@
   </noscript>
 
   <!-- CSS Beranda tergabung & terminifikasi (1 permintaan; sumber modular di css/base, layout, components, pages) -->
-  <link rel="stylesheet" href="./assets/css/home.min.css?v=5">
+  <link rel="stylesheet" href="./assets/css/home.min.css?v=6">
   <!-- CSS Leaflet dimuat non-blocking karena peta berada di bawah lipatan awal -->
   <link rel="preload" as="style" href="./assets/vendor/leaflet/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css"></noscript>
@@ -38,7 +38,7 @@
 <body>
   <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
 
-  <header class="site-header">
+  <header class="site-header site-header--overlay" data-overlay-header>
     <div class="container site-header__bar">
       <a class="brand" href="./index.html" aria-label="Beranda JogjaLoka">
         <img class="brand__mark" src="./assets/img/logo-jogjaloka.svg" alt="" width="38" height="38">
@@ -65,6 +65,7 @@
       <nav class="site-nav" id="navigasi-utama" data-site-nav aria-label="Navigasi utama">
         <ul class="site-nav__list">
           <li><a class="site-nav__link" href="./index.html" aria-current="page">Beranda</a></li>
+          <li><a class="site-nav__link" href="#cerita-jogja">Cerita</a></li>
           <li><a class="site-nav__link" href="#jelajah-umkm">Jelajah Peta</a></li>
           <li><a class="site-nav__link" href="#kawasan-wisata">Kawasan</a></li>
           <li><a class="site-nav__link" href="#tentang-verifikasi">Verifikasi</a></li>
@@ -78,113 +79,131 @@
   </header>
 
   <main id="konten-utama">
-    <!-- Hero editorial asimetris dengan latar foto Yogyakarta berganti halus -->
+    <!-- Hero video sinematik layar penuh -->
     <section class="hero" aria-labelledby="judul-hero">
-      <div class="hero__slideshow" aria-hidden="true">
+      <div class="hero__media" aria-hidden="true">
         <img
-          class="hero__slide is-active"
+          class="hero__poster"
           src="./assets/img/hero-bg-tugu.webp"
           alt=""
           width="1280"
           height="720"
           fetchpriority="high"
           decoding="async"
-          data-label="Tugu Yogyakarta · Pagi"
         >
-        <img
-          class="hero__slide"
-          data-src="./assets/img/hero-bg-malioboro.webp"
-          alt=""
-          width="1280"
-          height="720"
-          decoding="async"
-          data-label="Jalan Malioboro · Senja"
+        <video
+          class="hero__video"
+          id="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="./assets/img/hero-bg-tugu.webp"
+          aria-hidden="true"
         >
-        <img
-          class="hero__slide"
-          data-src="./assets/img/hero-bg-tamansari.webp"
-          alt=""
-          width="1280"
-          height="720"
-          decoding="async"
-          data-label="Taman Sari · Pagi"
-        >
-        <img
-          class="hero__slide"
-          data-src="./assets/img/hero-bg-kotagede.webp"
-          alt=""
-          width="1280"
-          height="720"
-          decoding="async"
-          data-label="Kotagede · Pagi"
-        >
+          <source src="./assets/video/jogja-hero.mp4" type="video/mp4">
+        </video>
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
-      <div class="hero__pattern kawung-pattern" aria-hidden="true"></div>
+
       <div class="container hero__inner">
         <div class="hero__content">
-          <p class="eyebrow eyebrow--accent">
-            <span>Edisi Kota Yogyakarta</span>
-            <span aria-hidden="true">·</span>
-            <span>Dinas Perindagkop UKM</span>
+          <p class="hero__pill">
+            <span class="hero__pill-dot" aria-hidden="true"></span>
+            <span>Kota Yogyakarta · Dinas Perindagkop UKM</span>
           </p>
-          <h1 class="hero__title" id="judul-hero">
-            Menemukan <em>karya lokal</em> di setiap sudut wisata Jogja
-          </h1>
+          <h1 class="hero__title" id="judul-hero">JogjaLoka</h1>
+          <p class="hero__tagline">Jelajah · Temukan · Dukung Lokal</p>
           <p class="hero__lead">
             Peta terpadu dan katalog kurasi UMKM terverifikasi di sekitar Malioboro,
-            Taman Sari, Prawirotaman, Kotagede, hingga Alun-alun Kidul — agar wisatawan
-            mudah berkunjung langsung ke pelaku usaha tepercaya.
+            Taman Sari, Prawirotaman, Kotagede, hingga Alun-alun Kidul.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="#jelajah-umkm">Jelajahi UMKM</a>
-            <a class="btn btn--secondary btn--lg" href="./daftar.html">Ajukan Verifikasi Usaha</a>
+            <a class="btn btn--primary btn--lg hero__btn-primary" href="#jelajah-umkm">
+              <span>Jelajahi UMKM</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 5v14M6 13l6 6 6-6"/>
+              </svg>
+            </a>
+            <a class="btn btn--lg hero__btn-ghost" href="./daftar.html">Daftarkan Usaha</a>
           </div>
-          <dl class="hero__stats" aria-label="Ringkasan direktori">
-            <div class="hero-stat">
-              <dt class="hero-stat__label">UMKM terverifikasi</dt>
-              <dd class="hero-stat__value num-tabular" id="stat-umkm-count">11</dd>
-            </div>
-            <div class="hero-stat">
-              <dt class="hero-stat__label">Kategori usaha</dt>
-              <dd class="hero-stat__value num-tabular" id="stat-category-count">6</dd>
-            </div>
-            <div class="hero-stat">
-              <dt class="hero-stat__label">Kawasan wisata</dt>
-              <dd class="hero-stat__value num-tabular" id="stat-area-count">5</dd>
-            </div>
-          </dl>
         </div>
-
-        <figure class="hero-figure">
-          <div class="hero-figure__frame">
-            <img
-              src="./assets/img/hero-jogja-editorial.svg"
-              alt="Ilustrasi peta editorial kawasan wisata Kota Yogyakarta yang menandai Malioboro, Taman Sari, Kotagede, dan Prawirotaman"
-              width="800"
-              height="600"
-            >
-          </div>
-          <figcaption class="hero-figure__caption">
-            <span class="map-figure__fig-label">Figur 01</span>
-            <span>Ilustrasi sumbu kawasan wisata prioritas Kota Yogyakarta</span>
-          </figcaption>
-        </figure>
       </div>
 
-      <div class="container hero-slideshow-wrap">
-        <div class="hero-slideshow-bar" role="region" aria-label="Kontrol foto latar beranda">
-          <span class="hero-slideshow-bar__label" id="hero-slide-label" aria-live="off">Tugu Yogyakarta · Pagi</span>
-          <div class="hero-slideshow-bar__dots" role="group" aria-label="Pilih foto latar Yogyakarta" id="hero-slide-dots">
-            <button type="button" class="hero-dot" data-slide-index="0" aria-label="Tampilkan foto Tugu Yogyakarta" aria-pressed="true"></button>
-            <button type="button" class="hero-dot" data-slide-index="1" aria-label="Tampilkan foto Jalan Malioboro" aria-pressed="false"></button>
-            <button type="button" class="hero-dot" data-slide-index="2" aria-label="Tampilkan foto Taman Sari" aria-pressed="false"></button>
-            <button type="button" class="hero-dot" data-slide-index="3" aria-label="Tampilkan foto Kotagede" aria-pressed="false"></button>
+      <div class="container hero__bottom-bar">
+        <span class="hero__spacer" aria-hidden="true"></span>
+        <a class="hero__scroll-cue" href="#cerita-jogja" aria-label="Gulir ke cerita JogjaLoka">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 7l5 5 5-5M7 13l5 5 5-5"/>
+          </svg>
+        </a>
+        <button type="button" class="hero-pause-btn" id="hero-video-toggle" aria-pressed="false" aria-label="Jeda video latar beranda">
+          <span id="hero-video-toggle-text">Jeda</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Bagian cerita editorial + kolase foto Yogyakarta + ringkasan angka -->
+    <section class="section" id="cerita-jogja" aria-labelledby="judul-cerita">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-copy" data-reveal>
+            <p class="eyebrow eyebrow--accent">Kenali JogjaLoka</p>
+            <h2 class="story-copy__title" id="judul-cerita">Cerita dari sudut wisata Yogyakarta</h2>
+            <p class="story-copy__text">
+              Di sepanjang sumbu budaya dari Tugu Yogyakarta hingga Alun-alun Kidul,
+              ratusan pelaku UMKM merawat cita rasa gudeg kendil, batik tulis sogan,
+              perak filigri Kotagede, hingga seduhan kopi dan wedang rempah hangat.
+            </p>
+            <p class="story-copy__text">
+              JogjaLoka memetakan usaha yang telah terverifikasi Dinas Perindagkop UKM
+              Kota Yogyakarta dalam satu peta terpusat — supaya wisatawan mudah
+              berkunjung langsung, dan usaha lokal tumbuh lebih dikenal.
+            </p>
+            <div class="story-actions">
+              <a class="btn btn--secondary" href="#jelajah-umkm">
+                <span>Jelajahi peta</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn--ghost" href="#tentang-verifikasi">Standar verifikasi</a>
+            </div>
           </div>
-          <button type="button" class="hero-pause-btn" id="hero-slide-toggle" aria-pressed="false" aria-label="Jeda pergantian foto latar">
-            <span id="hero-slide-toggle-text">Jeda</span>
-          </button>
+
+          <div class="story-collage" data-reveal="scale" style="--reveal-delay:100ms">
+            <figure class="story-collage__tile story-collage__tile--tall">
+              <img src="./assets/img/hero-bg-tamansari.webp" alt="Gerbang batu bersejarah Taman Sari Yogyakarta disinari matahari pagi" width="1280" height="720" loading="lazy" decoding="async">
+            </figure>
+            <figure class="story-collage__tile story-collage__tile--square">
+              <img src="./assets/img/hero-bg-kotagede.webp" alt="Gang warisan budaya Kotagede dengan pintu kayu ukir dan genteng terakota" width="1280" height="720" loading="lazy" decoding="async">
+            </figure>
+            <figure class="story-collage__tile story-collage__tile--square">
+              <img src="./assets/img/hero-bg-malioboro.webp" alt="Koridor pedestrian Jalan Malioboro saat senja hangat" width="1280" height="720" loading="lazy" decoding="async">
+            </figure>
+            <figure class="story-collage__tile story-collage__tile--wide">
+              <img src="./assets/img/hero-bg-tugu.webp" alt="Tugu Yogyakarta di pagi hari dengan kabut keemasan" width="1280" height="720" loading="lazy" decoding="async">
+            </figure>
+          </div>
         </div>
+
+        <dl class="story-stats-card" data-reveal style="--reveal-delay:120ms" aria-label="Ringkasan direktori JogjaLoka">
+          <div class="story-stat">
+            <dd class="story-stat__value num-tabular" id="stat-umkm-count">12</dd>
+            <dt class="story-stat__label">UMKM terverifikasi dan siap dikunjungi</dt>
+          </div>
+          <div class="story-stat">
+            <dd class="story-stat__value num-tabular" id="stat-category-count">6</dd>
+            <dt class="story-stat__label">kategori usaha kuliner, batik, kriya &amp; jasa</dt>
+          </div>
+          <div class="story-stat">
+            <dd class="story-stat__value num-tabular" id="stat-area-count">5</dd>
+            <dt class="story-stat__label">kawasan wisata prioritas Kota Yogyakarta</dt>
+          </div>
+          <div class="story-stat">
+            <dd class="story-stat__value">100%</dd>
+            <dt class="story-stat__label">dikurasi langsung oleh Dinas Perindagkop UKM</dt>
+          </div>
+        </dl>
       </div>
     </section>
 

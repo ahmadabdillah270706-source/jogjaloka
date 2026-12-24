@@ -23,8 +23,8 @@ ErrorDocument 404 /jogjaloka/public/404.html
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
-    # Aset statis gambar, font, dan vendor Leaflet: cache panjang (1 tahun)
-    <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico|woff2?)$">
+    # Aset statis gambar, video, font, dan vendor Leaflet: cache panjang (1 tahun)
+    <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico|woff2?|mp4|webm)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
 

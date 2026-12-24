@@ -103,17 +103,26 @@ function initHomeNavHighlight() {
     }
   }
 
+  const headerEl = qs('[data-overlay-header]');
+
+  function syncHeaderSurface() {
+    if (!headerEl) return;
+    headerEl.classList.toggle('is-scrolled', window.scrollY > 48);
+  }
+
   window.addEventListener('hashchange', syncByHash);
   let ticking = false;
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
     window.requestAnimationFrame(() => {
+      syncHeaderSurface();
       syncByScroll();
       ticking = false;
     });
   }, { passive: true });
 
+  syncHeaderSurface();
   if (!syncByHash()) {
     syncByScroll();
   }
@@ -121,117 +130,55 @@ function initHomeNavHighlight() {
 
 initHomeNavHighlight();
 
-function initHeroSlideshow() {
-  const slides = Array.from(document.querySelectorAll('.hero__slide'));
-  const dots = Array.from(document.querySelectorAll('.hero-dot'));
-  const labelNode = qs('#hero-slide-label');
-  const toggleBtn = qs('#hero-slide-toggle');
-  const toggleText = qs('#hero-slide-toggle-text');
+function initHeroVideo() {
+  const video = qs('#hero-video');
+  const toggleBtn = qs('#hero-video-toggle');
+  const toggleText = qs('#hero-video-toggle-text');
+  if (!video) return;
 
-  if (slides.length <= 1) return;
-
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let current = 0;
+  const prefersReduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let isPaused = prefersReduced;
-  let timerId = null;
 
-  function hydrateSlide(img) {
-    if (!img) return;
-    const dataSrc = img.getAttribute('data-src');
-    if (dataSrc && !img.getAttribute('src')) {
-      img.setAttribute('src', dataSrc);
-      img.removeAttribute('data-src');
-    }
-  }
-
-  function hydrateRemainingSlides() {
-    slides.forEach((img) => hydrateSlide(img));
-  }
-
-  function showSlide(index) {
-    current = (index + slides.length) % slides.length;
-    hydrateSlide(slides[current]);
-    slides.forEach((img, idx) => {
-      img.classList.toggle('is-active', idx === current);
-    });
-    dots.forEach((dot, idx) => {
-      dot.setAttribute('aria-pressed', String(idx === current));
-    });
-    if (labelNode) {
-      labelNode.textContent = slides[current].getAttribute('data-label') || '';
-    }
-  }
-
-  function updateToggleUi() {
+  function updateUi() {
     if (!toggleBtn || !toggleText) return;
     toggleBtn.setAttribute('aria-pressed', String(isPaused));
-    toggleBtn.setAttribute('aria-label', isPaused ? 'Putar pergantian foto latar' : 'Jeda pergantian foto latar');
+    toggleBtn.setAttribute('aria-label', isPaused ? 'Putar video latar beranda' : 'Jeda video latar beranda');
     toggleText.textContent = isPaused ? 'Putar' : 'Jeda';
   }
 
-  function stopTimer() {
-    if (timerId !== null) {
-      window.clearInterval(timerId);
-      timerId = null;
-    }
-  }
-
-  function startTimer() {
-    stopTimer();
-    if (isPaused || document.hidden) return;
-    timerId = window.setInterval(() => showSlide(current + 1), 6000);
-  }
-
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      const idx = Number(dot.getAttribute('data-slide-index'));
-      if (Number.isFinite(idx)) {
-        showSlide(idx);
-        startTimer();
+  function applyPlayback() {
+    if (isPaused || document.hidden) {
+      video.pause();
+    } else {
+      const p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          // Browser menolak autoplay: biarkan poster tampil tenang
+        });
       }
-    });
+    }
+    updateUi();
+  }
+
+  // Jika berkas video gagal dimuat, sembunyikan elemen video agar poster WebP tampil bersih
+  video.addEventListener('error', () => {
+    video.hidden = true;
+    if (toggleBtn) toggleBtn.hidden = true;
   });
 
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
       isPaused = !isPaused;
-      updateToggleUi();
-      if (isPaused) stopTimer();
-      else {
-        hydrateRemainingSlides();
-        startTimer();
-      }
+      applyPlayback();
     });
   }
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopTimer();
-    else startTimer();
-  });
-
-  updateToggleUi();
-  showSlide(0);
-
-  // Muat slide 2–4 setelah halaman selesai render agar LCP/FCP tidak terhambat
-  const scheduleSlides = () => {
-    if (!isPaused) {
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(hydrateRemainingSlides, { timeout: 2000 });
-      } else {
-        window.setTimeout(hydrateRemainingSlides, 1200);
-      }
-    }
-    startTimer();
-  };
-
-  if (document.readyState === 'complete') {
-    scheduleSlides();
-  } else {
-    window.addEventListener('load', scheduleSlides, { once: true });
-  }
+  document.addEventListener('visibilitychange', applyPlayback);
+  applyPlayback();
 }
 
-initHeroSlideshow();
+initHeroVideo();
 
 const listContainer = qs('#umkm-list');
 const mapContainer = qs('#umkm-map');

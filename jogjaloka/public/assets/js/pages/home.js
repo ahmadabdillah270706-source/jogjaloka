@@ -3,7 +3,7 @@
  * sinkronisasi daftar <-> marker, serta Geolocation "Dekat saya" (Haversine).
  */
 import { BASE_PATH } from '../config.js';
-import { clearElement, el, initSiteChrome, qs } from '../core/dom.js';
+import { clearElement, el, initScrollReveal, initSiteChrome, qs } from '../core/dom.js';
 import { umkmService } from '../services/umkm.js';
 import { requestCurrentLocation } from '../services/geo.js';
 import { createMapView } from '../components/mapView.js';
@@ -420,7 +420,7 @@ function renderList(items) {
   }
 
   const fragment = document.createDocumentFragment();
-  for (const item of items) {
+  items.forEach((item, index) => {
     const card = createUmkmCard(item, {
       onHighlight: async (id) => {
         highlightCard(id, { scroll: false });
@@ -431,9 +431,13 @@ function renderList(items) {
         }
       },
     });
+    // Beri jeda kemunculan berjenjang tipis untuk 4 kartu pertama saja agar cepat & tidak kaku
+    card.setAttribute('data-reveal', '');
+    card.style.setProperty('--reveal-delay', `${Math.min(index, 3) * 70}ms`);
     fragment.appendChild(card);
-  }
+  });
   listContainer.appendChild(fragment);
+  initScrollReveal(listContainer);
 }
 
 function applyResults(items) {

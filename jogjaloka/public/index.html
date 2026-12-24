@@ -23,7 +23,7 @@
   </noscript>
 
   <!-- CSS Beranda tergabung & terminifikasi (1 permintaan; sumber modular di css/base, layout, components, pages) -->
-  <link rel="stylesheet" href="./assets/css/home.min.css?v=4">
+  <link rel="stylesheet" href="./assets/css/home.min.css?v=5">
   <!-- CSS Leaflet dimuat non-blocking karena peta berada di bawah lipatan awal -->
   <link rel="preload" as="style" href="./assets/vendor/leaflet/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css"></noscript>
@@ -191,7 +191,7 @@
     <!-- Bagian pencarian, daftar UMKM & peta -->
     <section class="section" id="jelajah-umkm" aria-labelledby="judul-jelajah">
       <div class="container">
-        <header class="section-header">
+        <header class="section-header" data-reveal>
           <p class="eyebrow">Direktori Terkurasi</p>
           <div class="section-header__meta">
             <h2 id="judul-jelajah">Cari UMKM &amp; telusuri lokasinya</h2>
@@ -199,7 +199,7 @@
           </div>
         </header>
 
-        <div class="explorer-toolbar">
+        <div class="explorer-toolbar" data-reveal="scale" style="--reveal-delay:60ms">
           <form class="search-panel" id="home-search-form" role="search" aria-label="Pencarian UMKM Yogyakarta">
             <div class="search-bar">
               <div class="search-bar__field">
@@ -267,8 +267,8 @@
           <!-- Daftar UMKM dinamis (alternatif daftar teks aksesibel untuk peta) -->
           <div class="explorer-list" id="umkm-list" aria-label="Daftar UMKM terverifikasi"></div>
 
-          <!-- Bingkai peta interaktif Leaflet + OpenStreetMap -->
-          <figure class="map-figure map-figure--sticky" aria-labelledby="keterangan-peta">
+          <!-- Bingkai peta interaktif Leaflet + OpenStreetMap (fade saja agar position:sticky tetap sempurna) -->
+          <figure class="map-figure map-figure--sticky" data-reveal="fade" style="--reveal-delay:90ms" aria-labelledby="keterangan-peta">
             <div id="map-status"></div>
             <div
               class="map-figure__canvas"
@@ -293,7 +293,7 @@
     <!-- Kawasan wisata prioritas -->
     <section class="section section--alt" id="kawasan-wisata" aria-labelledby="judul-kawasan">
       <div class="container">
-        <header class="section-header">
+        <header class="section-header" data-reveal>
           <p class="eyebrow">Peta Kawasan</p>
           <div class="section-header__meta">
             <h2 id="judul-kawasan">Lima kawasan wisata prioritas</h2>
@@ -302,23 +302,23 @@
         </header>
 
         <div class="grid grid--areas">
-          <a class="area-card" href="#jelajah-umkm" data-area-slug="malioboro">
+          <a class="area-card" data-reveal style="--reveal-delay:0ms" href="#jelajah-umkm" data-area-slug="malioboro">
             <span class="area-card__title">Malioboro</span>
             <span class="area-card__sub">Oleh-oleh, jasa &amp; kuliner</span>
           </a>
-          <a class="area-card" href="#jelajah-umkm" data-area-slug="taman-sari">
+          <a class="area-card" data-reveal style="--reveal-delay:70ms" href="#jelajah-umkm" data-area-slug="taman-sari">
             <span class="area-card__title">Taman Sari</span>
             <span class="area-card__sub">Sanggar batik &amp; kriya</span>
           </a>
-          <a class="area-card" href="#jelajah-umkm" data-area-slug="prawirotaman">
+          <a class="area-card" data-reveal style="--reveal-delay:140ms" href="#jelajah-umkm" data-area-slug="prawirotaman">
             <span class="area-card__title">Prawirotaman</span>
             <span class="area-card__sub">Kopi, kuliner &amp; mode</span>
           </a>
-          <a class="area-card" href="#jelajah-umkm" data-area-slug="kotagede">
+          <a class="area-card" data-reveal style="--reveal-delay:210ms" href="#jelajah-umkm" data-area-slug="kotagede">
             <span class="area-card__title">Kotagede</span>
             <span class="area-card__sub">Perak &amp; jajanan lawas</span>
           </a>
-          <a class="area-card" href="#jelajah-umkm" data-area-slug="alun-alun-kidul">
+          <a class="area-card" data-reveal style="--reveal-delay:280ms" href="#jelajah-umkm" data-area-slug="alun-alun-kidul">
             <span class="area-card__title">Alun-alun Kidul</span>
             <span class="area-card__sub">Kuliner malam &amp; minuman</span>
           </a>
@@ -329,13 +329,13 @@
     <!-- Tentang proses verifikasi dinas -->
     <section class="section" id="tentang-verifikasi" aria-labelledby="judul-verifikasi">
       <div class="container">
-        <header class="section-header">
+        <header class="section-header" data-reveal>
           <p class="eyebrow">Standar Kurasi</p>
           <h2 id="judul-verifikasi">Mengapa label Terverifikasi penting</h2>
         </header>
 
         <div class="grid grid--cards grid--cards-3">
-          <article class="feature-card">
+          <article class="feature-card" data-reveal style="--reveal-delay:0ms">
             <span class="feature-card__index num-tabular" aria-hidden="true">01</span>
             <h3>Pengajuan Mandiri Pelaku</h3>
             <p class="text-small text-muted">
@@ -343,7 +343,7 @@
               jam operasional, serta katalog produk dan harga rupiah secara terbuka.
             </p>
           </article>
-          <article class="feature-card">
+          <article class="feature-card" data-reveal style="--reveal-delay:90ms">
             <span class="feature-card__index num-tabular" aria-hidden="true">02</span>
             <h3>Pemeriksaan Admin Dinas</h3>
             <p class="text-small text-muted">
@@ -351,7 +351,7 @@
               Kota Yogyakarta dan dicatat riwayat keputusannya.
             </p>
           </article>
-          <article class="feature-card">
+          <article class="feature-card" data-reveal style="--reveal-delay:180ms">
             <span class="feature-card__index num-tabular" aria-hidden="true">03</span>
             <h3>Tampil ke Wisatawan</h3>
             <p class="text-small text-muted">
@@ -361,7 +361,7 @@
           </article>
         </div>
 
-        <div class="ornament-divider" aria-hidden="true">
+        <div class="ornament-divider" data-reveal="fade" aria-hidden="true">
           <span class="ornament-divider__mark">
             <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
               <ellipse cx="16" cy="8.5" rx="4" ry="6.5" fill="currentColor" fill-opacity="0.18"/>
@@ -373,7 +373,7 @@
           </span>
         </div>
 
-        <div class="cta-band">
+        <div class="cta-band" data-reveal="scale">
           <div>
             <p class="eyebrow eyebrow--accent">Untuk Pelaku UMKM</p>
             <h2>Usaha Anda berada di kawasan wisata Yogyakarta?</h2>

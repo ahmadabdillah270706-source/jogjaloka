@@ -87,4 +87,52 @@ export function initSiteChrome() {
   if (yearNode) {
     yearNode.textContent = String(new Date().getFullYear());
   }
+
+  initScrollReveal(document);
+}
+
+let revealObserver = null;
+
+function ensureRevealObserver() {
+  if (revealObserver) return revealObserver;
+  if (!('IntersectionObserver' in window)) return null;
+
+  revealObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  }, {
+    threshold: 0.08,
+    rootMargin: '0px 0px -36px 0px',
+  });
+
+  return revealObserver;
+}
+
+export function initScrollReveal(root = document) {
+  const prefersReduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = Array.from(root.querySelectorAll('[data-reveal]:not(.is-visible)'));
+  if (targets.length === 0) return;
+
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    targets.forEach((node) => node.classList.add('is-visible'));
+    return;
+  }
+
+  document.documentElement.classList.add('js-reveal');
+  const observer = ensureRevealObserver();
+  const viewH = window.innerHeight || document.documentElement.clientHeight;
+
+  targets.forEach((node) => {
+    // Jika elemen sudah masuk di area layar awal, langsung tampilkan dengan halus
+    const rect = node.getBoundingClientRect();
+    if (rect.top < viewH * 0.96 && rect.bottom > 0) {
+      window.requestAnimationFrame(() => node.classList.add('is-visible'));
+      return;
+    }
+    observer.observe(node);
+  });
 }

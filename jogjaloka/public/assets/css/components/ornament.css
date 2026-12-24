@@ -50,3 +50,67 @@
   border: 0;
   margin: 0;
 }
+
+/* Animasi kemunculan lembut saat di-scroll (editorial, tidak berlebihan) */
+html.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 620ms var(--ease-editorial),
+              transform 620ms var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.js-reveal [data-reveal="fade"] {
+  transform: none;
+  will-change: opacity;
+}
+
+html.js-reveal [data-reveal="scale"] {
+  transform: translateY(14px) scale(0.985);
+}
+
+html.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* Masuk halus pada hero saat halaman pertama dibuka (tanpa menyembunyikan LCP) */
+@keyframes jl-hero-rise {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero__content {
+  animation: jl-hero-rise 680ms var(--ease-editorial) both;
+}
+
+.hero-figure {
+  animation: jl-hero-rise 780ms var(--ease-editorial) 90ms both;
+}
+
+.hero-slideshow-bar {
+  animation: jl-hero-rise 720ms var(--ease-editorial) 160ms both;
+}
+
+/* Hormati preferensi pengurangan gerak (WCAG 2.2 AA) */
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal [data-reveal],
+  html.js-reveal [data-reveal].is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .hero__content,
+  .hero-figure,
+  .hero-slideshow-bar {
+    animation: none !important;
+  }
+}

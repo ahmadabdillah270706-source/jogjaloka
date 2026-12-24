@@ -327,7 +327,7 @@
   min-width: 0;
 }
 
-/* Pita ajakan pelaku UMKM */
+/* Pita ajakan pelaku UMKM dengan sentuhan ornamen kawung di tepi kanan */
 .cta-band {
   display: grid;
   grid-template-columns: 1fr;
@@ -335,6 +335,10 @@
   align-items: center;
   padding: var(--space-6);
   background-color: var(--color-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%236B4226' stroke-opacity='0.075' stroke-width='1.5'%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3Cellipse cx='60' cy='28' rx='13' ry='26'/%3E%3Cellipse cx='60' cy='92' rx='13' ry='26'/%3E%3Cellipse cx='28' cy='60' rx='26' ry='13'/%3E%3Cellipse cx='92' cy='60' rx='26' ry='13'/%3E%3Ccircle cx='60' cy='60' r='5' fill='%23B8862B' fill-opacity='0.14' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right -26px bottom -26px;
+  background-size: 132px 132px;
   border: 1px solid var(--color-border-strong);
   border-left: 4px solid var(--color-primary);
   border-radius: var(--radius-md);

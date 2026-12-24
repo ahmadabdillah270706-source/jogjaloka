@@ -17,7 +17,9 @@
 
 .section--alt {
   background-color: var(--color-bg-alt);
-  border-block: 1px solid var(--color-hairline-sogan);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%236B4226' stroke-opacity='0.06' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M-10 30 Q10 10 30 30 T70 30 T110 30'/%3E%3Cpath d='M-10 70 Q10 50 30 70 T70 70 T110 70'/%3E%3Cpath d='M10 10 L30 30 M50 10 L70 30 M10 50 L30 70 M50 50 L70 70' stroke='%23B8862B' stroke-opacity='0.075'/%3E%3Ccircle cx='20' cy='20' r='2.5' fill='%236B4226' fill-opacity='0.05' stroke='none'/%3E%3Ccircle cx='60' cy='60' r='2.5' fill='%236B4226' fill-opacity='0.05' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  border-block: 1px solid var(--color-hairline-gold);
 }
 
 .section--tight {
@@ -31,6 +33,17 @@
   margin-bottom: var(--space-6);
   padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--color-hairline-gold);
+}
+
+/* Ornamen kecil wajik emas bernuansa batik pada label section */
+.section-header .eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-gold);
+  transform: rotate(45deg);
+  flex: 0 0 auto;
 }
 
 .section-header__meta {

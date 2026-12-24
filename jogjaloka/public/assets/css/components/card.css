@@ -100,7 +100,7 @@
   gap: var(--space-2);
 }
 
-/* Kartu kawasan wisata ringkas */
+/* Kartu kawasan wisata ringkas dengan cap batik kawung tipis di sudut */
 .area-card {
   display: flex;
   flex-direction: column;
@@ -108,21 +108,27 @@
   gap: var(--space-2);
   padding: var(--space-4);
   background-color: var(--color-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='0 0 68 68'%3E%3Cg fill='none' stroke='%236B4226' stroke-opacity='0.11' stroke-width='1.2'%3E%3Ccircle cx='34' cy='34' r='9'/%3E%3Cellipse cx='34' cy='16' rx='7' ry='14'/%3E%3Cellipse cx='34' cy='52' rx='7' ry='14'/%3E%3Cellipse cx='16' cy='34' rx='14' ry='7'/%3E%3Cellipse cx='52' cy='34' rx='14' ry='7'/%3E%3Ccircle cx='34' cy='34' r='3' fill='%23B8862B' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right -16px bottom -16px;
+  background-size: 68px 68px;
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-gold);
   border-radius: var(--radius-sm);
   text-decoration: none;
   color: var(--color-text);
-  min-height: 108px;
+  min-height: 112px;
   box-shadow: var(--shadow-xs);
   transition: border-color var(--dur-fast) var(--ease-editorial),
-              box-shadow var(--dur-fast) var(--ease-editorial);
+              box-shadow var(--dur-fast) var(--ease-editorial),
+              background-position var(--dur-fast) var(--ease-editorial);
 }
 
 .area-card:hover {
   border-color: var(--color-primary);
   border-top-color: var(--color-primary);
   box-shadow: var(--shadow-sm);
+  background-position: right -12px bottom -12px;
   color: var(--color-text);
 }
 
@@ -145,7 +151,12 @@
   gap: var(--space-3);
   padding: var(--space-5);
   background-color: var(--color-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%231F3A5F' stroke-opacity='0.065' stroke-width='1.2'%3E%3Ccircle cx='38' cy='38' r='10'/%3E%3Cellipse cx='38' cy='18' rx='8' ry='16'/%3E%3Cellipse cx='38' cy='58' rx='8' ry='16'/%3E%3Cellipse cx='18' cy='38' rx='16' ry='8'/%3E%3Cellipse cx='58' cy='38' rx='16' ry='8'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right -18px top -18px;
+  background-size: 76px 76px;
   border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-gold);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-xs);
 }

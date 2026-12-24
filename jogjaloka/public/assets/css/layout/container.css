@@ -13,11 +13,14 @@
 
 .section {
   padding-block: var(--space-7);
+  background-color: var(--color-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%236B4226' stroke-opacity='0.065' stroke-width='1'%3E%3Ccircle cx='38' cy='38' r='10.5'/%3E%3Cellipse cx='38' cy='18' rx='8' ry='16'/%3E%3Cellipse cx='38' cy='58' rx='8' ry='16'/%3E%3Cellipse cx='18' cy='38' rx='16' ry='8'/%3E%3Cellipse cx='58' cy='38' rx='16' ry='8'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='76' cy='0' r='6'/%3E%3Ccircle cx='0' cy='76' r='6'/%3E%3Ccircle cx='76' cy='76' r='6'/%3E%3Ccircle cx='38' cy='38' r='2.2' fill='%23B8862B' fill-opacity='0.11' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 76px 76px;
 }
 
 .section--alt {
   background-color: var(--color-bg-alt);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%236B4226' stroke-opacity='0.06' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M-10 30 Q10 10 30 30 T70 30 T110 30'/%3E%3Cpath d='M-10 70 Q10 50 30 70 T70 70 T110 70'/%3E%3Cpath d='M10 10 L30 30 M50 10 L70 30 M10 50 L30 70 M50 50 L70 70' stroke='%23B8862B' stroke-opacity='0.075'/%3E%3Ccircle cx='20' cy='20' r='2.5' fill='%236B4226' fill-opacity='0.05' stroke='none'/%3E%3Ccircle cx='60' cy='60' r='2.5' fill='%236B4226' fill-opacity='0.05' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%236B4226' stroke-opacity='0.095' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M-10 30 Q10 10 30 30 T70 30 T110 30'/%3E%3Cpath d='M-10 70 Q10 50 30 70 T70 70 T110 70'/%3E%3Cpath d='M10 10 L30 30 M50 10 L70 30 M10 50 L30 70 M50 50 L70 70' stroke='%23B8862B' stroke-opacity='0.11'/%3E%3Ccircle cx='20' cy='20' r='2.5' fill='%236B4226' fill-opacity='0.075' stroke='none'/%3E%3Ccircle cx='60' cy='60' r='2.5' fill='%236B4226' fill-opacity='0.075' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 80px 80px;
   border-block: 1px solid var(--color-hairline-gold);
 }

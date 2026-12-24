@@ -2,6 +2,9 @@
 
 .dashboard-shell {
   padding-block: var(--space-6) var(--space-8);
+  background-color: var(--color-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%236B4226' stroke-opacity='0.055' stroke-width='1'%3E%3Ccircle cx='38' cy='38' r='10.5'/%3E%3Cellipse cx='38' cy='18' rx='8' ry='16'/%3E%3Cellipse cx='38' cy='58' rx='8' ry='16'/%3E%3Cellipse cx='18' cy='38' rx='16' ry='8'/%3E%3Cellipse cx='58' cy='38' rx='16' ry='8'/%3E%3Ccircle cx='38' cy='38' r='2.2' fill='%23B8862B' fill-opacity='0.095' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 76px 76px;
 }
 
 .dashboard-header {

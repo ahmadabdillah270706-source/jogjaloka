@@ -23,7 +23,7 @@
   </noscript>
 
   <!-- CSS Beranda tergabung & terminifikasi (1 permintaan; sumber modular di css/base, layout, components, pages) -->
-  <link rel="stylesheet" href="./assets/css/home.min.css?v=9">
+  <link rel="stylesheet" href="./assets/css/home.min.css?v=10">
   <!-- CSS Leaflet dimuat non-blocking karena peta berada di bawah lipatan awal -->
   <link rel="preload" as="style" href="./assets/vendor/leaflet/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css"></noscript>
@@ -96,6 +96,7 @@
           id="hero-video"
           autoplay
           muted
+          loop
           playsinline
           preload="auto"
           poster="./assets/img/hero-video-poster.webp"
@@ -103,7 +104,6 @@
         >
           <source src="./assets/video/jogjaloka-hero.mp4" type="video/mp4">
         </video>
-        <div class="hero__loop-curtain" id="hero-loop-curtain" aria-hidden="true"></div>
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
 

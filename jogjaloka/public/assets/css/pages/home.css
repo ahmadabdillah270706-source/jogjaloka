@@ -36,20 +36,6 @@
   object-position: center;
 }
 
-/* Tirai fade-out / fade-in lembut agar pengulangan video tidak terasa patah */
-.hero__loop-curtain {
-  position: absolute;
-  inset: 0;
-  background-color: #1f1712;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 720ms ease-in-out;
-}
-
-.hero__loop-curtain.is-fading {
-  opacity: 0.92;
-}
-
 /* Vignette gelap hangat agar teks putih tajam tanpa kotak berat */
 .hero__scrim {
   position: absolute;

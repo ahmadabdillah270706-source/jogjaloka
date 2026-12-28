@@ -132,13 +132,10 @@ initHomeNavHighlight();
 
 function initHeroVideo() {
   const video = qs('#hero-video');
-  const curtain = qs('#hero-loop-curtain');
   if (!video) return;
 
   const prefersReduced =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FADE_LEAD_SECONDS = 0.78;
-  let isRestarting = false;
 
   function playSafe() {
     if (prefersReduced || document.hidden) {
@@ -153,45 +150,11 @@ function initHeroVideo() {
     }
   }
 
-  // Mulai fade-out halus tepat sebelum video berakhir
-  video.addEventListener('timeupdate', () => {
-    if (!curtain || isRestarting || !Number.isFinite(video.duration) || video.duration <= 0) return;
-    const remaining = video.duration - video.currentTime;
-    if (remaining <= FADE_LEAD_SECONDS && !curtain.classList.contains('is-fading')) {
-      curtain.classList.add('is-fading');
-    }
-  });
-
-  // Saat berakhir, ulang dari awal sambil tirai tetap gelap lalu fade-in mulus
-  video.addEventListener('ended', () => {
-    isRestarting = true;
-    if (curtain) curtain.classList.add('is-fading');
-    window.setTimeout(() => {
-      video.currentTime = 0;
-      playSafe();
-      window.requestAnimationFrame(() => {
-        window.setTimeout(() => {
-          if (curtain) curtain.classList.remove('is-fading');
-          isRestarting = false;
-        }, 120);
-      });
-    }, 260);
-  });
-
   video.addEventListener('error', () => {
     video.hidden = true;
-    if (curtain) curtain.hidden = true;
   });
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      video.pause();
-    } else {
-      if (curtain && !isRestarting) curtain.classList.remove('is-fading');
-      playSafe();
-    }
-  });
-
+  document.addEventListener('visibilitychange', playSafe);
   playSafe();
 }
 

@@ -23,7 +23,7 @@
   </noscript>
 
   <!-- CSS Beranda tergabung & terminifikasi (1 permintaan; sumber modular di css/base, layout, components, pages) -->
-  <link rel="stylesheet" href="./assets/css/home.min.css?v=8">
+  <link rel="stylesheet" href="./assets/css/home.min.css?v=9">
   <!-- CSS Leaflet dimuat non-blocking karena peta berada di bawah lipatan awal -->
   <link rel="preload" as="style" href="./assets/vendor/leaflet/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css"></noscript>
@@ -96,7 +96,6 @@
           id="hero-video"
           autoplay
           muted
-          loop
           playsinline
           preload="auto"
           poster="./assets/img/hero-video-poster.webp"
@@ -104,6 +103,7 @@
         >
           <source src="./assets/video/jogjaloka-hero.mp4" type="video/mp4">
         </video>
+        <div class="hero__loop-curtain" id="hero-loop-curtain" aria-hidden="true"></div>
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
 
@@ -132,15 +132,11 @@
       </div>
 
       <div class="container hero__bottom-bar">
-        <span class="hero__spacer" aria-hidden="true"></span>
         <a class="hero__scroll-cue" href="#cerita-jogja" aria-label="Gulir ke cerita JogjaLoka">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M7 7l5 5 5-5M7 13l5 5 5-5"/>
           </svg>
         </a>
-        <button type="button" class="hero-pause-btn" id="hero-video-toggle" aria-pressed="false" aria-label="Jeda video latar beranda">
-          <span id="hero-video-toggle-text">Jeda</span>
-        </button>
       </div>
     </section>
 

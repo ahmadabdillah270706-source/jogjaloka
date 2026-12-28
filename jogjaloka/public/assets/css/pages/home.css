@@ -36,6 +36,20 @@
   object-position: center;
 }
 
+/* Tirai fade-out / fade-in lembut agar pengulangan video tidak terasa patah */
+.hero__loop-curtain {
+  position: absolute;
+  inset: 0;
+  background-color: #1f1712;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 720ms ease-in-out;
+}
+
+.hero__loop-curtain.is-fading {
+  opacity: 0.92;
+}
+
 /* Vignette gelap hangat agar teks putih tajam tanpa kotak berat */
 .hero__scrim {
   position: absolute;
@@ -146,15 +160,14 @@
   color: #ffffff;
 }
 
-/* Bilah bawah hero: scroll chevron tengah & kontrol jeda video kanan */
+/* Bilah bawah hero: panah gulir di tengah */
 .hero__bottom-bar {
   position: relative;
   z-index: 2;
   margin-top: var(--space-5);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  justify-content: center;
 }
 
 .hero__scroll-cue {
@@ -166,7 +179,6 @@
   border-radius: 999px;
   color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
-  margin-inline: auto;
   animation: jl-float-down 2.2s ease-in-out infinite;
 }
 
@@ -178,37 +190,6 @@
 @keyframes jl-float-down {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(6px); }
-}
-
-.hero-pause-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  min-width: 72px;
-  min-height: 40px;
-  padding: 0.35rem 0.9rem;
-  font-size: var(--text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
-  color: #faf5ec;
-  background-color: rgba(25, 19, 14, 0.46);
-  border: 1px solid rgba(250, 245, 236, 0.34);
-  border-radius: 999px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  cursor: pointer;
-}
-
-.hero-pause-btn:hover {
-  background-color: rgba(25, 19, 14, 0.68);
-  border-color: #faf5ec;
-}
-
-.hero__spacer {
-  width: 72px;
-  display: none;
 }
 
 /* Section Cerita JogjaLoka (split teks + kolase foto + kartu angka terpadu) */
@@ -397,10 +378,6 @@
 }
 
 @media (min-width: 768px) {
-  .hero__spacer {
-    display: block;
-  }
-
   .story-stats-card {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

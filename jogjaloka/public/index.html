@@ -6,8 +6,8 @@
   <title>JogjaLoka — Peta &amp; Promosi UMKM Terverifikasi Kota Yogyakarta</title>
   <meta name="description" content="Temukan UMKM kuliner, batik, kerajinan, dan oleh-oleh terverifikasi di kawasan wisata Kota Yogyakarta secara mudah dan terpercaya.">
 
-  <!-- Preload foto LCP hero (hanya slide pertama; slide 2–4 dimuat malas) -->
-  <link rel="preload" as="image" href="./assets/img/hero-bg-tugu.webp" fetchpriority="high">
+  <!-- Preload poster video hero agar frame pertama tampil instan -->
+  <link rel="preload" as="image" href="./assets/img/hero-video-poster.webp" fetchpriority="high">
 
   <!-- Google Fonts non-blocking dengan fallback sistem yang tetap rapi bila luring -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
   </noscript>
 
   <!-- CSS Beranda tergabung & terminifikasi (1 permintaan; sumber modular di css/base, layout, components, pages) -->
-  <link rel="stylesheet" href="./assets/css/home.min.css?v=7">
+  <link rel="stylesheet" href="./assets/css/home.min.css?v=8">
   <!-- CSS Leaflet dimuat non-blocking karena peta berada di bawah lipatan awal -->
   <link rel="preload" as="style" href="./assets/vendor/leaflet/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css"></noscript>
@@ -79,42 +79,31 @@
   </header>
 
   <main id="konten-utama">
-    <!-- Hero foto layar penuh Yogyakarta (crossfade halus, hanya tombol Jeda/Putar) -->
+    <!-- Hero video latar penuh layar Yogyakarta -->
     <section class="hero" aria-labelledby="judul-hero">
       <div class="hero__media" aria-hidden="true">
         <img
-          class="hero__slide is-active"
-          src="./assets/img/hero-bg-tugu.webp"
+          class="hero__poster"
+          src="./assets/img/hero-video-poster.webp"
           alt=""
           width="1280"
           height="720"
           fetchpriority="high"
           decoding="async"
         >
-        <img
-          class="hero__slide"
-          data-src="./assets/img/hero-bg-malioboro.webp"
-          alt=""
-          width="1280"
-          height="720"
-          decoding="async"
+        <video
+          class="hero__video"
+          id="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="./assets/img/hero-video-poster.webp"
+          aria-hidden="true"
         >
-        <img
-          class="hero__slide"
-          data-src="./assets/img/hero-bg-tamansari.webp"
-          alt=""
-          width="1280"
-          height="720"
-          decoding="async"
-        >
-        <img
-          class="hero__slide"
-          data-src="./assets/img/hero-bg-kotagede.webp"
-          alt=""
-          width="1280"
-          height="720"
-          decoding="async"
-        >
+          <source src="./assets/video/jogjaloka-hero.mp4" type="video/mp4">
+        </video>
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
 
@@ -149,8 +138,8 @@
             <path d="M7 7l5 5 5-5M7 13l5 5 5-5"/>
           </svg>
         </a>
-        <button type="button" class="hero-pause-btn" id="hero-slide-toggle" aria-pressed="false" aria-label="Jeda pergantian foto latar beranda">
-          <span id="hero-slide-toggle-text">Jeda</span>
+        <button type="button" class="hero-pause-btn" id="hero-video-toggle" aria-pressed="false" aria-label="Jeda video latar beranda">
+          <span id="hero-video-toggle-text">Jeda</span>
         </button>
       </div>
     </section>

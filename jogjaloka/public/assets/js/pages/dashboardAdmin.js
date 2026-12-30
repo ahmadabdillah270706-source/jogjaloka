@@ -274,7 +274,7 @@ qs('#add-area-form')?.addEventListener('submit', async (event) => {
     nameIn.value = '';
     latIn.value = '';
     lngIn.value = '';
-    showToast('Kawasan wisata baru ditambahkan.', 'success');
+    showToast('Kawasan baru ditambahkan.', 'success');
   } catch (err) {
     showToast(err.message || 'Gagal menambah kawasan.', 'error');
   }

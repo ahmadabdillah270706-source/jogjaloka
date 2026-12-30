@@ -31,7 +31,7 @@ Saat gagal:
 | Metode | Endpoint | Keterangan |
 | --- | --- | --- |
 | `GET` | `/api/categories` | Daftar kategori UMKM (`id`, `name`, `slug`). |
-| `GET` | `/api/areas` | Daftar kawasan wisata (`id`, `name`, `slug`, `latitude`, `longitude`). |
+| `GET` | `/api/areas` | Daftar kawasan cakupan (`id`, `name`, `slug`, `latitude`, `longitude`; saat ini 1 kawasan: `Prawirotaman`). |
 | `GET` | `/api/umkm` | Daftar UMKM **khusus status `verified`**. Query opsional: `q`, `category` (slug/id), `area` (slug/id), `lat`, `lng`, `radius` (km, Haversine). |
 | `GET` | `/api/umkm/{id}` | Detail lengkap satu UMKM `verified` (jam operasional, produk, galeri foto). Mengembalikan `404` bila belum terverifikasi. |
 | `GET` | `/api/umkm/{id}/products` | Daftar produk untuk UMKM `verified` (pemilik/admin juga dapat melihat milik sendiri yang belum terverifikasi). |
@@ -71,4 +71,4 @@ Saat gagal:
 | `GET` | `/api/admin/umkm/{id}` | Detail lengkap pengajuan termasuk email pemilik dan seluruh riwayat `verifications`. |
 | `PATCH` | `/api/admin/umkm/{id}/verify` | Setujui atau tolak (`decision`: `verified` / `rejected`, `note`). **Wajib mengisi `note` ≥ 5 karakter saat menolak.** Setiap keputusan dicatat di tabel `umkm_verifications`. |
 | `POST` | `/api/admin/categories` | Menambah kategori baru (`name`). |
-| `POST` | `/api/admin/areas` | Menambah kawasan wisata baru (`name`, `latitude`, `longitude`). |
+| `POST` | `/api/admin/areas` | Menambah kawasan baru (`name`, `latitude`, `longitude`). |

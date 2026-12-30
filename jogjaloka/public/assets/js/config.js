@@ -15,8 +15,8 @@ export const CONFIG = Object.freeze({
   dataBase: `${BASE_PATH}/data`,
   uploadsBase: `${BASE_PATH}/uploads`,
   timezone: 'Asia/Jakarta',
-  defaultMapCenter: [-7.7956, 110.3695], // Pusat Kota Yogyakarta
-  defaultMapZoom: 14,
+  defaultMapCenter: [-7.8192, 110.3714], // Pusat Kawasan Prawirotaman, Yogyakarta
+  defaultMapZoom: 16,
   maxMapZoom: 19,
   tileMaxNativeZoom: 18,
   tileUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',

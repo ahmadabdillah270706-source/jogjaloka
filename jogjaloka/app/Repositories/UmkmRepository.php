@@ -555,12 +555,13 @@ final class UmkmRepository
         }
 
         $fallbackBySlug = [
-            'kuliner'       => 'assets/img/card-kuliner.svg',
-            'kerajinan'     => 'assets/img/card-kerajinan.svg',
-            'fashion-batik' => 'assets/img/card-batik.svg',
-            'oleh-oleh'     => 'assets/img/card-oleh-oleh.svg',
-            'jasa'          => 'assets/img/card-jasa.svg',
-            'minuman'       => 'assets/img/card-minuman.svg',
+            'kuliner'        => 'assets/img/card-kuliner.svg',
+            'kerajinan'      => 'assets/img/card-kerajinan.svg',
+            'fashion-batik'  => 'assets/img/card-batik.svg',
+            'oleh-oleh'      => 'assets/img/card-oleh-oleh.svg',
+            'jasa'           => 'assets/img/card-jasa.svg',
+            'minuman'        => 'assets/img/card-minuman.svg',
+            'produk-kreatif' => 'assets/img/card-kreatif.svg',
         ];
 
         $result = [];

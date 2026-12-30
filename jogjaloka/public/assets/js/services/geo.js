@@ -18,7 +18,7 @@ export function haversineKm(lat1, lng1, lat2, lng2) {
 export function requestCurrentLocation() {
   return new Promise((resolve, reject) => {
     if (!('geolocation' in navigator)) {
-      reject(new Error('Peramban Anda belum mendukung fitur lokasi otomatis. Anda tetap dapat memilih kawasan wisata secara manual.'));
+      reject(new Error('Peramban Anda belum mendukung fitur lokasi otomatis. Anda tetap dapat menelusuri direktori UMKM Prawirotaman secara manual.'));
       return;
     }
 
@@ -31,13 +31,13 @@ export function requestCurrentLocation() {
         });
       },
       (err) => {
-        let message = 'Lokasi belum dapat diakses saat ini. Silakan pilih kawasan wisata secara manual.';
+        let message = 'Lokasi belum dapat diakses saat ini. Anda tetap dapat menelusuri direktori UMKM Prawirotaman berdasarkan kategori.';
         if (err && err.code === 1) {
-          message = 'Izin lokasi ditolak. Tidak masalah — Anda tetap dapat menelusuri UMKM berdasarkan kategori atau kawasan wisata.';
+          message = 'Izin lokasi ditolak. Tidak masalah — Anda tetap dapat menelusuri UMKM Prawirotaman berdasarkan kategori.';
         } else if (err && err.code === 2) {
-          message = 'Posisi Anda belum dapat ditentukan oleh perangkat. Coba pilih kawasan wisata di menu filter.';
+          message = 'Posisi Anda belum dapat ditentukan oleh perangkat. Coba gunakan filter kategori di atas.';
         } else if (err && err.code === 3) {
-          message = 'Permintaan lokasi melebihi batas waktu. Silakan coba lagi atau gunakan filter kawasan.';
+          message = 'Permintaan lokasi melebihi batas waktu. Silakan coba lagi atau gunakan filter kategori.';
         }
         reject(new Error(message));
       },

@@ -28,5 +28,10 @@
         "id": 6,
         "name": "Minuman",
         "slug": "minuman"
+    },
+    {
+        "id": 7,
+        "name": "Produk Kreatif",
+        "slug": "produk-kreatif"
     }
 ]

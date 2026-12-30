@@ -1,15 +1,18 @@
 # JogjaLoka
 
-Sistem Pemetaan dan Promosi UMKM Terverifikasi berbasis web untuk kawasan wisata Kota Yogyakarta.
-Dikembangkan untuk **Dinas Perindustrian, Koperasi, Usaha Kecil dan Menengah Kota Yogyakarta** sebagai proyek mata kuliah **Pengembangan Aplikasi Berbasis Web (SIF302)**.
+Sistem Pemetaan dan Direktori UMKM berbasis web yang berfokus pada **kawasan Prawirotaman, Yogyakarta**.
+Dikembangkan sebagai proyek mata kuliah **Pengembangan Aplikasi Berbasis Web (SIF302)** — Kelompok 9.
+
+> **Catatan Data Demonstrasi:** Seluruh usaha, alamat, koordinat titik simulasi, nomor kontak contoh (`0800000011xx`), harga produk, dan status verifikasi dalam repository ini merupakan **data simulasi/demonstrasi** untuk keperluan akademik dan demo aplikasi, **bukan** data resmi Dinas.
 
 ---
 
 ## Ringkasan Peran & Fitur
 
-- **Wisatawan (tanpa login):** mencari UMKM berdasarkan nama, kategori, kata kunci produk, kawasan wisata, dan jarak terdekat (*Geolocation*), melihat peta interaktif, halaman detail, dan tautan navigasi rute eksternal.
+- **Wisatawan (tanpa login):** mencari UMKM Prawirotaman berdasarkan nama, kategori, kata kunci produk, dan jarak terdekat (*Geolocation* + Haversine), melihat peta interaktif, halaman detail, serta tautan navigasi rute eksternal.
 - **Pelaku UMKM (login):** mendaftarkan usaha dengan pin lokasi di peta, mengatur jam operasional, dan mengelola produk miliknya sendiri.
 - **Admin Dinas (login):** memantau antrian verifikasi, menyaring status/kategori, serta menyetujui atau menolak pendaftaran (catatan wajib saat menolak).
+- **Catatan cakupan aktor:** sistem autentikasi aktif yang sudah berjalan memakai 2 peran database (`pelaku_umkm` dan `admin_dinas`) serta akses publik bagi Wisatawan. Penambahan peran khusus `staf_dinas` / `kepala_dinas` dapat dilakukan lewat migrasi terpisah tanpa mengganggu mekanisme login saat ini.
 
 **Sengaja tidak dibuat:** pembayaran online, pemesanan, chat, rekomendasi AI, dan unggah video (opsional hanya kolom `video_url` berisi tautan).
 
@@ -20,7 +23,7 @@ Dikembangkan untuk **Dinas Perindustrian, Koperasi, Usaha Kecil dan Menengah Kot
 - **Front-end:** HTML5 semantik, CSS murni (tanpa Bootstrap/Tailwind), Vanilla JavaScript ES Modules (`<script type="module">`).
 - **Back-end:** PHP 8.x + PDO tipis (tanpa Composer/framework). Ekstensi yang dipakai: `pdo_mysql`, `mbstring`, `fileinfo`.
 - **Database:** MySQL / MariaDB XAMPP (`ENGINE=InnoDB`, `utf8mb4_unicode_ci`, tanpa `JSON`, tanpa `ST_Distance_Sphere`).
-- **Peta:** Leaflet (disimpan lokal di `public/assets/vendor/leaflet/` tanpa CDN pada Tahap 3) dengan tile layer OpenStreetMap (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`), pusat awal Yogyakarta (`-7.7956, 110.3695`), zoom awal `14`, `maxZoom: 19`, atribusi wajib `© OpenStreetMap contributors`, ikon marker kustom lokal, *Geolocation* + Haversine untuk tombol "Dekat saya", marker geser di form pelaku, tautan rute Google Maps tanpa API key, serta pesan ramah & daftar teks cadangan bila offline.
+- **Peta:** Leaflet (disimpan lokal di `public/assets/vendor/leaflet/` tanpa CDN) dengan tile layer Esri World Topo Map (`https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}`, `maxNativeZoom: 18`, `maxZoom: 19`, atribusi `Tiles © Esri`), pusat awal **Prawirotaman, Yogyakarta** (`-7.8192, 110.3714`), zoom awal `16`, ikon marker kustom lokal, *Geolocation* + Haversine untuk tombol "Dekat saya", marker geser di form pelaku, tautan rute Google Maps tanpa API key, serta pesan ramah & daftar teks cadangan bila offline.
 
 ---
 
@@ -131,8 +134,8 @@ jogjaloka/
 ## Status Tahapan
 
 - [x] **Tahap 1 — Fondasi:** struktur folder, token desain, reset, tipografi, header/footer, `config.js`, `.htaccess` keamanan, `README.md`, dan beranda statis bertema.
-- [x] **Tahap 2 — Database & seed:** `schema.sql` (3NF, kompatibel MariaDB/MySQL), `seed.sql` (2 role, 6 kategori, 5 kawasan, 4 akun, 14 UMKM, 98 jam operasional, 41 produk, jejak verifikasi), dan `create_user.sql`.
-- [x] **Tahap 3 — Mode mock (F-01 s.d. F-04 dengan Leaflet lokal + tile OSM nyata):** `categories.json`, `areas.json`, `umkm.sample.json`, `jsonSource.js`, `geo.js` (Haversine + Geolocation ramah), `mapView.js` (marker kustom lokal, popup aman, fallback offline), sinkronisasi kartu↔marker, dan halaman detail lengkap dengan tabel jam WIB, produk Rp, mini-peta, serta tautan rute Google Maps.
+- [x] **Tahap 2 — Database & seed (cakupan Prawirotaman):** `schema.sql` (3NF, kompatibel MariaDB/MySQL), `seed.sql` (2 role, **7 kategori** termasuk Produk Kreatif, **1 kawasan** yaitu Prawirotaman, 4 akun demo, **12 UMKM simulasi** — 9 `verified`, 2 `pending`, 1 `rejected` — 84 jam operasional, 36 produk, jejak verifikasi simulasi), dan `create_user.sql`.
+- [x] **Tahap 3 — Mode mock (F-01 s.d. F-04 dengan Leaflet lokal):** `categories.json`, `areas.json`, `umkm.sample.json` yang disinkronkan dari database Prawirotaman, `jsonSource.js`, `geo.js` (Haversine + Geolocation ramah), `mapView.js` (marker kustom lokal, popup aman, fallback offline), sinkronisasi kartu↔marker, dan halaman detail lengkap dengan tabel jam WIB, produk Rp, mini-peta, serta tautan rute Google Maps.
 - [x] **Tahap 4 — API PHP (endpoint publik):** `Core/` (`Database`, `Request`, `Response`, `Router`, `Auth`, `Validator`), `Repositories/`, `Controllers/`, `public/api/index.php`, `api.js`, `apiSource.js`, dan beralih ke `USE_MOCK = false`.
 - [x] **Tahap 5 — Auth & dashboard pelaku UMKM:** `masuk.html`, `daftar.html`, `dashboard/umkm.html`, `guard.js`, `session.js`, registrasi/login sesi PHP, pin lokasi geser di peta, jam operasional 7 hari, unggah foto (maks. 2 MB), CRUD produk, dan lencana status/catatan penolakan.
 - [x] **Tahap 6 — Dashboard admin dinas:** `dashboard/admin.html`, tabel antrian dengan filter status/kategori/pencarian, panel tinjauan + mini-peta, aksi setujui/tolak (catatan wajib saat menolak), jejak verifikasi, serta tambah kategori/kawasan baru.

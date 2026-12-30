@@ -24,11 +24,17 @@ export function initFilterBar({ categories = [], areas = [], initialState = {}, 
 
   if (areaSelect) {
     clearElement(areaSelect);
-    areaSelect.appendChild(el('option', { value: '', text: 'Semua kawasan' }));
-    for (const area of areas) {
-      areaSelect.appendChild(el('option', { value: area.slug, text: area.name }));
+    if (areas.length <= 1) {
+      const onlyArea = areas[0] || { slug: 'prawirotaman', name: 'Prawirotaman' };
+      areaSelect.appendChild(el('option', { value: onlyArea.slug, text: `${onlyArea.name} (cakupan proyek)` }));
+      areaSelect.value = onlyArea.slug;
+    } else {
+      areaSelect.appendChild(el('option', { value: '', text: 'Semua kawasan' }));
+      for (const area of areas) {
+        areaSelect.appendChild(el('option', { value: area.slug, text: area.name }));
+      }
+      areaSelect.value = initialState.area || '';
     }
-    areaSelect.value = initialState.area || '';
   }
 
   if (queryInput) {
@@ -116,11 +122,11 @@ export function initFilterBar({ categories = [], areas = [], initialState = {}, 
     nearbyBtn.addEventListener('click', onNearby);
   }
 
-  if (resetBtn && typeof onReset === 'function') {
+    if (resetBtn && typeof onReset === 'function') {
     resetBtn.addEventListener('click', () => {
       if (queryInput) queryInput.value = '';
       if (categorySelect) categorySelect.value = '';
-      if (areaSelect) areaSelect.value = '';
+      if (areaSelect && areas.length > 1) areaSelect.value = '';
       syncChips('');
       onReset();
     });

@@ -203,15 +203,15 @@ final class UmkmController
         $resolvedAreaId = null;
         if ($areaId !== null && $areaId !== '') {
             if (!is_numeric($areaId) || (int) $areaId <= 0) {
-                Response::error('VALIDATION_ERROR', 'Kawasan wisata tidak valid.', 422, [
-                    'area_id' => 'Pilih kawasan wisata yang tersedia.',
+                Response::error('VALIDATION_ERROR', 'Kawasan tidak valid.', 422, [
+                    'area_id' => 'Pilih kawasan yang tersedia.',
                 ]);
             }
             $stmtArea = $this->pdo->prepare('SELECT id FROM areas WHERE id = :id LIMIT 1');
             $stmtArea->execute(['id' => (int) $areaId]);
             if (!$stmtArea->fetch()) {
-                Response::error('VALIDATION_ERROR', 'Kawasan wisata tidak ditemukan.', 422, [
-                    'area_id' => 'Pilih kawasan wisata yang tersedia.',
+                Response::error('VALIDATION_ERROR', 'Kawasan tidak ditemukan.', 422, [
+                    'area_id' => 'Pilih kawasan yang tersedia.',
                 ]);
             }
             $resolvedAreaId = (int) $areaId;

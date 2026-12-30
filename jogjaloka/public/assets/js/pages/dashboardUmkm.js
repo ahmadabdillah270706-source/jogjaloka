@@ -150,7 +150,7 @@ function renderStatusBanner(umkm) {
     }));
   } else if (umkm.status === 'verified') {
     statusBanner.className = 'state-box state-box--info';
-    statusBanner.appendChild(el('strong', { text: '✓ Usaha sudah terverifikasi dan tampil di peta publik.' }));
+    statusBanner.appendChild(el('strong', { text: '✓ Usaha sudah berstatus terverifikasi (simulasi) dan tampil di peta publik.' }));
     statusBanner.appendChild(el('a', {
       className: 'btn btn--outline-primary btn--sm',
       href: `${BASE_PATH}/umkm.html?id=${encodeURIComponent(umkm.id)}`,
@@ -264,6 +264,9 @@ function selectUmkm(umkm) {
 
   if (!umkm) {
     nameInput.value = '';
+    if (areaSelect.options.length === 1) {
+      areaSelect.selectedIndex = 0;
+    }
     descInput.value = '';
     addrInput.value = '';
     phoneInput.value = '';
@@ -470,13 +473,21 @@ async function bootstrap() {
   categories.forEach((c) => catSelect.appendChild(el('option', { value: String(c.id), text: c.name })));
 
   clearElement(areaSelect);
-  areaSelect.appendChild(el('option', { value: '', text: 'Tidak dipilih / lainnya' }));
-  areas.forEach((a) => areaSelect.appendChild(el('option', { value: String(a.id), text: a.name })));
+  if (areas.length <= 1) {
+    const onlyArea = areas[0];
+    if (onlyArea) {
+      areaSelect.appendChild(el('option', { value: String(onlyArea.id), text: `${onlyArea.name} (cakupan proyek)` }));
+      areaSelect.value = String(onlyArea.id);
+    }
+  } else {
+    areaSelect.appendChild(el('option', { value: '', text: 'Tidak dipilih / lainnya' }));
+    areas.forEach((a) => areaSelect.appendChild(el('option', { value: String(a.id), text: a.name })));
+  }
 
   pickerMap = createMapView(qs('#picker-map'), {
     center: CONFIG.defaultMapCenter,
     zoom: CONFIG.defaultMapZoom,
-    ariaLabel: 'Peta pemilih koordinat usaha',
+    ariaLabel: 'Peta pemilih koordinat usaha kawasan Prawirotaman',
     statusContainer: qs('#picker-map-status'),
   });
 

@@ -82,7 +82,7 @@ export function createUmkmCard(umkm, { onHighlight } = {}) {
       el('span', { className: 'umkm-card__pill', text: umkm.category_name || 'UMKM' }),
       el('span', { className: 'umkm-card__pill umkm-card__pill--verified' }, [
         createCheckIcon(),
-        'Terverifikasi',
+        'Simulasi',
       ]),
     ]),
   ]);

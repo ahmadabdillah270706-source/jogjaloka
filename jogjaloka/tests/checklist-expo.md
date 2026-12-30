@@ -23,11 +23,12 @@ Gunakan daftar ini sebelum dan saat demonstrasi proyek **SIF302**.
 - [ ] Mencoba mengunggah file non-gambar atau > 2 MB di dashboard pelaku ditolak dengan pesan ramah.
 
 ## C. Skenario Demo Pengunjung (F-01 s.d. F-04)
-- [ ] Beranda menampilkan **11 UMKM terverifikasi** (2 `pending` dan 1 `rejected` **tidak** tampil di publik).
-- [ ] Pencarian kata kunci nama usaha (mis. `gudeg`) dan kata kunci produk (mis. `bakpia` / `perak`) menampilkan hasil akurat.
-- [ ] Filter **Kategori**, filter **Kawasan**, chip cepat kategori, dan klik kartu kawasan wisata menyaring daftar sekaligus memperbarui marker peta.
+- [ ] Beranda menampilkan **9 UMKM simulasi Prawirotaman** berstatus `verified` (2 `pending` dan 1 `rejected` **tidak** tampil di publik).
+- [ ] Pencarian kata kunci nama usaha (mis. `kopi`) dan kata kunci produk (mis. `kemeja` / `es`) menampilkan hasil akurat khusus kawasan Prawirotaman.
+- [ ] Filter **Kategori**, chip cepat kategori, dan kartu kategori menyaring daftar sekaligus memperbarui marker peta.
+- [ ] Filter **Kawasan** hanya menampilkan **Prawirotaman (cakupan proyek)** dan tidak ada referensi kawasan di luar Prawirotaman.
 - [ ] Keadaan kosong tampil ramah saat kata kunci tidak cocok (mis. `zzzzz`) dan tombol **Reset** mengembalikan seluruh hasil.
-- [ ] Peta Leaflet memuat tile OpenStreetMap nyata dengan atribusi `© OpenStreetMap contributors`, marker kustom lokal terakota/indigo, popup (nama, kategori, tombol "Lihat detail").
+- [ ] Peta Leaflet memuat tile Esri World Topo Map berpusat di Prawirotaman (`-7.8192, 110.3714`, zoom `16`), atribusi `Tiles © Esri`, marker kustom lokal terakota/indigo, popup (nama, kategori, tombol "Lihat detail").
 - [ ] Klik **"Sorot di peta"** pada kartu menyorot marker & membuka popup; klik marker menggulir & menyorot kartu di daftar.
 - [ ] Klik **"Dekat saya"**:
   - Saat izin diberikan: marker posisi pengguna muncul & daftar terurut dari jarak terdekat.
@@ -39,7 +40,7 @@ Gunakan daftar ini sebelum dan saat demonstrasi proyek **SIF302**.
 - [ ] Registrasi akun pelaku baru (`daftar.html`) dengan validasi klien & server (email invalid / password < 8 karakter / email duplikat).
 - [ ] Login akun demo `sari@jogjaloka.local` / `PelakuJogja#2026` masuk ke `dashboard/umkm.html`.
 - [ ] Tambah UMKM baru dengan **geser pin lokasi** di peta → koordinat `latitude`/`longitude` ikut berubah → tersimpan dengan status **Menunggu Verifikasi**.
-- [ ] Lihat usaha berstatus `rejected` (`Toko Oleh-oleh Nusantara Baru`): catatan penolakan Admin Dinas terlihat jelas.
+- [ ] Lihat usaha berstatus `rejected`: catatan penolakan Admin Dinas terlihat jelas.
 - [ ] Tambah, ubah, dan hapus **produk** → berhasil dan **tidak** mengubah status verifikasi.
 - [ ] Ubah **nama** atau **lokasi** pada UMKM `verified` → status otomatis kembali ke **Menunggu Verifikasi** dengan pemberitahuan jelas.
 - [ ] Unggah foto JPG/PNG/WEBP ≤ 2 MB → berhasil dan tampil pada galeri.
@@ -50,7 +51,7 @@ Gunakan daftar ini sebelum dan saat demonstrasi proyek **SIF302**.
 - [ ] Klik **Tinjau** → profil lengkap, produk, koordinat, mini-peta, dan jejak verifikasi tampil.
 - [ ] Klik **Tolak Pendaftaran** tanpa catatan (< 5 karakter) → ditolak dengan pesan wajib isi catatan.
 - [ ] Setujui salah satu UMKM `pending` → status berubah `verified`, tercatat di **Jejak Verifikasi**, dan langsung muncul di pencarian publik `index.html`.
-- [ ] Tambah kategori / kawasan wisata baru → berhasil tersimpan.
+- [ ] Tambah kategori / kawasan baru → berhasil tersimpan.
 
 ## F. Audit Aksesibilitas (WCAG 2.2 AA), Responsif & Kualitas
 - [ ] Navigasi penuh dengan keyboard (`Tab`, `Shift+Tab`, `Enter`, `Space`, `Esc` pada menu seluler).

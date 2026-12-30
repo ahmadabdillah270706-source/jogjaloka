@@ -98,7 +98,7 @@ function renderDetail(umkm) {
     el('span', { 'aria-hidden': 'true', text: '/' }),
     umkm.area_slug
       ? el('a', { href: `./index.html?area=${encodeURIComponent(umkm.area_slug)}`, text: umkm.area_name })
-      : el('span', { text: 'Kota Yogyakarta' }),
+      : el('span', { text: 'Prawirotaman' }),
     el('span', { 'aria-hidden': 'true', text: '/' }),
     el('span', { 'aria-current': 'page', text: umkm.name }),
   ]);
@@ -107,7 +107,7 @@ function renderDetail(umkm) {
   const header = el('header', { className: 'detail-header' }, [
     el('div', { className: 'detail-header__badges' }, [
       el('span', { className: 'badge badge--category', text: umkm.category_name || 'UMKM' }),
-      el('span', { className: 'badge badge--verified', text: '✓ Terverifikasi Dinas' }),
+      el('span', { className: 'badge badge--verified', text: '✓ Terverifikasi (Simulasi)' }),
       el('span', {
         className: openStatus.isOpen ? 'badge badge--success' : 'badge badge--warning',
         text: openStatus.label,
@@ -169,7 +169,7 @@ function renderDetail(umkm) {
   ];
   if (umkm.area_name) {
     contactItems.push(el('div', {}, [
-      el('dt', { text: 'Kawasan Wisata' }),
+      el('dt', { text: 'Kawasan' }),
       el('dd', { text: umkm.area_name }),
     ]));
   }
@@ -223,7 +223,7 @@ function renderDetail(umkm) {
   const miniMap = createMapView(miniMapBox, {
     center: [Number(umkm.latitude), Number(umkm.longitude)],
     zoom: 16,
-    ariaLabel: `Lokasi ${umkm.name} pada peta Kota Yogyakarta`,
+    ariaLabel: `Lokasi ${umkm.name} pada peta kawasan Prawirotaman`,
     statusContainer: miniMapStatus,
     scrollWheelZoom: false,
   });

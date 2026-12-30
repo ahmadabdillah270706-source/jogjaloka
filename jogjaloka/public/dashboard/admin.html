@@ -33,10 +33,10 @@
   <main id="konten-utama" class="dashboard-shell">
     <div class="container">
       <header class="dashboard-header">
-        <p class="eyebrow eyebrow--indigo">Dinas Perindagkop UKM Kota Yogyakarta</p>
+        <p class="eyebrow eyebrow--indigo">Simulasi Panel Admin · Kawasan Prawirotaman</p>
         <div class="dashboard-header__row">
           <div>
-            <h1 style="font-size:var(--text-2xl);">Antrian Verifikasi UMKM</h1>
+            <h1 style="font-size:var(--text-2xl);">Antrian Verifikasi UMKM Prawirotaman</h1>
             <p class="text-small text-muted" id="admin-welcome">Memeriksa sesi admin…</p>
           </div>
         </div>
@@ -48,6 +48,9 @@
 
       <div id="admin-content" hidden>
         <!-- Ringkasan status -->
+        <p class="text-small text-muted" style="margin-bottom:var(--space-3);">
+          Angka di bawah merupakan <strong>data demonstrasi/simulasi</strong> kawasan Prawirotaman, bukan data resmi Dinas.
+        </p>
         <section class="stat-grid" aria-label="Ringkasan jumlah UMKM berdasarkan status">
           <div class="stat-card">
             <p class="stat-card__label">Menunggu</p>
@@ -123,7 +126,7 @@
 
         <!-- Tambah kategori / kawasan ringkas -->
         <section class="dashboard-panel" style="margin-top:var(--space-5);" aria-labelledby="judul-master-data">
-          <h2 id="judul-master-data" class="dashboard-panel__title">Tambah Kategori / Kawasan Wisata</h2>
+          <h2 id="judul-master-data" class="dashboard-panel__title">Tambah Kategori / Kawasan</h2>
           <div class="form-grid-2">
             <form id="add-category-form" class="form-stack">
               <div class="form-field">
@@ -136,17 +139,17 @@
             </form>
             <form id="add-area-form" class="form-stack">
               <div class="form-field">
-                <label class="form-label" for="new-area-name">Nama kawasan wisata baru</label>
-                <input id="new-area-name" type="text" class="form-control" required maxlength="100" placeholder="Mis. Sosrowijayan">
+                <label class="form-label" for="new-area-name">Nama kawasan baru</label>
+                <input id="new-area-name" type="text" class="form-control" required maxlength="100" placeholder="Mis. Prawirotaman II">
               </div>
               <div class="form-grid-2">
                 <div class="form-field">
                   <label class="form-label" for="new-area-lat">Latitude</label>
-                  <input id="new-area-lat" type="number" step="0.000001" class="form-control num-tabular" required placeholder="-7.7920">
+                  <input id="new-area-lat" type="number" step="0.000001" class="form-control num-tabular" required placeholder="-7.8192">
                 </div>
                 <div class="form-field">
                   <label class="form-label" for="new-area-lng">Longitude</label>
-                  <input id="new-area-lng" type="number" step="0.000001" class="form-control num-tabular" required placeholder="110.3650">
+                  <input id="new-area-lng" type="number" step="0.000001" class="form-control num-tabular" required placeholder="110.3714">
                 </div>
               </div>
               <div>
@@ -161,7 +164,7 @@
 
   <footer class="site-footer">
     <div class="container site-footer__bottom" style="margin-top:0;border-top:0;padding-top:0;">
-      <p>&copy; <span data-current-year>2026</span> JogjaLoka · Panel Admin Dinas Perindagkop UKM.</p>
+      <p>&copy; <span data-current-year>2026</span> JogjaLoka · Panel Admin Verifikasi Prawirotaman (Data Simulasi).</p>
     </div>
   </footer>
 

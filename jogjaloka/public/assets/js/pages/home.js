@@ -209,7 +209,7 @@ function ensureMapReady() {
   mapInitPromise = loadLeafletScript()
     .then(() => {
       mapView = createMapView(mapContainer, {
-        ariaLabel: 'Peta interaktif UMKM terverifikasi Kota Yogyakarta',
+        ariaLabel: 'Peta interaktif UMKM kawasan Prawirotaman, Yogyakarta',
         statusContainer: mapStatusContainer,
         onSelect: (id) => {
           highlightCard(id, { scroll: true });
@@ -326,7 +326,7 @@ function renderEmpty() {
     el('h3', { className: 'state-box__title', text: 'Belum ada UMKM yang cocok' }),
     el('p', {
       className: 'state-box__text',
-      text: 'Coba kurangi kata kunci pencarian, ganti kategori, atau tampilkan semua kawasan wisata Yogyakarta.',
+      text: 'Coba kurangi kata kunci pencarian atau pilih kategori lain di kawasan Prawirotaman.',
     }),
     el('button', {
       type: 'button',
@@ -377,7 +377,7 @@ function applyResults(items) {
 
   if (countNode) {
     const sortNote = state.userLocation ? ' · diurutkan dari yang terdekat' : '';
-    countNode.textContent = `Menampilkan ${items.length} UMKM terverifikasi${sortNote}`;
+    countNode.textContent = `Menampilkan ${items.length} UMKM simulasi Prawirotaman${sortNote}`;
   }
 }
 
@@ -437,7 +437,7 @@ async function handleNearby() {
       mv.setUserLocation(loc.lat, loc.lng, loc.accuracy);
     }
     if (filterBar) filterBar.setNearbyActive(true);
-    setStatus('Menampilkan UMKM terverifikasi yang diurutkan dari lokasi terdekat Anda.');
+    setStatus('Menampilkan UMKM simulasi Prawirotaman yang diurutkan dari lokasi terdekat Anda.');
     showToast('Lokasi ditemukan — hasil diurutkan dari jarak terdekat.', 'success');
     await refreshResults();
   } catch (err) {
@@ -463,6 +463,21 @@ function bindAreaCards() {
       qs('#jelajah-umkm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
+
+  const catLinks = document.querySelectorAll('[data-category-slug]');
+  catLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const slug = link.getAttribute('data-category-slug') || '';
+      if (filterBar) {
+        filterBar.setCategory(slug);
+      } else {
+        state.category = slug;
+        refreshResults();
+      }
+      qs('#jelajah-umkm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 }
 
 async function bootstrap() {
@@ -472,18 +487,22 @@ async function bootstrap() {
   scheduleLazyMap();
 
   try {
-    const hasInitialFilter = Boolean(state.q || state.category || state.area);
-    const initialQuery = {
+    const [categories, areas] = await Promise.all([
+      umkmService.getCategories(),
+      umkmService.getAreas(),
+    ]);
+
+    // Bersihkan parameter ?area= usang yang berada di luar cakupan Prawirotaman
+    if (state.area && areas.length > 0 && !areas.some((a) => a.slug === state.area)) {
+      state.area = areas.length === 1 ? areas[0].slug : '';
+    }
+
+    const hasInitialFilter = Boolean(state.q || state.category || (areas.length > 1 && state.area));
+    const initialItems = await umkmService.list({
       q: state.q,
       category: state.category,
       area: state.area,
-    };
-
-    const [categories, areas, initialItems] = await Promise.all([
-      umkmService.getCategories(),
-      umkmService.getAreas(),
-      umkmService.list(initialQuery),
-    ]);
+    });
 
     if (heroCatCount) heroCatCount.textContent = String(categories.length);
     if (heroAreaCount) heroAreaCount.textContent = String(areas.length);

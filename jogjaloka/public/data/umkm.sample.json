@@ -7,1184 +7,787 @@
         "area_id": 1,
         "area_name": "Prawirotaman",
         "area_slug": "prawirotaman",
-        "name": "Dapur Joglo Prawiro",
-        "slug": "dapur-joglo-prawiro",
-        "description": "[Data Simulasi] Kedai makan rumahan di kawasan Prawirotaman yang menyajikan masakan Jawa hangat seperti gudeg kering, garang asem, dan lauk bacem dalam suasana santai.",
-        "address": "Jl. Prawirotaman I (Simulasi No. A1), Brontokusuman, Mergangsan, Yogyakarta",
-        "latitude": -7.81855,
-        "longitude": 110.37045,
-        "phone": "080000001101",
+        "name": "ViaVia Jogja (Restaurant)",
+        "slug": "viavia-jogja-restaurant",
+        "description": "Restoran di koridor Prawirotaman yang menyajikan hidangan Nusantara, Asia, Barat, dan Timur Tengah menggunakan bahan segar lokal untuk sarapan, makan siang, hingga makan malam. Sumber informasi: viaviajogja.com.",
+        "address": "Jl. Prawirotaman No. 30, Brontokusuman, Kec. Mergangsan, Kota Yogyakarta 55153",
+        "latitude": -7.81935,
+        "longitude": 110.37153,
+        "phone": "+62 274 386557",
         "video_url": null,
-        "status": "verified",
+        "status": "pending",
         "cover_photo": "assets/img/card-kuliner.svg",
-        "cover_alt": "Ilustrasi kategori kuliner untuk Dapur Joglo Prawiro",
-        "min_price": 14000,
+        "cover_alt": "Ilustrasi kategori — foto usaha belum tersedia untuk ViaVia Jogja (Restaurant)",
+        "min_price": 50000,
         "operating_hours": [
             {
                 "day_of_week": 1,
                 "open_time": "08:00",
-                "close_time": "20:30",
+                "close_time": "23:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 2,
                 "open_time": "08:00",
-                "close_time": "20:30",
+                "close_time": "23:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 3,
                 "open_time": "08:00",
-                "close_time": "20:30",
+                "close_time": "23:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 4,
                 "open_time": "08:00",
-                "close_time": "20:30",
+                "close_time": "23:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 5,
                 "open_time": "08:00",
-                "close_time": "20:30",
+                "close_time": "23:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 6,
                 "open_time": "08:00",
-                "close_time": "21:00",
+                "close_time": "23:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 7,
                 "open_time": "08:00",
-                "close_time": "21:00",
+                "close_time": "23:00",
                 "is_closed": false
             }
         ],
         "products": [
             {
                 "id": 1,
-                "name": "Paket Nasi Gudeg Kering",
-                "description": "Simulasi menu gudeg nangka, telur pindang, dan sambal krecek.",
-                "price": 22000,
+                "name": "Pad Thai",
+                "description": "Hidangan mie goreng ala Thailand yang tercantum pada menu resmi ViaVia Jogja.",
+                "price": 50000,
                 "image_path": null,
                 "is_available": true
             },
             {
                 "id": 2,
-                "name": "Garang Asem Ayam Kampung",
-                "description": "Simulasi hidangan berkuah santan ringan dengan belimbing wuluh.",
-                "price": 28000,
+                "name": "Falafel Pita",
+                "description": "Roti pita berisi falafel dan sayuran segar (menu viaviajogja.com).",
+                "price": 55000,
                 "image_path": null,
                 "is_available": true
             },
             {
                 "id": 3,
-                "name": "Tahu & Tempe Bacem",
-                "description": "Simulasi lauk pendamping manis gurih isi 4 potong.",
-                "price": 14000,
+                "name": "Ramesan ViaVia",
+                "description": "Hidangan nasi campur khas Nusantara versi ViaVia (harga GoFood).",
+                "price": 58300,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 4,
+                "name": "Sop Buntut",
+                "description": "Sop buntut sapi hangat pada menu ViaVia Jogja (harga GoFood).",
+                "price": 99000,
                 "image_path": null,
                 "is_available": true
             }
         ],
-        "photos": [
-            {
-                "id": 1,
-                "file_path": "assets/img/card-kuliner.svg",
-                "alt_text": "Ilustrasi kategori kuliner untuk Dapur Joglo Prawiro",
-                "is_cover": true
-            }
-        ]
+        "photos": []
     },
     {
         "id": 2,
-        "category_id": 6,
-        "category_name": "Minuman",
-        "category_slug": "minuman",
-        "area_id": 1,
-        "area_name": "Prawirotaman",
-        "area_slug": "prawirotaman",
-        "name": "Kedai Seduh Prawiro",
-        "slug": "kedai-seduh-prawiro",
-        "description": "[Data Simulasi] Kedai kopi dan minuman rempah lokal bergaya rumah lawas dengan pilihan kopi tubruk nusantara, es kopi gula aren, dan teh serai hangat untuk bersantai di sore hari.",
-        "address": "Jl. Prawirotaman I (Simulasi No. A2), Brontokusuman, Mergangsan, Yogyakarta",
-        "latitude": -7.81872,
-        "longitude": 110.37115,
-        "phone": "080000001102",
-        "video_url": null,
-        "status": "verified",
-        "cover_photo": "assets/img/card-minuman.svg",
-        "cover_alt": "Ilustrasi kategori minuman untuk Kedai Seduh Prawiro",
-        "min_price": 14000,
-        "operating_hours": [
-            {
-                "day_of_week": 1,
-                "open_time": "09:00",
-                "close_time": "22:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 2,
-                "open_time": "09:00",
-                "close_time": "22:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 3,
-                "open_time": "09:00",
-                "close_time": "22:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 4,
-                "open_time": "09:00",
-                "close_time": "22:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 5,
-                "open_time": "09:00",
-                "close_time": "23:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 6,
-                "open_time": "09:00",
-                "close_time": "23:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 7,
-                "open_time": "09:00",
-                "close_time": "22:00",
-                "is_closed": false
-            }
-        ],
-        "products": [
-            {
-                "id": 4,
-                "name": "Kopi Tubruk Nusantara",
-                "description": "Simulasi seduhan kopi sangrai medium hangat.",
-                "price": 15000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 5,
-                "name": "Es Kopi Susu Gula Aren",
-                "description": "Simulasi kopi susu dingin dengan gula kelapa.",
-                "price": 23000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 6,
-                "name": "Teh Sereh Jeruk Nipis",
-                "description": "Simulasi seduhan teh rempah segar.",
-                "price": 14000,
-                "image_path": null,
-                "is_available": true
-            }
-        ],
-        "photos": [
-            {
-                "id": 2,
-                "file_path": "assets/img/card-minuman.svg",
-                "alt_text": "Ilustrasi kategori minuman untuk Kedai Seduh Prawiro",
-                "is_cover": true
-            }
-        ]
-    },
-    {
-        "id": 3,
-        "category_id": 3,
-        "category_name": "Fashion / Batik",
-        "category_slug": "fashion-batik",
-        "area_id": 1,
-        "area_name": "Prawirotaman",
-        "area_slug": "prawirotaman",
-        "name": "Butik Tenun & Batik Prawiro",
-        "slug": "butik-tenun-batik-prawiro",
-        "description": "[Data Simulasi] Galeri busana independen berbahan katun dan linen dengan motif batik cap modern bernuansa sogan cokelat dan indigo yang nyaman dipakai harian maupun berwisata.",
-        "address": "Jl. Prawirotaman I (Simulasi No. A3), Brontokusuman, Mergangsan, Yogyakarta",
-        "latitude": -7.81888,
-        "longitude": 110.37178,
-        "phone": "080000001103",
-        "video_url": null,
-        "status": "verified",
-        "cover_photo": "assets/img/card-batik.svg",
-        "cover_alt": "Ilustrasi kategori fashion dan batik untuk Butik Tenun & Batik Prawiro",
-        "min_price": 72000,
-        "operating_hours": [
-            {
-                "day_of_week": 1,
-                "open_time": null,
-                "close_time": null,
-                "is_closed": true
-            },
-            {
-                "day_of_week": 2,
-                "open_time": "10:00",
-                "close_time": "18:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 3,
-                "open_time": "10:00",
-                "close_time": "18:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 4,
-                "open_time": "10:00",
-                "close_time": "18:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 5,
-                "open_time": "10:00",
-                "close_time": "18:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 6,
-                "open_time": "10:00",
-                "close_time": "19:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 7,
-                "open_time": "10:00",
-                "close_time": "17:00",
-                "is_closed": false
-            }
-        ],
-        "products": [
-            {
-                "id": 7,
-                "name": "Kemeja Batik Cap Sogan",
-                "description": "Simulasi kemeja katun motif geometris sogan.",
-                "price": 185000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 8,
-                "name": "Selendang Indigo Pendek",
-                "description": "Simulasi selendang katun pewarna bernuansa biru tua.",
-                "price": 95000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 9,
-                "name": "Tote Bag Kain Batik",
-                "description": "Simulasi tas kanvas harian beraksen kain cap.",
-                "price": 72000,
-                "image_path": null,
-                "is_available": true
-            }
-        ],
-        "photos": [
-            {
-                "id": 3,
-                "file_path": "assets/img/card-batik.svg",
-                "alt_text": "Ilustrasi kategori fashion dan batik untuk Butik Tenun & Batik Prawiro",
-                "is_cover": true
-            }
-        ]
-    },
-    {
-        "id": 4,
-        "category_id": 2,
-        "category_name": "Kerajinan",
-        "category_slug": "kerajinan",
-        "area_id": 1,
-        "area_name": "Prawirotaman",
-        "area_slug": "prawirotaman",
-        "name": "Ruang Keramik & Anyam",
-        "slug": "ruang-keramik-anyam",
-        "description": "[Data Simulasi] Bengkel kerajinan tangan kecil yang menampilkan cangkir keramik bakar, mangkuk saji glasir tanah liat, dan keranjang anyaman rotan buatan perajin lokal.",
-        "address": "Jl. Prawirotaman II (Simulasi No. B1), Brontokusuman, Mergangsan, Yogyakarta",
-        "latitude": -7.81952,
-        "longitude": 110.37068,
-        "phone": "080000001104",
-        "video_url": null,
-        "status": "verified",
-        "cover_photo": "assets/img/card-kerajinan.svg",
-        "cover_alt": "Ilustrasi kategori kerajinan untuk Ruang Keramik & Anyam",
-        "min_price": 85000,
-        "operating_hours": [
-            {
-                "day_of_week": 1,
-                "open_time": "09:30",
-                "close_time": "17:30",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 2,
-                "open_time": "09:30",
-                "close_time": "17:30",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 3,
-                "open_time": "09:30",
-                "close_time": "17:30",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 4,
-                "open_time": "09:30",
-                "close_time": "17:30",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 5,
-                "open_time": "09:30",
-                "close_time": "17:30",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 6,
-                "open_time": "09:30",
-                "close_time": "18:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 7,
-                "open_time": null,
-                "close_time": null,
-                "is_closed": true
-            }
-        ],
-        "products": [
-            {
-                "id": 10,
-                "name": "Cangkir Keramik Glasir",
-                "description": "Simulasi cangkir minum buatan tangan kapasitas 220 ml.",
-                "price": 85000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 11,
-                "name": "Mangkuk Saji Tanah Liat",
-                "description": "Simulasi mangkuk saji bernuansa krem hangat.",
-                "price": 115000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 12,
-                "name": "Keranjang Anyam Rotan",
-                "description": "Simulasi wadah penyimpanan serbaguna ukuran sedang.",
-                "price": 98000,
-                "image_path": null,
-                "is_available": true
-            }
-        ],
-        "photos": [
-            {
-                "id": 4,
-                "file_path": "assets/img/card-kerajinan.svg",
-                "alt_text": "Ilustrasi kategori kerajinan untuk Ruang Keramik & Anyam",
-                "is_cover": true
-            }
-        ]
-    },
-    {
-        "id": 5,
         "category_id": 4,
         "category_name": "Oleh-oleh",
         "category_slug": "oleh-oleh",
         "area_id": 1,
         "area_name": "Prawirotaman",
         "area_slug": "prawirotaman",
-        "name": "Toko Jajan Kemas Prawiro",
-        "slug": "toko-jajan-kemas-prawiro",
-        "description": "[Data Simulasi] Gerai oleh-oleh camilan tradisional kemasan rapi seperti peyek kacang renyah, emping manis pedas, dan paket kudapan gula jawa siap bawa pulang.",
-        "address": "Jl. Prawirotaman II (Simulasi No. B2), Brontokusuman, Mergangsan, Yogyakarta",
-        "latitude": -7.81974,
-        "longitude": 110.37136,
-        "phone": "080000001105",
+        "name": "ViaVia Artisan Bakery",
+        "slug": "viavia-artisan-bakery",
+        "description": "Toko roti artisan bagian dari ViaVia Jogja yang menawarkan roti sourdough, baguette, focaccia, pastry, dan cookies buatan tangan tanpa pengawet yang praktis dibawa pulang. Sumber informasi: viaviajogja.com dan GoFood.",
+        "address": "Jl. Prawirotaman No. 30, Brontokusuman, Kec. Mergangsan, Kota Yogyakarta 55153",
+        "latitude": -7.81935,
+        "longitude": 110.37153,
+        "phone": "+62 274 386557",
         "video_url": null,
-        "status": "verified",
+        "status": "pending",
         "cover_photo": "assets/img/card-oleh-oleh.svg",
-        "cover_alt": "Ilustrasi kategori oleh-oleh untuk Toko Jajan Kemas Prawiro",
-        "min_price": 25000,
+        "cover_alt": "Ilustrasi kategori — foto usaha belum tersedia untuk ViaVia Artisan Bakery",
+        "min_price": 11000,
         "operating_hours": [
             {
                 "day_of_week": 1,
-                "open_time": "08:00",
-                "close_time": "19:00",
+                "open_time": "07:00",
+                "close_time": "22:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 2,
+                "open_time": "07:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "07:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "07:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "07:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "07:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "07:00",
+                "close_time": "22:00",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 5,
+                "name": "Whole Wheat Baguette",
+                "description": "Roti baguette gandum utuh buatan harian (harga GoFood).",
+                "price": 11000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 6,
+                "name": "Focaccia (Olive Oil & Rosemary)",
+                "description": "Roti focaccia dengan minyak zaitun, rosemary, dan garam vulkanik (harga GoFood).",
+                "price": 16000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 7,
+                "name": "Apple Cinnamon Roll",
+                "description": "Pastry gulung apel dan kayu manis (harga GoFood).",
+                "price": 18000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 8,
+                "name": "Classic Sourdough (Loaf)",
+                "description": "Roti sourdough fermentasi ragi alami ukuran loaf (harga GoFood).",
+                "price": 49000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": []
+    },
+    {
+        "id": 3,
+        "category_id": 6,
+        "category_name": "Minuman",
+        "category_slug": "minuman",
+        "area_id": 1,
+        "area_name": "Prawirotaman",
+        "area_slug": "prawirotaman",
+        "name": "Tempo Gelato Prawirotaman",
+        "slug": "tempo-gelato-prawirotaman",
+        "description": "Kedai gelato dan sorbet populer di Jl. Prawirotaman yang menghadirkan beragam pilihan rasa buah, rempah, dan klasik seperti cokelat, pistachio, hazelnut, dan salted caramel. Nomor telepon resmi tidak dipublikasikan. Sumber: tempogelato.com.",
+        "address": "Jl. Prawirotaman No. 38B, Brontokusuman, Kec. Mergangsan, Kota Yogyakarta 55153",
+        "latitude": -7.81967,
+        "longitude": 110.372544,
+        "phone": null,
+        "video_url": null,
+        "status": "pending",
+        "cover_photo": "assets/img/card-minuman.svg",
+        "cover_alt": "Ilustrasi kategori — foto usaha belum tersedia untuk Tempo Gelato Prawirotaman",
+        "min_price": 25000,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": "10:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "10:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "10:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "10:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "10:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "10:00",
+                "close_time": "22:00",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "10:00",
+                "close_time": "22:00",
+                "is_closed": false
+            }
+        ],
+        "products": [
+            {
+                "id": 9,
+                "name": "Cup Small (Maks. 2 Rasa)",
+                "description": "Pilihan gelato/sorbet ukuran kecil dalam cup untuk maksimal 2 varian rasa.",
+                "price": 25000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 10,
+                "name": "Cone (Maks. 2 Rasa)",
+                "description": "Pilihan gelato/sorbet dalam cone renyah untuk maksimal 2 varian rasa.",
+                "price": 30000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 11,
+                "name": "Cup Medium (Maks. 3 Rasa)",
+                "description": "Pilihan gelato/sorbet ukuran sedang dalam cup untuk maksimal 3 varian rasa.",
+                "price": 45000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 12,
+                "name": "Cup Big (Maks. 4 Rasa)",
+                "description": "Pilihan gelato/sorbet ukuran besar dalam cup untuk maksimal 4 varian rasa.",
+                "price": 70000,
+                "image_path": null,
+                "is_available": true
+            }
+        ],
+        "photos": []
+    },
+    {
+        "id": 4,
+        "category_id": 6,
+        "category_name": "Minuman",
+        "category_slug": "minuman",
+        "area_id": 1,
+        "area_name": "Prawirotaman",
+        "area_slug": "prawirotaman",
+        "name": "Lokabana Prawirotaman",
+        "slug": "lokabana-prawirotaman",
+        "description": "Kedai kopi dan eatery modern di kawasan Prawirotaman dengan pilihan kopi espresso-based, salad, wanpaku sandwich, burger, dan hidangan nasi. Sumber informasi: GoFood dan direktori ngopi-ngopi.com.",
+        "address": "Jl. Prawirotaman No. 6-8, Brontokusuman, Kec. Mergangsan, Kota Yogyakarta 55153",
+        "latitude": -7.819047,
+        "longitude": 110.369176,
+        "phone": "+62 819-0388-6999",
+        "video_url": null,
+        "status": "pending",
+        "cover_photo": "assets/img/card-minuman.svg",
+        "cover_alt": "Ilustrasi kategori — foto usaha belum tersedia untuk Lokabana Prawirotaman",
+        "min_price": 16500,
+        "operating_hours": [
+            {
+                "day_of_week": 1,
+                "open_time": null,
+                "close_time": null,
+                "is_closed": true
+            },
+            {
+                "day_of_week": 2,
                 "open_time": "08:00",
-                "close_time": "19:00",
+                "close_time": "22:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 3,
                 "open_time": "08:00",
-                "close_time": "19:00",
+                "close_time": "22:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 4,
                 "open_time": "08:00",
-                "close_time": "19:00",
+                "close_time": "22:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 5,
                 "open_time": "08:00",
-                "close_time": "19:00",
+                "close_time": "22:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 6,
                 "open_time": "08:00",
-                "close_time": "20:00",
+                "close_time": "22:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 7,
                 "open_time": "08:00",
-                "close_time": "20:00",
+                "close_time": "22:00",
                 "is_closed": false
             }
         ],
         "products": [
             {
                 "id": 13,
-                "name": "Peyek Kacang Renyah 200g",
-                "description": "Simulasi camilan gurih kemasan rapat.",
-                "price": 25000,
+                "name": "Double Espresso",
+                "description": "Ekstraksi ganda espresso kopi Lokabana.",
+                "price": 16500,
                 "image_path": null,
                 "is_available": true
             },
             {
                 "id": 14,
-                "name": "Emping Manis Pedas 180g",
-                "description": "Simulasi camilan tradisional siap bawa pulang.",
-                "price": 32000,
+                "name": "Iced Americano",
+                "description": "Kopi hitam dingin tanpa gula.",
+                "price": 20000,
                 "image_path": null,
                 "is_available": true
             },
             {
                 "id": 15,
-                "name": "Paket Oleh-oleh Mini",
-                "description": "Simulasi paket isi dua jenis kudapan kemasan kraft.",
-                "price": 52000,
+                "name": "Iced Caffe Latte",
+                "description": "Espresso dengan susu segar dingin.",
+                "price": 22000,
                 "image_path": null,
                 "is_available": true
-            }
-        ],
-        "photos": [
-            {
-                "id": 5,
-                "file_path": "assets/img/card-oleh-oleh.svg",
-                "alt_text": "Ilustrasi kategori oleh-oleh untuk Toko Jajan Kemas Prawiro",
-                "is_cover": true
-            }
-        ]
-    },
-    {
-        "id": 6,
-        "category_id": 7,
-        "category_name": "Produk Kreatif",
-        "category_slug": "produk-kreatif",
-        "area_id": 1,
-        "area_name": "Prawirotaman",
-        "area_slug": "prawirotaman",
-        "name": "Studio Cetak Sogan",
-        "slug": "studio-cetak-sogan",
-        "description": "[Data Simulasi] Studio produk kreatif independen yang memproduksi kartu pos ilustrasi, buku catatan kertas daur ulang, dan poster cetak saring bertema budaya lokal.",
-        "address": "Jl. Prawirotaman II (Simulasi No. B3), Brontokusuman, Mergangsan, Yogyakarta",
-        "latitude": -7.81986,
-        "longitude": 110.37205,
-        "phone": "080000001106",
-        "video_url": null,
-        "status": "verified",
-        "cover_photo": "assets/img/card-kreatif.svg",
-        "cover_alt": "Ilustrasi kategori produk kreatif untuk Studio Cetak Sogan",
-        "min_price": 35000,
-        "operating_hours": [
-            {
-                "day_of_week": 1,
-                "open_time": "10:00",
-                "close_time": "18:00",
-                "is_closed": false
             },
-            {
-                "day_of_week": 2,
-                "open_time": null,
-                "close_time": null,
-                "is_closed": true
-            },
-            {
-                "day_of_week": 3,
-                "open_time": "10:00",
-                "close_time": "18:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 4,
-                "open_time": "10:00",
-                "close_time": "18:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 5,
-                "open_time": "10:00",
-                "close_time": "18:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 6,
-                "open_time": "10:00",
-                "close_time": "19:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 7,
-                "open_time": "10:00",
-                "close_time": "18:00",
-                "is_closed": false
-            }
-        ],
-        "products": [
             {
                 "id": 16,
-                "name": "Kartu Pos Ilustrasi (Set 4)",
-                "description": "Simulasi cetakan kertas tekstur tema budaya lokal.",
-                "price": 35000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 17,
-                "name": "Buku Catatan Daur Ulang",
-                "description": "Simulasi buku saku A5 sampul kertas krem.",
-                "price": 48000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 18,
-                "name": "Poster Cetak Saring A3",
-                "description": "Simulasi karya cetak terbatas bernuansa terakota.",
-                "price": 85000,
+                "name": "Healthy Chicken Wanpaku",
+                "description": "Sandwich wanpaku isi ayam panggang dan sayuran segar.",
+                "price": 46000,
                 "image_path": null,
                 "is_available": true
             }
         ],
-        "photos": [
-            {
-                "id": 6,
-                "file_path": "assets/img/card-kreatif.svg",
-                "alt_text": "Ilustrasi kategori produk kreatif untuk Studio Cetak Sogan",
-                "is_cover": true
-            }
-        ]
+        "photos": []
     },
     {
-        "id": 7,
+        "id": 5,
         "category_id": 1,
         "category_name": "Kuliner",
         "category_slug": "kuliner",
         "area_id": 1,
         "area_name": "Prawirotaman",
         "area_slug": "prawirotaman",
-        "name": "Warung Mie & Wedang Senja",
-        "slug": "warung-mie-wedang-senja",
-        "description": "[Data Simulasi] Usaha kuliner sore hingga malam yang menyajikan mie godhog kuah kaldu gurih, nasi goreng kampung, dan pendamping jahe sereh hangat.",
-        "address": "Jl. Prawirotaman I (Simulasi No. A4), Brontokusuman, Mergangsan, Yogyakarta",
-        "latitude": -7.81912,
-        "longitude": 110.37242,
-        "phone": "080000001107",
+        "name": "Warung Lawas (Lawas 613)",
+        "slug": "warung-lawas-613",
+        "description": "Kafe dan rumah makan bernuansa klasik di bagian depan Adhisthana Hotel Prawirotaman yang menyajikan masakan Indonesia, camilan tradisional, hidangan Barat, kopi, dan minuman herbal. Sumber informasi: adhisthanahotel.com.",
+        "address": "Jl. Prawirotaman II No. 613, Brontokusuman, Kec. Mergangsan, Kota Yogyakarta 55153",
+        "latitude": -7.820142,
+        "longitude": 110.372064,
+        "phone": "(0274) 370777",
         "video_url": null,
-        "status": "verified",
+        "status": "pending",
         "cover_photo": "assets/img/card-kuliner.svg",
-        "cover_alt": "Ilustrasi kategori kuliner untuk Warung Mie & Wedang Senja",
-        "min_price": 10000,
+        "cover_alt": "Ilustrasi kategori — foto usaha belum tersedia untuk Warung Lawas (Lawas 613)",
+        "min_price": 23000,
         "operating_hours": [
             {
                 "day_of_week": 1,
-                "open_time": "16:00",
-                "close_time": "23:00",
+                "open_time": "07:00",
+                "close_time": "22:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 2,
-                "open_time": "16:00",
-                "close_time": "23:00",
+                "open_time": "07:00",
+                "close_time": "22:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 3,
-                "open_time": "16:00",
-                "close_time": "23:00",
+                "open_time": "07:00",
+                "close_time": "22:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 4,
-                "open_time": "16:00",
-                "close_time": "23:00",
+                "open_time": "07:00",
+                "close_time": "22:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 5,
-                "open_time": "16:00",
-                "close_time": "23:30",
+                "open_time": "07:00",
+                "close_time": "22:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 6,
-                "open_time": "16:00",
-                "close_time": "23:59",
+                "open_time": "07:00",
+                "close_time": "22:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 7,
-                "open_time": "16:00",
-                "close_time": "23:00",
+                "open_time": "07:00",
+                "close_time": "22:00",
                 "is_closed": false
             }
         ],
         "products": [
             {
+                "id": 17,
+                "name": "Lemongrass Tea",
+                "description": "Minuman teh serai hangat atau dingin.",
+                "price": 23000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 18,
+                "name": "Lumpia Gudeg",
+                "description": "Lumpia isi gudeg sebagai hidangan pembuka.",
+                "price": 25000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
                 "id": 19,
-                "name": "Mie Godhog Kuah Kaldu",
-                "description": "Simulasi mie rebus hangat lengkap dengan telur dan sayuran.",
-                "price": 22000,
+                "name": "Tahu Crispy Cabe Garam",
+                "description": "Tahu goreng renyah bumbu cabai dan garam.",
+                "price": 28000,
                 "image_path": null,
                 "is_available": true
             },
             {
                 "id": 20,
-                "name": "Nasi Goreng Kampung",
-                "description": "Simulasi nasi goreng bumbu sederhana.",
-                "price": 24000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 21,
-                "name": "Wedang Jahe Sereh",
-                "description": "Simulasi minuman hangat peneman makan malam.",
-                "price": 10000,
+                "name": "Asem-Asem Iga",
+                "description": "Hidangan kuah asam segar dengan iga sapi.",
+                "price": 61000,
                 "image_path": null,
                 "is_available": true
             }
         ],
-        "photos": [
-            {
-                "id": 7,
-                "file_path": "assets/img/card-kuliner.svg",
-                "alt_text": "Ilustrasi kategori kuliner untuk Warung Mie & Wedang Senja",
-                "is_cover": true
-            }
-        ]
+        "photos": []
     },
     {
-        "id": 8,
-        "category_id": 6,
-        "category_name": "Minuman",
-        "category_slug": "minuman",
+        "id": 6,
+        "category_id": 1,
+        "category_name": "Kuliner",
+        "category_slug": "kuliner",
         "area_id": 1,
         "area_name": "Prawirotaman",
         "area_slug": "prawirotaman",
-        "name": "Rumah Rempah & Teh",
-        "slug": "rumah-rempah-teh",
-        "description": "[Data Simulasi] Kedai minuman herbal yang meracik wedang uwuh, kunyit asam botol segar, dan paket teh melati kering dari bahan rempah pilihan.",
-        "address": "Jl. Prawirotaman III (Simulasi No. C1), Brontokusuman, Mergangsan, Yogyakarta",
-        "latitude": -7.82022,
-        "longitude": 110.37102,
-        "phone": "080000001108",
+        "name": "Warung Heru",
+        "slug": "warung-heru",
+        "description": "Rumah makan masakan Nusantara di Jl. Prawirotaman yang menyediakan menu sarapan, makan siang, hingga malam seperti rawon, nasi campur, mangut lele, soto ayam, dan minuman tradisional. Sumber informasi: GoFood.",
+        "address": "Jl. Prawirotaman No. 27, Brontokusuman, Kec. Mergangsan, Kota Yogyakarta 55153",
+        "latitude": -7.819144,
+        "longitude": 110.371007,
+        "phone": "+62 811-257-1719",
         "video_url": null,
-        "status": "verified",
-        "cover_photo": "assets/img/card-minuman.svg",
-        "cover_alt": "Ilustrasi kategori minuman untuk Rumah Rempah & Teh",
-        "min_price": 12000,
+        "status": "pending",
+        "cover_photo": "assets/img/card-kuliner.svg",
+        "cover_alt": "Ilustrasi kategori — foto usaha belum tersedia untuk Warung Heru",
+        "min_price": 25000,
         "operating_hours": [
             {
                 "day_of_week": 1,
-                "open_time": "09:00",
-                "close_time": "20:00",
+                "open_time": "10:00",
+                "close_time": "23:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 2,
-                "open_time": "09:00",
-                "close_time": "20:00",
+                "open_time": "17:00",
+                "close_time": "23:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 3,
-                "open_time": "09:00",
-                "close_time": "20:00",
+                "open_time": "10:00",
+                "close_time": "23:59",
                 "is_closed": false
             },
             {
                 "day_of_week": 4,
-                "open_time": "09:00",
-                "close_time": "20:00",
+                "open_time": "10:00",
+                "close_time": "23:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 5,
-                "open_time": "09:00",
-                "close_time": "20:00",
+                "open_time": "10:00",
+                "close_time": "23:59",
                 "is_closed": false
             },
             {
                 "day_of_week": 6,
-                "open_time": "09:00",
-                "close_time": "20:30",
+                "open_time": "10:00",
+                "close_time": "23:59",
                 "is_closed": false
             },
             {
                 "day_of_week": 7,
-                "open_time": "09:00",
-                "close_time": "20:30",
+                "open_time": "10:00",
+                "close_time": "23:00",
                 "is_closed": false
             }
         ],
         "products": [
             {
+                "id": 21,
+                "name": "Wedang Uwuh",
+                "description": "Minuman rempah hangat tradisional Yogyakarta.",
+                "price": 25000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
                 "id": 22,
-                "name": "Wedang Uwuh Seduh Hangat",
-                "description": "Simulasi minuman rempah secang, jahe, dan gula batu.",
-                "price": 12000,
+                "name": "Nasi Mangut Lele",
+                "description": "Nasi, mangut lele, kering tempe, kerupuk, dan sambal.",
+                "price": 40250,
                 "image_path": null,
                 "is_available": true
             },
             {
                 "id": 23,
-                "name": "Kunyit Asam Botol 250ml",
-                "description": "Simulasi minuman herbal segar dingin.",
-                "price": 16000,
+                "name": "Nasi Campur Warung Heru",
+                "description": "Nasi campur lengkap dengan ayam betutu, ayam suwir, dan sate lilit.",
+                "price": 51750,
                 "image_path": null,
                 "is_available": true
             },
             {
                 "id": 24,
-                "name": "Paket Rempah Seduh (Isi 8)",
-                "description": "Simulasi kemasan oleh-oleh rempah kering siap seduh.",
-                "price": 36000,
+                "name": "Nasi Rawon",
+                "description": "Nasi, rawon daging, kering tempe, telur asin, tauge, dan sambal.",
+                "price": 55000,
                 "image_path": null,
                 "is_available": true
             }
         ],
-        "photos": [
-            {
-                "id": 8,
-                "file_path": "assets/img/card-minuman.svg",
-                "alt_text": "Ilustrasi kategori minuman untuk Rumah Rempah & Teh",
-                "is_cover": true
-            }
-        ]
+        "photos": []
     },
     {
-        "id": 9,
-        "category_id": 5,
-        "category_name": "Jasa",
-        "category_slug": "jasa",
+        "id": 7,
+        "category_id": 7,
+        "category_name": "Produk Kreatif",
+        "category_slug": "produk-kreatif",
         "area_id": 1,
         "area_name": "Prawirotaman",
         "area_slug": "prawirotaman",
-        "name": "Layanan Jalan & Sewa Sepeda",
-        "slug": "layanan-jalan-sewa-sepeda",
-        "description": "[Data Simulasi] Jasa penyewaan sepeda santai harian dan pemandu jalan kaki mengenal sejarah rumah lawas serta sudut kreatif di kawasan Prawirotaman.",
-        "address": "Jl. Prawirotaman III (Simulasi No. C2), Brontokusuman, Mergangsan, Yogyakarta",
-        "latitude": -7.82008,
-        "longitude": 110.37168,
-        "phone": "080000001109",
+        "name": "PALKA Art Craft",
+        "slug": "palka-art-craft",
+        "description": "Toko konsep berkelanjutan (natural, local, upcycle) dari Palka Kreatif yang mengkurasi jurnal kertas daur ulang dluwang, perlengkapan journaling, stempel, stiker, dan aksesori buatan perajin lokal. Sumber: kanal resmi palkaartcraft.",
+        "address": "Jl. Prawirotaman No. 39, Brontokusuman, Kec. Mergangsan, Kota Yogyakarta 55153",
+        "latitude": -7.819331,
+        "longitude": 110.372326,
+        "phone": "+62 895-3231-04557",
         "video_url": null,
-        "status": "verified",
-        "cover_photo": "assets/img/card-jasa.svg",
-        "cover_alt": "Ilustrasi kategori jasa untuk Layanan Jalan & Sewa Sepeda",
-        "min_price": 45000,
+        "status": "pending",
+        "cover_photo": "assets/img/card-kreatif.svg",
+        "cover_alt": "Ilustrasi kategori — foto usaha belum tersedia untuk PALKA Art Craft",
+        "min_price": 10000,
         "operating_hours": [
             {
                 "day_of_week": 1,
-                "open_time": "07:30",
-                "close_time": "17:00",
+                "open_time": "10:00",
+                "close_time": "20:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 2,
-                "open_time": "07:30",
-                "close_time": "17:00",
+                "open_time": "10:00",
+                "close_time": "20:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 3,
-                "open_time": "07:30",
-                "close_time": "17:00",
+                "open_time": "10:00",
+                "close_time": "20:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 4,
-                "open_time": "07:30",
-                "close_time": "17:00",
+                "open_time": "10:00",
+                "close_time": "20:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 5,
-                "open_time": "07:30",
-                "close_time": "17:00",
+                "open_time": "10:00",
+                "close_time": "20:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 6,
-                "open_time": "07:00",
-                "close_time": "18:00",
+                "open_time": "10:00",
+                "close_time": "20:00",
                 "is_closed": false
             },
             {
                 "day_of_week": 7,
-                "open_time": "07:00",
-                "close_time": "18:00",
+                "open_time": "10:00",
+                "close_time": "20:00",
                 "is_closed": false
             }
         ],
         "products": [
             {
                 "id": 25,
-                "name": "Sewa Sepeda Harian",
-                "description": "Simulasi layanan sewa sepeda santai untuk 1 hari.",
-                "price": 45000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 26,
-                "name": "Jalan Santai Prawirotaman (2 Jam)",
-                "description": "Simulasi tur jalan kaki mengenal sudut kreatif setempat.",
-                "price": 75000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 27,
-                "name": "Paket Tur Pagi & Kopi",
-                "description": "Simulasi tur singkat termasuk voucher minuman lokal.",
-                "price": 95000,
-                "image_path": null,
-                "is_available": true
-            }
-        ],
-        "photos": [
-            {
-                "id": 9,
-                "file_path": "assets/img/card-jasa.svg",
-                "alt_text": "Ilustrasi kategori jasa untuk Layanan Jalan & Sewa Sepeda",
-                "is_cover": true
-            }
-        ]
-    },
-    {
-        "id": 10,
-        "category_id": 1,
-        "category_name": "Kuliner",
-        "category_slug": "kuliner",
-        "area_id": 1,
-        "area_name": "Prawirotaman",
-        "area_slug": "prawirotaman",
-        "name": "Angkringan Kayu Manis",
-        "slug": "angkringan-kayu-manis",
-        "description": "[Data Simulasi] Kedai makan malam sederhana dengan aneka nasi kucing, sate bacem, dan minuman jahe hangat di koridor Prawirotaman.",
-        "address": "Jl. Prawirotaman I (Simulasi No. A5), Brontokusuman, Mergangsan, Yogyakarta",
-        "latitude": -7.81841,
-        "longitude": 110.37214,
-        "phone": "080000001110",
-        "video_url": null,
-        "status": "pending",
-        "cover_photo": "assets/img/card-kuliner.svg",
-        "cover_alt": "Ilustrasi kategori kuliner untuk Angkringan Kayu Manis",
-        "min_price": 4000,
-        "operating_hours": [
-            {
-                "day_of_week": 1,
-                "open_time": "17:00",
-                "close_time": "23:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 2,
-                "open_time": "17:00",
-                "close_time": "23:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 3,
-                "open_time": "17:00",
-                "close_time": "23:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 4,
-                "open_time": "17:00",
-                "close_time": "23:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 5,
-                "open_time": "17:00",
-                "close_time": "23:30",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 6,
-                "open_time": "17:00",
-                "close_time": "23:59",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 7,
-                "open_time": "17:00",
-                "close_time": "23:00",
-                "is_closed": false
-            }
-        ],
-        "products": [
-            {
-                "id": 28,
-                "name": "Nasi Kucing Sambal Teri",
-                "description": "Simulasi porsi hangat kemasan daun pisang.",
-                "price": 5000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 29,
-                "name": "Aneka Sate Bacem",
-                "description": "Simulasi sate tahu, tempe, dan telur puyuh.",
-                "price": 4000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 30,
-                "name": "Teh Jahe Gula Jawa",
-                "description": "Simulasi minuman hangat angkringan.",
-                "price": 6000,
-                "image_path": null,
-                "is_available": true
-            }
-        ],
-        "photos": [
-            {
-                "id": 10,
-                "file_path": "assets/img/card-kuliner.svg",
-                "alt_text": "Ilustrasi kategori kuliner untuk Angkringan Kayu Manis",
-                "is_cover": true
-            }
-        ]
-    },
-    {
-        "id": 11,
-        "category_id": 7,
-        "category_name": "Produk Kreatif",
-        "category_slug": "produk-kreatif",
-        "area_id": 1,
-        "area_name": "Prawirotaman",
-        "area_slug": "prawirotaman",
-        "name": "Bengkel Ilustrasi Terracotta",
-        "slug": "bengkel-ilustrasi-terracotta",
-        "description": "[Data Simulasi] Kolektif seni kecil yang menawarkan pembatas buku lukis tangan, gantungan kanvas mini, dan suvenir ilustrasi edisi terbatas.",
-        "address": "Jl. Prawirotaman II (Simulasi No. B4), Brontokusuman, Mergangsan, Yogyakarta",
-        "latitude": -7.81948,
-        "longitude": 110.37262,
-        "phone": "080000001111",
-        "video_url": null,
-        "status": "pending",
-        "cover_photo": "assets/img/card-kreatif.svg",
-        "cover_alt": "Ilustrasi kategori produk kreatif untuk Bengkel Ilustrasi Terracotta",
-        "min_price": 25000,
-        "operating_hours": [
-            {
-                "day_of_week": 1,
-                "open_time": "10:00",
-                "close_time": "17:30",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 2,
-                "open_time": "10:00",
-                "close_time": "17:30",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 3,
-                "open_time": "10:00",
-                "close_time": "17:30",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 4,
-                "open_time": "10:00",
-                "close_time": "17:30",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 5,
-                "open_time": "10:00",
-                "close_time": "17:30",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 6,
-                "open_time": "10:00",
-                "close_time": "18:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 7,
-                "open_time": null,
-                "close_time": null,
-                "is_closed": true
-            }
-        ],
-        "products": [
-            {
-                "id": 31,
-                "name": "Pembatas Buku Lukis Tangan",
-                "description": "Simulasi suvenir ilustrasi kertas tebal.",
-                "price": 25000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 32,
-                "name": "Gantungan Kanvas Mini",
-                "description": "Simulasi aksesori ilustrasi akrilik.",
-                "price": 38000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 33,
-                "name": "Bingkai Mini Terracotta",
-                "description": "Simulasi karya seni ukuran 15 x 20 cm.",
-                "price": 95000,
-                "image_path": null,
-                "is_available": true
-            }
-        ],
-        "photos": [
-            {
-                "id": 11,
-                "file_path": "assets/img/card-kreatif.svg",
-                "alt_text": "Ilustrasi kategori produk kreatif untuk Bengkel Ilustrasi Terracotta",
-                "is_cover": true
-            }
-        ]
-    },
-    {
-        "id": 12,
-        "category_id": 4,
-        "category_name": "Oleh-oleh",
-        "category_slug": "oleh-oleh",
-        "area_id": 1,
-        "area_name": "Prawirotaman",
-        "area_slug": "prawirotaman",
-        "name": "Kios Cendera Contoh",
-        "slug": "kios-cendera-contoh",
-        "description": "[Data Simulasi] Contoh pendaftaran kios oleh-oleh yang dikembalikan pada simulasi karena deskripsi dan dokumentasi usaha belum lengkap.",
-        "address": "Jl. Prawirotaman III (Simulasi No. C3), Brontokusuman, Mergangsan, Yogyakarta",
-        "latitude": -7.82034,
-        "longitude": 110.37231,
-        "phone": "080000001112",
-        "video_url": null,
-        "status": "rejected",
-        "cover_photo": "assets/img/card-oleh-oleh.svg",
-        "cover_alt": "Ilustrasi kategori oleh-oleh untuk Kios Cendera Contoh",
-        "min_price": 10000,
-        "operating_hours": [
-            {
-                "day_of_week": 1,
-                "open_time": "09:00",
-                "close_time": "20:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 2,
-                "open_time": "09:00",
-                "close_time": "20:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 3,
-                "open_time": "09:00",
-                "close_time": "20:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 4,
-                "open_time": "09:00",
-                "close_time": "20:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 5,
-                "open_time": "09:00",
-                "close_time": "20:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 6,
-                "open_time": "09:00",
-                "close_time": "20:00",
-                "is_closed": false
-            },
-            {
-                "day_of_week": 7,
-                "open_time": "09:00",
-                "close_time": "20:00",
-                "is_closed": false
-            }
-        ],
-        "products": [
-            {
-                "id": 34,
-                "name": "Keripik Pisang Manis",
-                "description": "Simulasi camilan kering kemasan 150g.",
-                "price": 18000,
-                "image_path": null,
-                "is_available": true
-            },
-            {
-                "id": 35,
-                "name": "Gantungan Kunci Kayu",
-                "description": "Simulasi cendera mata sederhana.",
+                "name": "Inkpad / Bantalan Stempel Warna",
+                "description": "Bantalan tinta warna untuk stempel dan aktivitas journaling.",
                 "price": 10000,
                 "image_path": null,
                 "is_available": true
             },
             {
-                "id": 36,
-                "name": "Kaos Suvenir Katun",
-                "description": "Simulasi produk pakaian suvenir.",
-                "price": 65000,
+                "id": 26,
+                "name": "Pocket Notebook / Vintage Paper Set",
+                "description": "Buku catatan saku atau paket kertas bergaya klasik.",
+                "price": 25000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 27,
+                "name": "Mini Jurnal Keychain",
+                "description": "Gantungan kunci berbentuk jurnal mini buatan tangan.",
+                "price": 35000,
+                "image_path": null,
+                "is_available": true
+            },
+            {
+                "id": 28,
+                "name": "Canvas Series Notebook (A5/A6)",
+                "description": "Buku catatan / sketchbook sampul kanvas ukuran A5 atau A6.",
+                "price": 50000,
                 "image_path": null,
                 "is_available": true
             }
         ],
-        "photos": [
+        "photos": []
+    },
+    {
+        "id": 8,
+        "category_id": 5,
+        "category_name": "Jasa",
+        "category_slug": "jasa",
+        "area_id": 1,
+        "area_name": "Prawirotaman",
+        "area_slug": "prawirotaman",
+        "name": "Studio 103 (Pasar Prawirotaman)",
+        "slug": "studio-103-pasar-prawirotaman",
+        "description": "Ruang ekonomi kreatif dan co-working space di lantai atas Pasar Prawirotaman yang dilengkapi fasilitas studio siaran/podcast, area diskusi, dan ruang pameran seni. Jam operasional dan kontak tunggal perlu dikonfirmasi pengelola.",
+        "address": "Jl. Parangtritis No. 103 (Lantai Atas Pasar Prawirotaman), Brontokusuman, Kec. Mergangsan, Kota Yogyakarta 55153",
+        "latitude": -7.820015,
+        "longitude": 110.36834,
+        "phone": null,
+        "video_url": null,
+        "status": "pending",
+        "cover_photo": "assets/img/card-jasa.svg",
+        "cover_alt": "Ilustrasi kategori — foto usaha belum tersedia untuk Studio 103 (Pasar Prawirotaman)",
+        "min_price": null,
+        "operating_hours": [],
+        "products": [],
+        "photos": []
+    },
+    {
+        "id": 9,
+        "category_id": 6,
+        "category_name": "Minuman",
+        "category_slug": "minuman",
+        "area_id": 1,
+        "area_name": "Prawirotaman",
+        "area_slug": "prawirotaman",
+        "name": "Sellie Coffee",
+        "slug": "sellie-coffee",
+        "description": "Kedai kopi di kawasan Prawirotaman II / Jl. Gerilya yang menyajikan kopi Nusantara, manual brew, minuman non-kopi, serta wedang uwuh. Titik pintu pasti dan daftar harga menu terbaru menunggu konfirmasi pengelola.",
+        "address": "Jl. Gerilya No. 822 (Jl. Prawirotaman II), Brontokusuman, Kec. Mergangsan, Kota Yogyakarta 55153",
+        "latitude": -7.82,
+        "longitude": 110.3705,
+        "phone": "+62 858-7828-5872",
+        "video_url": null,
+        "status": "pending",
+        "cover_photo": "assets/img/card-minuman.svg",
+        "cover_alt": "Ilustrasi kategori — foto usaha belum tersedia untuk Sellie Coffee",
+        "min_price": null,
+        "operating_hours": [
             {
-                "id": 12,
-                "file_path": "assets/img/card-oleh-oleh.svg",
-                "alt_text": "Ilustrasi kategori oleh-oleh untuk Kios Cendera Contoh",
-                "is_cover": true
+                "day_of_week": 1,
+                "open_time": null,
+                "close_time": null,
+                "is_closed": true
+            },
+            {
+                "day_of_week": 2,
+                "open_time": "09:00",
+                "close_time": "23:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 3,
+                "open_time": "09:00",
+                "close_time": "23:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 4,
+                "open_time": "09:00",
+                "close_time": "23:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 5,
+                "open_time": "09:00",
+                "close_time": "23:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 6,
+                "open_time": "09:00",
+                "close_time": "23:30",
+                "is_closed": false
+            },
+            {
+                "day_of_week": 7,
+                "open_time": "09:00",
+                "close_time": "23:30",
+                "is_closed": false
             }
-        ]
+        ],
+        "products": [],
+        "photos": []
     }
 ]

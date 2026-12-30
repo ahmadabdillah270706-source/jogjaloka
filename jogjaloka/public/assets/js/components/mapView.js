@@ -39,7 +39,8 @@ function createIcons(L) {
 function buildPopupNode(umkm, detailHref) {
   const wrap = el('div', { className: 'jl-popup' });
   wrap.appendChild(el('h3', { className: 'jl-popup__title', text: umkm.name }));
-  const sub = [umkm.category_name, umkm.area_name ? `Kawasan ${umkm.area_name}` : null].filter(Boolean).join(' · ');
+  const statusLabel = umkm.status === 'verified' ? '✓ Terverifikasi' : 'Menunggu Verifikasi';
+  const sub = [umkm.category_name, statusLabel].filter(Boolean).join(' · ');
   if (sub) {
     wrap.appendChild(el('p', { className: 'jl-popup__meta', text: sub }));
   }

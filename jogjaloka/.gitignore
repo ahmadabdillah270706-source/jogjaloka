@@ -13,3 +13,6 @@ desktop.ini
 *.log
 .vscode/
 .idea/
+
+# Cadangan database lokal
+database/backup_*.sql

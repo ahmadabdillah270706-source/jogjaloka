@@ -50,7 +50,7 @@ final class UmkmRepository
                 FROM umkm u
                 JOIN categories c ON c.id = u.category_id
                 LEFT JOIN areas a ON a.id = u.area_id
-                WHERE u.status = 'verified'";
+                WHERE u.status IN ('verified', 'pending')";
 
         if ($category !== '') {
             if (ctype_digit($category)) {
@@ -98,7 +98,9 @@ final class UmkmRepository
             $params['radius'] = $radius;
         }
 
-        $sql .= $hasCoords ? ' ORDER BY distance_km ASC, u.id ASC' : ' ORDER BY u.id ASC';
+        $sql .= $hasCoords
+            ? " ORDER BY FIELD(u.status, 'verified', 'pending'), distance_km ASC, u.id ASC"
+            : " ORDER BY FIELD(u.status, 'verified', 'pending'), u.id ASC";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($params);
@@ -198,7 +200,7 @@ final class UmkmRepository
                 LEFT JOIN areas a ON a.id = u.area_id
                 WHERE u.id = :id';
         if ($onlyVerified) {
-            $sql .= " AND u.status = 'verified'";
+            $sql .= " AND u.status IN ('verified', 'pending')";
         }
         $sql .= ' LIMIT 1';
 
@@ -593,7 +595,7 @@ final class UmkmRepository
                 'status'          => (string) $r['status'],
                 'distance_km'     => $r['distance_km'] !== null ? round((float) $r['distance_km'], 3) : null,
                 'cover_photo'     => $photos[0]['file_path'] ?? $defaultCover,
-                'cover_alt'       => $photos[0]['alt_text'] ?? (string) $r['name'],
+                'cover_alt'       => $photos[0]['alt_text'] ?? ('Ilustrasi kategori — foto usaha belum tersedia untuk ' . (string) $r['name']),
                 'min_price'       => $prods !== [] ? min(array_column($prods, 'price')) : null,
                 'created_at'      => (string) $r['created_at'],
                 'updated_at'      => (string) $r['updated_at'],

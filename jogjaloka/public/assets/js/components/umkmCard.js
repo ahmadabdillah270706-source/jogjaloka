@@ -69,21 +69,26 @@ export function createUmkmCard(umkm, { onHighlight } = {}) {
     tabIndex: '-1',
   });
 
+  const isVerified = umkm.status === 'verified';
+  const statusPill = isVerified
+    ? el('span', { className: 'umkm-card__pill umkm-card__pill--verified' }, [
+      createCheckIcon(),
+      'Terverifikasi',
+    ])
+    : el('span', { className: 'umkm-card__pill umkm-card__pill--pending', text: 'Menunggu Verifikasi' });
+
   const media = el('div', { className: 'umkm-card__media' }, [
     el('img', {
       className: 'umkm-card__img',
       src: resolveAssetUrl(umkm.cover_photo),
-      alt: umkm.cover_alt || `Ilustrasi ${umkm.name}`,
+      alt: umkm.cover_alt || `Ilustrasi kategori — foto usaha belum tersedia untuk ${umkm.name}`,
       width: 640,
       height: 480,
       loading: 'lazy',
     }),
     el('div', { className: 'umkm-card__media-badges' }, [
       el('span', { className: 'umkm-card__pill', text: umkm.category_name || 'UMKM' }),
-      el('span', { className: 'umkm-card__pill umkm-card__pill--verified' }, [
-        createCheckIcon(),
-        'Simulasi',
-      ]),
+      statusPill,
     ]),
   ]);
 

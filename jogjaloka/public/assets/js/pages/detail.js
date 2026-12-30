@@ -34,9 +34,10 @@ function renderState(title, message, isError = false) {
 }
 
 function buildGallery(umkm) {
-  const photos = Array.isArray(umkm.photos) && umkm.photos.length > 0
+  const hasRealPhotos = Array.isArray(umkm.photos) && umkm.photos.length > 0;
+  const photos = hasRealPhotos
     ? umkm.photos
-    : [{ file_path: umkm.cover_photo, alt_text: umkm.cover_alt || umkm.name }];
+    : [{ file_path: umkm.cover_photo, alt_text: umkm.cover_alt || `Ilustrasi kategori — foto usaha belum tersedia untuk ${umkm.name}` }];
 
   const mainImg = el('img', {
     src: resolveAssetUrl(photos[0].file_path),
@@ -48,6 +49,14 @@ function buildGallery(umkm) {
   const gallery = el('div', { className: 'gallery' }, [
     el('div', { className: 'gallery__main' }, [mainImg]),
   ]);
+
+  if (!hasRealPhotos) {
+    gallery.appendChild(el('p', {
+      className: 'text-small text-muted',
+      style: 'margin-top:var(--space-2);',
+      text: 'Menampilkan ilustrasi kategori netral — foto asli usaha belum diunggah oleh pengelola.',
+    }));
+  }
 
   if (photos.length > 1) {
     const thumbs = el('div', { className: 'gallery__thumbs', role: 'group', 'aria-label': 'Pilih foto galeri' });
@@ -104,12 +113,18 @@ function renderDetail(umkm) {
   ]);
 
   // Header detail
+  const isVerified = umkm.status === 'verified';
   const header = el('header', { className: 'detail-header' }, [
     el('div', { className: 'detail-header__badges' }, [
       el('span', { className: 'badge badge--category', text: umkm.category_name || 'UMKM' }),
-      el('span', { className: 'badge badge--verified', text: '✓ Terverifikasi (Simulasi)' }),
       el('span', {
-        className: openStatus.isOpen ? 'badge badge--success' : 'badge badge--warning',
+        className: isVerified ? 'badge badge--verified' : 'badge badge--pending',
+        text: isVerified ? '✓ Terverifikasi' : 'Menunggu Verifikasi',
+      }),
+      el('span', {
+        className: openStatus.todayRange
+          ? (openStatus.isOpen ? 'badge badge--success' : 'badge badge--warning')
+          : 'badge badge--neutral',
         text: openStatus.label,
       }),
     ]),
@@ -139,6 +154,13 @@ function renderDetail(umkm) {
         style: 'margin-top:var(--space-4);line-height:1.72;',
         text: umkm.description,
       }),
+      !isVerified
+        ? el('p', {
+          className: 'text-small text-muted',
+          style: 'margin-top:var(--space-3);padding:0.75rem 1rem;border-left:3px solid var(--color-warning);background:var(--color-bg-alt);border-radius:var(--radius-sm);',
+          text: 'Profil ini bersumber dari informasi publik dan masih menunggu pemeriksaan serta persetujuan resmi pengelola melalui sistem verifikasi.',
+        })
+        : null,
       safeVideoUrl
         ? el('p', { style: 'margin-top:var(--space-3);' }, [
           el('a', {

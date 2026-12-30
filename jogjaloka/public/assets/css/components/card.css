@@ -77,6 +77,11 @@
   color: var(--color-success);
 }
 
+.umkm-card__pill--pending {
+  background-color: rgba(250, 243, 224, 0.96);
+  color: #6E4700;
+}
+
 .umkm-card__body {
   display: flex;
   flex-direction: column;

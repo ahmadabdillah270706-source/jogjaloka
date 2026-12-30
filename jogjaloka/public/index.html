@@ -23,7 +23,7 @@
   </noscript>
 
   <!-- CSS Beranda tergabung & terminifikasi (1 permintaan; sumber modular di css/base, layout, components, pages) -->
-  <link rel="stylesheet" href="./assets/css/home.min.css?v=11">
+  <link rel="stylesheet" href="./assets/css/home.min.css?v=12">
   <!-- CSS Leaflet dimuat non-blocking karena peta berada di bawah lipatan awal -->
   <link rel="preload" as="style" href="./assets/vendor/leaflet/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css"></noscript>
@@ -183,10 +183,14 @@
           </div>
         </div>
 
-        <dl class="story-stats-card" data-reveal style="--reveal-delay:120ms" aria-label="Ringkasan data simulasi direktori Prawirotaman">
+        <dl class="story-stats-card" data-reveal style="--reveal-delay:120ms" aria-label="Ringkasan statistik direktori UMKM Prawirotaman">
           <div class="story-stat">
             <dd class="story-stat__value num-tabular" id="stat-umkm-count">9</dd>
-            <dt class="story-stat__label">UMKM simulasi berstatus terverifikasi</dt>
+            <dt class="story-stat__label">usaha terdaftar di kawasan Prawirotaman</dt>
+          </div>
+          <div class="story-stat">
+            <dd class="story-stat__value num-tabular" id="stat-verified-count">0</dd>
+            <dt class="story-stat__label">telah diverifikasi pengelola</dt>
           </div>
           <div class="story-stat">
             <dd class="story-stat__value num-tabular" id="stat-category-count">7</dd>
@@ -195,10 +199,6 @@
           <div class="story-stat">
             <dd class="story-stat__value num-tabular" id="stat-area-count">1</dd>
             <dt class="story-stat__label">kawasan fokus: Prawirotaman</dt>
-          </div>
-          <div class="story-stat">
-            <dd class="story-stat__value">Demo</dd>
-            <dt class="story-stat__label">data &amp; statistik bersifat simulasi tugas</dt>
           </div>
         </dl>
       </div>
@@ -214,9 +214,8 @@
             <p class="text-small text-muted" id="results-count" role="status" aria-live="polite">Memuat direktori UMKM…</p>
           </div>
           <p class="text-small text-muted">
-            <strong>Keterangan data simulasi:</strong> Seluruh nama usaha, alamat, titik koordinat,
-            kontak, produk, dan status verifikasi pada tampilan ini merupakan data contoh untuk demonstrasi
-            proyek mata kuliah — bukan data resmi dari Dinas.
+            Informasi usaha dihimpun dari sumber publik resmi dan direktori terbuka. Usaha yang belum
+            melalui pemeriksaan pengelola ditampilkan dengan lencana <strong>Menunggu Verifikasi</strong>.
           </p>
         </header>
 
@@ -300,7 +299,7 @@
             </div>
             <figcaption class="map-figure__caption" id="keterangan-peta">
               <span class="map-figure__fig-label">Figur 02 · Peta Prawirotaman</span>
-              <span>Klik marker untuk ringkasan · Titik lokasi bersifat simulasi demonstrasi</span>
+              <span>Klik marker untuk ringkasan usaha dan tautan rute</span>
             </figcaption>
           </figure>
         </div>
@@ -370,9 +369,10 @@
           </article>
           <article class="feature-card" data-reveal style="--reveal-delay:180ms">
             <span class="feature-card__index num-tabular" aria-hidden="true">03</span>
-            <h3>Tampil ke Wisatawan</h3>
+            <h3>Tampil dengan Status Jelas</h3>
             <p class="text-small text-muted">
-              Hanya usaha berstatus terverifikasi yang ditampilkan di direktori publik.
+              Setiap usaha menampilkan status verifikasinya secara terbuka: <em>Menunggu Verifikasi</em>
+              hingga diperiksa pengelola, dan <em>Terverifikasi</em> setelah disetujui.
               Perubahan nama atau lokasi otomatis memicu tinjauan ulang demi akurasi data.
             </p>
           </article>
@@ -454,7 +454,7 @@
 
       <div class="site-footer__bottom">
         <p>&copy; <span data-current-year>2026</span> JogjaLoka · Kelompok 9 SIF302.</p>
-        <p>Seluruh data usaha, alamat, koordinat, kontak &amp; status verifikasi bersifat simulasi demonstrasi (bukan data resmi Dinas).</p>
+        <p>Direktori UMKM kawasan Prawirotaman · Status verifikasi ditetapkan melalui proses tinjauan pengelola.</p>
       </div>
     </div>
   </footer>

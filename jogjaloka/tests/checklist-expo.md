@@ -1,6 +1,6 @@
-# Checklist Uji Expo & Verifikasi Akhir — JogjaLoka
+# Checklist Uji Penerimaan & Verifikasi Akhir — JogjaLoka
 
-Gunakan daftar ini sebelum dan saat demonstrasi proyek **SIF302**.
+Gunakan daftar ini sebelum publikasi dan pengujian proyek **SIF302**.
 
 ---
 
@@ -23,8 +23,8 @@ Gunakan daftar ini sebelum dan saat demonstrasi proyek **SIF302**.
 - [ ] Mencoba mengunggah file non-gambar atau > 2 MB di dashboard pelaku ditolak dengan pesan ramah.
 
 ## C. Skenario Demo Pengunjung (F-01 s.d. F-04)
-- [ ] Beranda menampilkan **9 UMKM simulasi Prawirotaman** berstatus `verified` (2 `pending` dan 1 `rejected` **tidak** tampil di publik).
-- [ ] Pencarian kata kunci nama usaha (mis. `kopi`) dan kata kunci produk (mis. `kemeja` / `es`) menampilkan hasil akurat khusus kawasan Prawirotaman.
+- [ ] Beranda menampilkan **9 usaha nyata kawasan Prawirotaman** berstatus awal `pending` (dengan lencana jujur **Menunggu Verifikasi**, dan status `verified` muncul setelah disetujui Admin).
+- [ ] Pencarian kata kunci nama usaha (mis. `viavia`, `tempo`) dan kata kunci produk (mis. `sourdough`, `gelato`, `rawon`) menampilkan hasil akurat khusus kawasan Prawirotaman.
 - [ ] Filter **Kategori**, chip cepat kategori, dan kartu kategori menyaring daftar sekaligus memperbarui marker peta.
 - [ ] Filter **Kawasan** hanya menampilkan **Prawirotaman (cakupan proyek)** dan tidak ada referensi kawasan di luar Prawirotaman.
 - [ ] Keadaan kosong tampil ramah saat kata kunci tidak cocok (mis. `zzzzz`) dan tombol **Reset** mengembalikan seluruh hasil.
@@ -50,7 +50,7 @@ Gunakan daftar ini sebelum dan saat demonstrasi proyek **SIF302**.
 - [ ] Filter antrian berdasarkan status (`Menunggu verifikasi`, `Terverifikasi`, `Ditolak`), kategori, dan kata kunci pencarian.
 - [ ] Klik **Tinjau** → profil lengkap, produk, koordinat, mini-peta, dan jejak verifikasi tampil.
 - [ ] Klik **Tolak Pendaftaran** tanpa catatan (< 5 karakter) → ditolak dengan pesan wajib isi catatan.
-- [ ] Setujui salah satu UMKM `pending` → status berubah `verified`, tercatat di **Jejak Verifikasi**, dan langsung muncul di pencarian publik `index.html`.
+- [ ] Setujui salah satu UMKM `pending` → status berubah `verified`, tercatat di **Jejak Verifikasi**, naik ke urutan teratas, dan lencana di beranda berubah menjadi **Terverifikasi**.
 - [ ] Tambah kategori / kawasan baru → berhasil tersimpan.
 
 ## F. Audit Aksesibilitas (WCAG 2.2 AA), Responsif & Kualitas

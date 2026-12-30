@@ -168,6 +168,7 @@ const statusBanner = qs('#search-status');
 const heroUmkmCount = qs('#stat-umkm-count');
 const heroCatCount = qs('#stat-category-count');
 const heroAreaCount = qs('#stat-area-count');
+const heroVerifiedCount = qs('#stat-verified-count');
 
 const urlParams = new URLSearchParams(window.location.search);
 const state = {
@@ -377,7 +378,7 @@ function applyResults(items) {
 
   if (countNode) {
     const sortNote = state.userLocation ? ' · diurutkan dari yang terdekat' : '';
-    countNode.textContent = `Menampilkan ${items.length} UMKM simulasi Prawirotaman${sortNote}`;
+    countNode.textContent = `Menampilkan ${items.length} UMKM Prawirotaman${sortNote}`;
   }
 }
 
@@ -437,7 +438,7 @@ async function handleNearby() {
       mv.setUserLocation(loc.lat, loc.lng, loc.accuracy);
     }
     if (filterBar) filterBar.setNearbyActive(true);
-    setStatus('Menampilkan UMKM simulasi Prawirotaman yang diurutkan dari lokasi terdekat Anda.');
+    setStatus('Menampilkan UMKM Prawirotaman yang diurutkan dari lokasi terdekat Anda.');
     showToast('Lokasi ditemukan — hasil diurutkan dari jarak terdekat.', 'success');
     await refreshResults();
   } catch (err) {
@@ -506,8 +507,11 @@ async function bootstrap() {
 
     if (heroCatCount) heroCatCount.textContent = String(categories.length);
     if (heroAreaCount) heroAreaCount.textContent = String(areas.length);
-    if (!hasInitialFilter && heroUmkmCount) {
-      heroUmkmCount.textContent = String(initialItems.length);
+    if (!hasInitialFilter) {
+      if (heroUmkmCount) heroUmkmCount.textContent = String(initialItems.length);
+      if (heroVerifiedCount) {
+        heroVerifiedCount.textContent = String(initialItems.filter((i) => i.status === 'verified').length);
+      }
     }
 
     filterBar = initFilterBar({
@@ -529,11 +533,14 @@ async function bootstrap() {
     applyResults(initialItems);
 
     // Jika halaman dibuka dengan filter aktif, perbarui total UMKM hero di latar belakang
-    if (hasInitialFilter && heroUmkmCount) {
+    if (hasInitialFilter && (heroUmkmCount || heroVerifiedCount)) {
       const updateTotal = () => {
         umkmService.list({})
           .then((all) => {
             if (heroUmkmCount) heroUmkmCount.textContent = String(all.length);
+            if (heroVerifiedCount) {
+              heroVerifiedCount.textContent = String(all.filter((i) => i.status === 'verified').length);
+            }
           })
           .catch(() => {});
       };

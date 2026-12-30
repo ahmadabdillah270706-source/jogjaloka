@@ -146,11 +146,11 @@ function renderStatusBanner(umkm) {
     statusBanner.appendChild(el('strong', { text: 'Status: Menunggu verifikasi Admin Dinas.' }));
     statusBanner.appendChild(el('p', {
       style: 'margin-top:0.35rem;',
-      text: 'Usaha belum tampil pada peta publik hingga disetujui oleh Dinas Perindagkop UKM.',
+      text: 'Usaha tampil di direktori publik dengan lencana Menunggu Verifikasi hingga diperiksa dan disetujui oleh pengelola.',
     }));
   } else if (umkm.status === 'verified') {
     statusBanner.className = 'state-box state-box--info';
-    statusBanner.appendChild(el('strong', { text: '✓ Usaha sudah berstatus terverifikasi (simulasi) dan tampil di peta publik.' }));
+    statusBanner.appendChild(el('strong', { text: '✓ Usaha telah diverifikasi dan tampil sebagai Terverifikasi di peta publik.' }));
     statusBanner.appendChild(el('a', {
       className: 'btn btn--outline-primary btn--sm',
       href: `${BASE_PATH}/umkm.html?id=${encodeURIComponent(umkm.id)}`,

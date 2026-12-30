@@ -49,7 +49,7 @@ final class UmkmController
 
         $item = $this->umkm->findDetail((int) $idStr, true, false);
         if ($item === null) {
-            Response::error('NOT_FOUND', 'UMKM tidak ditemukan atau belum terverifikasi.', 404);
+            Response::error('NOT_FOUND', 'UMKM tidak ditemukan atau tidak tersedia untuk publik.', 404);
         }
 
         Response::ok($item);

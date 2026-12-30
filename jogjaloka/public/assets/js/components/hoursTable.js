@@ -5,6 +5,12 @@ import { el } from '../core/dom.js';
 import { DAY_NAMES, formatTimeDot, getOpenStatus } from '../utils/format.js';
 
 export function createHoursTable(hours = []) {
+  if (!Array.isArray(hours) || hours.length === 0) {
+    return el('div', { className: 'state-box' }, [
+      el('p', { className: 'state-box__text', text: 'Jam operasional belum dikonfirmasi oleh pengelola usaha.' }),
+    ]);
+  }
+
   const status = getOpenStatus(hours);
   const byDay = new Map((hours || []).map((h) => [Number(h.day_of_week), h]));
 

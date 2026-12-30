@@ -3,7 +3,7 @@
 Sistem Pemetaan dan Direktori UMKM berbasis web yang berfokus pada **kawasan Prawirotaman, Yogyakarta**.
 Dikembangkan sebagai proyek mata kuliah **Pengembangan Aplikasi Berbasis Web (SIF302)** — Kelompok 9.
 
-> **Catatan Data Demonstrasi:** Seluruh usaha, alamat, koordinat titik simulasi, nomor kontak contoh (`0800000011xx`), harga produk, dan status verifikasi dalam repository ini merupakan **data simulasi/demonstrasi** untuk keperluan akademik dan demo aplikasi, **bukan** data resmi Dinas.
+> **Status Validasi Data:** Direktori memuat **9 usaha nyata aktif** di kawasan Prawirotaman berdasarkan sumber publik terbuka (lihat [docs/data-collection-prawirotaman.md](docs/data-collection-prawirotaman.md)). Seluruh entri dimulai dengan status **`pending`** (*Menunggu Verifikasi*) dan **belum** mengklaim verifikasi resmi Dinas. Status `verified` hanya diberikan setelah pemeriksaan dan persetujuan melalui `/dashboard/admin.html`.
 
 ---
 
@@ -104,14 +104,14 @@ jogjaloka/
 3. Uji keamanan folder terproteksi:
    - `http://localhost/jogjaloka/app/` harus menghasilkan **403 Forbidden**.
    - `http://localhost/jogjaloka/database/schema.sql` harus menghasilkan **403 Forbidden**.
-4. **Akun demo (seed) — WAJIB ganti kata sandi sebelum penggunaan non-lokal:**
+4. **Akun pengelola awal — WAJIB ganti kata sandi sebelum dipublikasikan:**
 
-   | Peran | Email | Kata Sandi Demo |
+   | Peran | Email | Kata Sandi Awal |
    | --- | --- | --- |
-   | Admin Dinas | `admin@jogjaloka.local` | `AdminJogja#2026` |
-   | Pelaku UMKM 1 | `sari@jogjaloka.local` | `PelakuJogja#2026` |
-   | Pelaku UMKM 2 | `budi@jogjaloka.local` | `PelakuJogja#2026` |
-   | Pelaku UMKM 3 | `dewi@jogjaloka.local` | `PelakuJogja#2026` |
+   | Admin Verifikasi | `admin@jogjaloka.local` | `AdminJogja#2026` |
+   | Pengelola Data 1 | `sari@jogjaloka.local` | `PelakuJogja#2026` |
+   | Pengelola Data 2 | `budi@jogjaloka.local` | `PelakuJogja#2026` |
+   | Pengelola Data 3 | `dewi@jogjaloka.local` | `PelakuJogja#2026` |
 
    *(Seluruh kata sandi disimpan dalam bentuk hash bcrypt via `password_hash` di `database/seed.sql`.)*
 5. **Jika port 80 atau 3306 bentrok:**
@@ -123,7 +123,7 @@ jogjaloka/
 ## Asumsi & Catatan Desain
 
 - **Tema Editorial Elegant:** menggunakan palet krem `#FAF5EC`, terakota `#A3452A`, indigo `#1F3A5F`, sogan `#6B4226`, dan emas keraton `#B8862B` khusus untuk garis/ornamen dekoratif (bukan teks kecil). Seluruh pasangan teks/latar diverifikasi memenuhi kontras WCAG 2.2 AA (≥ 4,5:1).
-- **Mode gelap:** sengaja tidak diaktifkan otomatis via `prefers-color-scheme` agar tampilan utama selalu konsisten dengan identitas visual krem editorial pada saat demonstrasi. Preferensi `prefers-reduced-motion` dihormati penuh.
+- **Mode gelap:** sengaja tidak diaktifkan otomatis via `prefers-color-scheme` agar tampilan utama selalu konsisten dengan identitas visual krem editorial. Preferensi `prefers-reduced-motion` dihormati penuh.
 - **Konfigurasi PHP XAMPP:** batas unggah foto 2 MB. Jika foto ditolak karena melebihi batas PHP, pastikan `upload_max_filesize` dan `post_max_size` di `C:\xampp\php\php.ini` bernilai minimal `4M` lalu mulai ulang Apache.
 - **Sesi PHP lokal:** `httponly = true`, `samesite = Lax`, dan `secure` hanya diaktifkan jika koneksi HTTPS tersedia karena XAMPP lokal menggunakan HTTP.
 - **Mode data:** saat ini `USE_MOCK = false` di `public/assets/js/config.js` (terhubung langsung ke API PHP + MariaDB). Ubah ke `true` bila ingin menjalankan mode demo luring dari `public/data/*.json`.
@@ -134,8 +134,8 @@ jogjaloka/
 ## Status Tahapan
 
 - [x] **Tahap 1 — Fondasi:** struktur folder, token desain, reset, tipografi, header/footer, `config.js`, `.htaccess` keamanan, `README.md`, dan beranda statis bertema.
-- [x] **Tahap 2 — Database & seed (cakupan Prawirotaman):** `schema.sql` (3NF, kompatibel MariaDB/MySQL), `seed.sql` (2 role, **7 kategori** termasuk Produk Kreatif, **1 kawasan** yaitu Prawirotaman, 4 akun demo, **12 UMKM simulasi** — 9 `verified`, 2 `pending`, 1 `rejected` — 84 jam operasional, 36 produk, jejak verifikasi simulasi), dan `create_user.sql`.
-- [x] **Tahap 3 — Mode mock (F-01 s.d. F-04 dengan Leaflet lokal):** `categories.json`, `areas.json`, `umkm.sample.json` yang disinkronkan dari database Prawirotaman, `jsonSource.js`, `geo.js` (Haversine + Geolocation ramah), `mapView.js` (marker kustom lokal, popup aman, fallback offline), sinkronisasi kartu↔marker, dan halaman detail lengkap dengan tabel jam WIB, produk Rp, mini-peta, serta tautan rute Google Maps.
+- [x] **Tahap 2 — Database & data awal Prawirotaman:** `schema.sql` (3NF, kompatibel MariaDB/MySQL), `seed.sql` (2 role, **7 kategori**, **1 kawasan** yaitu Prawirotaman, 4 akun pengelola awal, **9 usaha nyata aktif** dari sumber publik dengan status jujur `pending`, `56` jam operasional terpublikasi, `28` produk/menu dengan harga rujukan, `0` foto palsu, `0` log verifikasi palsu), dan `create_user.sql`.
+- [x] **Tahap 3 — Sumber data cadangan & peta interaktif:** `categories.json`, `areas.json`, `umkm.sample.json` yang disinkronkan dari database Prawirotaman, `jsonSource.js`, `geo.js` (Haversine + Geolocation ramah), `mapView.js` (marker kustom lokal, popup aman, fallback offline), sinkronisasi kartu↔marker, dan halaman detail lengkap dengan tabel jam WIB, produk Rp, mini-peta, serta tautan rute Google Maps.
 - [x] **Tahap 4 — API PHP (endpoint publik):** `Core/` (`Database`, `Request`, `Response`, `Router`, `Auth`, `Validator`), `Repositories/`, `Controllers/`, `public/api/index.php`, `api.js`, `apiSource.js`, dan beralih ke `USE_MOCK = false`.
 - [x] **Tahap 5 — Auth & dashboard pelaku UMKM:** `masuk.html`, `daftar.html`, `dashboard/umkm.html`, `guard.js`, `session.js`, registrasi/login sesi PHP, pin lokasi geser di peta, jam operasional 7 hari, unggah foto (maks. 2 MB), CRUD produk, dan lencana status/catatan penolakan.
 - [x] **Tahap 6 — Dashboard admin dinas:** `dashboard/admin.html`, tabel antrian dengan filter status/kategori/pencarian, panel tinjauan + mini-peta, aksi setujui/tolak (catatan wajib saat menolak), jejak verifikasi, serta tambah kategori/kawasan baru.

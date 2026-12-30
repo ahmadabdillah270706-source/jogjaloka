@@ -25,7 +25,7 @@ final class ProductController
             Response::error('NOT_FOUND', 'UMKM tidak ditemukan.', 404);
         }
 
-        if (!in_array($raw['status'], ['verified', 'pending'], true)) {
+        if ($raw['status'] !== 'verified') {
             $user = Auth::user();
             if ($user === null || ($user['role'] !== 'admin_dinas' && (int) $raw['owner_id'] !== (int) $user['id'])) {
                 Response::error('NOT_FOUND', 'UMKM tidak ditemukan.', 404);

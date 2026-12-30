@@ -368,6 +368,10 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  .story-stats-card--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .story-stat {
     border-bottom: 0;
     border-right: 1px solid var(--color-hairline-sogan);

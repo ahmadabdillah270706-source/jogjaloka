@@ -32,9 +32,9 @@ Saat gagal:
 | --- | --- | --- |
 | `GET` | `/api/categories` | Daftar kategori UMKM (`id`, `name`, `slug`). |
 | `GET` | `/api/areas` | Daftar kawasan cakupan (`id`, `name`, `slug`, `latitude`, `longitude`; saat ini 1 kawasan: `Prawirotaman`). |
-| `GET` | `/api/umkm` | Daftar UMKM publik (`verified` dan `pending`, diurutkan `verified` lebih dulu; `rejected`/`inactive` tetap disembunyikan). Query opsional: `q`, `category` (slug/id), `area` (slug/id), `lat`, `lng`, `radius` (km, Haversine). |
-| `GET` | `/api/umkm/{id}` | Detail lengkap satu UMKM publik (`verified` atau `pending`; jam operasional, produk, galeri foto). Mengembalikan `404` untuk `rejected`/`inactive`. |
-| `GET` | `/api/umkm/{id}/products` | Daftar produk untuk UMKM publik (`verified`/`pending`; pemilik/admin juga dapat melihat status lainnya). |
+| `GET` | `/api/umkm` | Daftar UMKM **khusus status `verified`**. UMKM `pending`, `rejected`, dan `inactive` tidak dikirimkan ke publik. Query opsional: `q`, `category` (slug/id), `area` (slug/id), `lat`, `lng`, `radius` (km, Haversine). |
+| `GET` | `/api/umkm/{id}` | Detail lengkap satu UMKM `verified` (jam operasional, produk, galeri foto). Mengembalikan `404` bila belum `verified`. |
+| `GET` | `/api/umkm/{id}/products` | Daftar produk untuk UMKM `verified` (pemilik/admin tetap dapat melihat status lainnya). |
 
 ---
 

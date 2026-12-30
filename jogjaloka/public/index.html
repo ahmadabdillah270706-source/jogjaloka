@@ -24,7 +24,7 @@
   </noscript>
 
   <!-- CSS Beranda tergabung & terminifikasi (1 permintaan; sumber modular di css/base, layout, components, pages) -->
-  <link rel="stylesheet" href="./assets/css/home.min.css?v=14">
+  <link rel="stylesheet" href="./assets/css/home.min.css?v=15">
   <!-- CSS Leaflet dimuat non-blocking karena peta berada di bawah lipatan awal -->
   <link rel="preload" as="style" href="./assets/vendor/leaflet/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css"></noscript>
@@ -185,14 +185,10 @@
           </div>
         </div>
 
-        <dl class="story-stats-card" data-reveal style="--reveal-delay:120ms" aria-label="Ringkasan statistik direktori UMKM Prawirotaman">
+        <dl class="story-stats-card story-stats-card--3" data-reveal style="--reveal-delay:120ms" aria-label="Ringkasan statistik direktori UMKM Prawirotaman">
           <div class="story-stat">
-            <dd class="story-stat__value num-tabular" id="stat-umkm-count">9</dd>
-            <dt class="story-stat__label" data-i18n="story.statTotal">usaha terdaftar di kawasan Prawirotaman</dt>
-          </div>
-          <div class="story-stat">
-            <dd class="story-stat__value num-tabular" id="stat-verified-count">0</dd>
-            <dt class="story-stat__label" data-i18n="story.statVerified">telah diverifikasi pengelola</dt>
+            <dd class="story-stat__value num-tabular" id="stat-umkm-count">0</dd>
+            <dt class="story-stat__label" data-i18n="story.statTotal">UMKM di kawasan Prawirotaman</dt>
           </div>
           <div class="story-stat">
             <dd class="story-stat__value num-tabular" id="stat-category-count">7</dd>
@@ -215,9 +211,6 @@
             <h2 id="judul-jelajah" data-i18n="explorer.title">Cari UMKM &amp; telusuri lokasinya di Prawirotaman</h2>
             <p class="text-small text-muted" id="results-count" role="status" aria-live="polite" data-i18n="explorer.loadingCount">Memuat direktori UMKM…</p>
           </div>
-          <p class="text-small text-muted">
-            <span data-i18n="explorer.notePrefix">Informasi usaha dihimpun dari sumber publik resmi dan direktori terbuka. Usaha yang belum melalui pemeriksaan pengelola ditampilkan dengan lencana </span><strong data-i18n="explorer.noteBadge">Menunggu Verifikasi</strong><span data-i18n="explorer.noteSuffix">.</span>
-          </p>
         </header>
 
         <div class="explorer-toolbar" data-reveal="scale" style="--reveal-delay:60ms">
@@ -373,9 +366,8 @@
             <span class="feature-card__index num-tabular" aria-hidden="true">03</span>
             <h3 data-i18n="verify.s3Title">Tampil dengan Status Jelas</h3>
             <p class="text-small text-muted" data-i18n="verify.s3Desc">
-              Setiap usaha menampilkan status verifikasinya secara terbuka: Menunggu Verifikasi
-              hingga diperiksa pengelola, dan Terverifikasi setelah disetujui.
-              Perubahan nama atau lokasi otomatis memicu tinjauan ulang demi akurasi data.
+              Setiap usaha yang tampil di direktori publik telah melalui pemeriksaan kelengkapan
+              dan cakupan kawasan. Perubahan nama atau lokasi otomatis ditinjau ulang demi akurasi data.
             </p>
           </article>
         </div>
@@ -456,7 +448,7 @@
 
       <div class="site-footer__bottom">
         <p>&copy; <span data-current-year>2026</span> JogjaLoka · Kelompok 9 SIF302.</p>
-        <p data-i18n="footer.bottomRight">Direktori UMKM kawasan Prawirotaman · Status verifikasi ditetapkan melalui proses tinjauan pengelola.</p>
+        <p data-i18n="footer.bottomRight">Direktori UMKM kawasan Prawirotaman, Yogyakarta.</p>
       </div>
     </div>
   </footer>

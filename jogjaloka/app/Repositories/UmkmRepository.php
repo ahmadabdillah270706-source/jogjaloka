@@ -50,7 +50,7 @@ final class UmkmRepository
                 FROM umkm u
                 JOIN categories c ON c.id = u.category_id
                 LEFT JOIN areas a ON a.id = u.area_id
-                WHERE u.status IN ('verified', 'pending')";
+                WHERE u.status = 'verified'";
 
         if ($category !== '') {
             if (ctype_digit($category)) {
@@ -98,9 +98,7 @@ final class UmkmRepository
             $params['radius'] = $radius;
         }
 
-        $sql .= $hasCoords
-            ? " ORDER BY FIELD(u.status, 'verified', 'pending'), distance_km ASC, u.id ASC"
-            : " ORDER BY FIELD(u.status, 'verified', 'pending'), u.id ASC";
+        $sql .= $hasCoords ? ' ORDER BY distance_km ASC, u.id ASC' : ' ORDER BY u.id ASC';
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($params);
@@ -200,7 +198,7 @@ final class UmkmRepository
                 LEFT JOIN areas a ON a.id = u.area_id
                 WHERE u.id = :id';
         if ($onlyVerified) {
-            $sql .= " AND u.status IN ('verified', 'pending')";
+            $sql .= " AND u.status = 'verified'";
         }
         $sql .= ' LIMIT 1';
 

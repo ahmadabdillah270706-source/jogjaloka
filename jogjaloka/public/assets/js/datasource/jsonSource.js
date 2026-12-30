@@ -1,7 +1,7 @@
 /**
  * Sumber data cadangan berbasis file JSON statis di public/data/.
- * Mematuhi aturan tampilan yang sama dengan API publik:
- * menampilkan 'verified' dan 'pending' (ditandai jujur di antarmuka).
+ * Mematuhi aturan bisnis API publik:
+ * hanya UMKM berstatus 'verified' yang tampil ke publik.
  */
 import { CONFIG } from '../config.js';
 import { haversineKm } from '../services/geo.js';
@@ -61,7 +61,7 @@ export const jsonSource = {
       : null;
 
     let items = umkm
-      .filter((item) => item.status === 'verified' || item.status === 'pending')
+      .filter((item) => item.status === 'verified')
       .map((item) => {
         const clone = { ...item };
         if (hasCoords) {
@@ -106,15 +106,9 @@ export const jsonSource = {
       if (Number.isFinite(radius) && radius > 0) {
         items = items.filter((item) => item.distance_km <= radius);
       }
-      items.sort((a, b) => {
-        const rank = (s) => (s === 'verified' ? 0 : 1);
-        return rank(a.status) - rank(b.status) || a.distance_km - b.distance_km || a.id - b.id;
-      });
+      items.sort((a, b) => a.distance_km - b.distance_km || a.id - b.id);
     } else {
-      items.sort((a, b) => {
-        const rank = (s) => (s === 'verified' ? 0 : 1);
-        return rank(a.status) - rank(b.status) || a.id - b.id;
-      });
+      items.sort((a, b) => a.id - b.id);
     }
 
     return items;
@@ -123,9 +117,7 @@ export const jsonSource = {
   async getUmkmById(id) {
     const { umkm } = await loadAll();
     const numericId = Number(id);
-    const found = umkm.find(
-      (item) => Number(item.id) === numericId && (item.status === 'verified' || item.status === 'pending')
-    );
+    const found = umkm.find((item) => Number(item.id) === numericId && item.status === 'verified');
     if (!found) {
       return null;
     }

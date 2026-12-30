@@ -3,7 +3,7 @@
 Sistem Pemetaan dan Direktori UMKM berbasis web yang berfokus pada **kawasan Prawirotaman, Yogyakarta**.
 Dikembangkan sebagai proyek mata kuliah **Pengembangan Aplikasi Berbasis Web (SIF302)** — Kelompok 9.
 
-> **Status Validasi Data:** Direktori memuat **9 usaha nyata aktif** di kawasan Prawirotaman berdasarkan sumber publik terbuka (lihat [docs/data-collection-prawirotaman.md](docs/data-collection-prawirotaman.md)). Seluruh entri dimulai dengan status **`pending`** (*Menunggu Verifikasi*) dan **belum** mengklaim verifikasi resmi Dinas. Status `verified` hanya diberikan setelah pemeriksaan dan persetujuan melalui `/dashboard/admin.html`.
+> **Aturan Visibilitas Publik:** Direktori menyimpan **9 usaha nyata aktif** di kawasan Prawirotaman berdasarkan sumber publik terbuka (lihat [docs/data-collection-prawirotaman.md](docs/data-collection-prawirotaman.md)). Seluruh entri awal berstatus **`pending`**. Sesuai aturan visibilitas, **hanya UMKM berstatus `verified`** yang dikirimkan backend dan tampil pada beranda, direktori, pencarian, serta peta publik. UMKM `pending` dan `rejected` hanya terlihat di dashboard Admin Dinas dan dashboard pribadi Pelaku UMKM pemiliknya.
 
 ---
 

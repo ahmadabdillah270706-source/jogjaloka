@@ -23,7 +23,7 @@ Gunakan daftar ini sebelum publikasi dan pengujian proyek **SIF302**.
 - [ ] Mencoba mengunggah file non-gambar atau > 2 MB di dashboard pelaku ditolak dengan pesan ramah.
 
 ## C. Skenario Demo Pengunjung (F-01 s.d. F-04)
-- [ ] Beranda menampilkan **9 usaha nyata kawasan Prawirotaman** berstatus awal `pending` (dengan lencana jujur **Menunggu Verifikasi**, dan status `verified` muncul setelah disetujui Admin).
+- [ ] Beranda, Jelajah Peta, pencarian, dan filter **hanya** menampilkan UMKM berstatus `verified` (tanpa badge status verifikasi internal pada halaman publik). UMKM `pending` dan `rejected` tidak muncul dan URL detailnya mengembalikan `404`.
 - [ ] Pencarian kata kunci nama usaha (mis. `viavia`, `tempo`) dan kata kunci produk (mis. `sourdough`, `gelato`, `rawon`) menampilkan hasil akurat khusus kawasan Prawirotaman.
 - [ ] Filter **Kategori**, chip cepat kategori, dan kartu kategori menyaring daftar sekaligus memperbarui marker peta.
 - [ ] Filter **Kawasan** hanya menampilkan **Prawirotaman (cakupan proyek)** dan tidak ada referensi kawasan di luar Prawirotaman.
@@ -50,7 +50,7 @@ Gunakan daftar ini sebelum publikasi dan pengujian proyek **SIF302**.
 - [ ] Filter antrian berdasarkan status (`Menunggu verifikasi`, `Terverifikasi`, `Ditolak`), kategori, dan kata kunci pencarian.
 - [ ] Klik **Tinjau** → profil lengkap, produk, koordinat, mini-peta, dan jejak verifikasi tampil.
 - [ ] Klik **Tolak Pendaftaran** tanpa catatan (< 5 karakter) → ditolak dengan pesan wajib isi catatan.
-- [ ] Setujui salah satu UMKM `pending` → status berubah `verified`, tercatat di **Jejak Verifikasi**, naik ke urutan teratas, dan lencana di beranda berubah menjadi **Terverifikasi**.
+- [ ] Setujui salah satu UMKM `pending` → status berubah `verified`, tercatat di **Jejak Verifikasi**, dan langsung muncul di beranda, pencarian, serta peta publik.
 - [ ] Tambah kategori / kawasan baru → berhasil tersimpan.
 
 ## F. Audit Aksesibilitas (WCAG 2.2 AA), Responsif & Kualitas

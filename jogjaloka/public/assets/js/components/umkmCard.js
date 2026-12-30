@@ -12,22 +12,6 @@ import {
   resolveAssetUrl,
 } from '../utils/format.js';
 
-function createCheckIcon() {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('width', '12');
-  svg.setAttribute('height', '12');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '2.6');
-  svg.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS(ns, 'path');
-  path.setAttribute('d', 'M5 13l4 4L19 7');
-  svg.appendChild(path);
-  return svg;
-}
-
 function createArrowIcon() {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
@@ -70,14 +54,6 @@ export function createUmkmCard(umkm, { onHighlight } = {}) {
     tabIndex: '-1',
   });
 
-  const isVerified = umkm.status === 'verified';
-  const statusPill = isVerified
-    ? el('span', { className: 'umkm-card__pill umkm-card__pill--verified' }, [
-      createCheckIcon(),
-      t('card.verified'),
-    ])
-    : el('span', { className: 'umkm-card__pill umkm-card__pill--pending', text: t('card.pending') });
-
   const media = el('div', { className: 'umkm-card__media' }, [
     el('img', {
       className: 'umkm-card__img',
@@ -89,7 +65,6 @@ export function createUmkmCard(umkm, { onHighlight } = {}) {
     }),
     el('div', { className: 'umkm-card__media-badges' }, [
       el('span', { className: 'umkm-card__pill', text: translateCategory(umkm.category_name, umkm.category_slug) || 'UMKM' }),
-      statusPill,
     ]),
   ]);
 

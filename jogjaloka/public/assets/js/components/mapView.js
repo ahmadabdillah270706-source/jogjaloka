@@ -40,8 +40,7 @@ function createIcons(L) {
 function buildPopupNode(umkm, detailHref) {
   const wrap = el('div', { className: 'jl-popup' });
   wrap.appendChild(el('h3', { className: 'jl-popup__title', text: umkm.name }));
-  const statusLabel = umkm.status === 'verified' ? `✓ ${t('card.verified')}` : t('card.pending');
-  const sub = [translateCategory(umkm.category_name, umkm.category_slug), statusLabel].filter(Boolean).join(' · ');
+  const sub = [translateCategory(umkm.category_name, umkm.category_slug), umkm.area_name].filter(Boolean).join(' · ');
   if (sub) {
     wrap.appendChild(el('p', { className: 'jl-popup__meta', text: sub }));
   }

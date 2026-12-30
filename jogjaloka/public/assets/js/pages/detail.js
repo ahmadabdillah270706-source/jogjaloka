@@ -113,15 +113,10 @@ function renderDetail(umkm) {
     el('span', { 'aria-current': 'page', text: umkm.name }),
   ]);
 
-  // Header detail
-  const isVerified = umkm.status === 'verified';
+  // Header detail (tanpa label status verifikasi internal pada halaman publik)
   const header = el('header', { className: 'detail-header' }, [
     el('div', { className: 'detail-header__badges' }, [
       el('span', { className: 'badge badge--category', text: translateCategory(umkm.category_name, umkm.category_slug) || 'UMKM' }),
-      el('span', {
-        className: isVerified ? 'badge badge--verified' : 'badge badge--pending',
-        text: isVerified ? `✓ ${t('card.verified')}` : t('card.pending'),
-      }),
       el('span', {
         className: openStatus.todayRange
           ? (openStatus.isOpen ? 'badge badge--success' : 'badge badge--warning')
@@ -155,13 +150,6 @@ function renderDetail(umkm) {
         style: 'margin-top:var(--space-4);line-height:1.72;',
         text: umkm.description,
       }),
-      !isVerified
-        ? el('p', {
-          className: 'text-small text-muted',
-          style: 'margin-top:var(--space-3);padding:0.75rem 1rem;border-left:3px solid var(--color-warning);background:var(--color-bg-alt);border-radius:var(--radius-sm);',
-          text: t('detail.pendingBanner'),
-        })
-        : null,
       safeVideoUrl
         ? el('p', { style: 'margin-top:var(--space-3);' }, [
           el('a', {
@@ -272,9 +260,10 @@ async function bootstrap() {
   try {
     const umkm = await umkmService.getById(Number(id));
     if (!umkm) {
+      document.title = t('meta.notFoundTitle');
       renderState(
-        'UMKM tidak tersedia',
-        'Data UMKM yang Anda cari tidak ditemukan atau belum berstatus terverifikasi oleh Dinas Perindagkop UKM.'
+        t('detail.notFoundTitle'),
+        t('detail.notFoundMsg')
       );
       return;
     }

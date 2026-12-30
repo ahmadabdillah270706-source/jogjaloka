@@ -9,10 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="../assets/css/main.css">
+  <script>(function(){try{var t=localStorage.getItem('jogjaloka_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('jogjaloka_lang');if(l==='en'||l==='id')document.documentElement.lang=l;}catch(e){}})();</script>
   <script defer src="../assets/vendor/leaflet/leaflet.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+<body data-i18n-title="meta.dashUmkmTitle">
+  <a class="skip-link" href="#konten-utama" data-i18n="common.skipLink">Lewati ke konten utama</a>
 
   <header class="site-header">
     <div class="container site-header__bar site-header__bar--wrap">
@@ -20,12 +21,12 @@
         <img class="brand__mark" src="../assets/img/logo-jogjaloka.svg" alt="" width="38" height="38">
         <span class="brand__text">
           <span class="brand__name">JogjaLoka</span>
-          <span class="brand__tagline">Dashboard Pelaku</span>
+          <span class="brand__tagline" data-i18n="umkmDash.tagline">Dashboard Pelaku</span>
         </span>
       </a>
       <nav class="site-nav-inline" aria-label="Menu akun pelaku">
-        <a class="btn btn--secondary btn--sm" href="../index.html">Lihat Peta Publik</a>
-        <button type="button" id="btn-logout" class="btn btn--ghost btn--sm">Keluar</button>
+        <a class="btn btn--secondary btn--sm" href="../index.html" data-i18n="nav.viewPublicMap">Lihat Peta Publik</a>
+        <button type="button" id="btn-logout" class="btn btn--ghost btn--sm" data-i18n="common.logout">Keluar</button>
       </nav>
     </div>
   </header>
@@ -33,24 +34,24 @@
   <main id="konten-utama" class="dashboard-shell">
     <div class="container">
       <header class="dashboard-header">
-        <p class="eyebrow eyebrow--indigo">Portal Pelaku UMKM · Prawirotaman</p>
+        <p class="eyebrow eyebrow--indigo" data-i18n="umkmDash.eyebrow">Portal Pelaku UMKM · Prawirotaman</p>
         <div class="dashboard-header__row">
           <div>
-            <h1 style="font-size:var(--text-2xl);">Kelola Usaha &amp; Produk</h1>
-            <p class="text-small text-muted" id="pelaku-welcome">Memeriksa sesi akun…</p>
+            <h1 style="font-size:var(--text-2xl);" data-i18n="umkmDash.title">Kelola Usaha &amp; Produk</h1>
+            <p class="text-small text-muted" id="pelaku-welcome" data-i18n="umkmDash.checking">Memeriksa sesi akun…</p>
           </div>
-          <button type="button" id="btn-new-umkm" class="btn btn--primary">+ Daftarkan Usaha Baru</button>
+          <button type="button" id="btn-new-umkm" class="btn btn--primary" data-i18n="umkmDash.newBtn">+ Daftarkan Usaha Baru</button>
         </div>
       </header>
 
       <div id="dashboard-guard-state" class="state-box" role="status" aria-live="polite">
-        <p class="state-box__text">Memuat dashboard pelaku UMKM…</p>
+        <p class="state-box__text" data-i18n="umkmDash.loading">Memuat dashboard pelaku UMKM…</p>
       </div>
 
       <div id="dashboard-content" class="dashboard-layout dashboard-layout--pelaku" hidden>
         <!-- Kolom kiri: daftar usaha milik pelaku -->
         <aside class="dashboard-panel" aria-labelledby="judul-usaha-saya">
-          <h2 id="judul-usaha-saya" class="dashboard-panel__title">Usaha Saya</h2>
+          <h2 id="judul-usaha-saya" class="dashboard-panel__title" data-i18n="umkmDash.myListTitle">Usaha Saya</h2>
           <div id="owner-umkm-list" class="owner-umkm-list"></div>
         </aside>
 
@@ -59,55 +60,55 @@
           <div id="umkm-status-banner" hidden></div>
 
           <section class="dashboard-panel" aria-labelledby="judul-form-umkm">
-            <h2 id="judul-form-umkm" class="dashboard-panel__title">Profil &amp; Lokasi Usaha</h2>
-            <p class="text-small text-muted" style="margin-bottom:var(--space-4);">
+            <h2 id="judul-form-umkm" class="dashboard-panel__title" data-i18n="umkmDash.formTitle">Profil &amp; Lokasi Usaha</h2>
+            <p class="text-small text-muted" style="margin-bottom:var(--space-4);" data-i18n="umkmDash.formHint">
               Geser pin pada peta (atau klik lokasi) untuk mengisi koordinat usaha secara akurat.
-              Mengubah <strong>nama</strong>, <strong>alamat</strong>, atau <strong>titik lokasi</strong> pada usaha yang sudah terverifikasi akan mengembalikan status ke <em>Menunggu Verifikasi</em>.
+              Mengubah nama, alamat, atau titik lokasi pada usaha yang sudah terverifikasi akan mengembalikan status ke Menunggu Verifikasi.
             </p>
 
             <div id="umkm-form-error" class="form-summary-error" role="alert" aria-live="assertive" hidden style="margin-bottom:var(--space-4);"></div>
 
             <form id="umkm-form" class="form-stack" novalidate>
               <div class="form-field">
-                <label class="form-label" for="umkm-name">Nama usaha<span class="form-label__req" aria-hidden="true">*</span></label>
+                <label class="form-label" for="umkm-name"><span data-i18n="umkmDash.name">Nama usaha</span><span class="form-label__req" aria-hidden="true">*</span></label>
                 <input id="umkm-name" name="name" type="text" class="form-control" required maxlength="150">
               </div>
 
               <div class="form-grid-2">
                 <div class="form-field">
-                  <label class="form-label" for="umkm-category">Kategori<span class="form-label__req" aria-hidden="true">*</span></label>
+                  <label class="form-label" for="umkm-category"><span data-i18n="explorer.categoryLabel">Kategori</span><span class="form-label__req" aria-hidden="true">*</span></label>
                   <select id="umkm-category" name="category_id" class="form-control" required></select>
                 </div>
                 <div class="form-field">
-                  <label class="form-label" for="umkm-area">Kawasan cakupan</label>
+                  <label class="form-label" for="umkm-area" data-i18n="umkmDash.area">Kawasan cakupan</label>
                   <select id="umkm-area" name="area_id" class="form-control"></select>
                 </div>
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="umkm-desc">Deskripsi usaha<span class="form-label__req" aria-hidden="true">*</span></label>
-                <textarea id="umkm-desc" name="description" class="form-control" required placeholder="Ceritakan produk unggulan, bahan, atau keunikan usaha Anda (minimal 15 karakter)."></textarea>
+                <label class="form-label" for="umkm-desc"><span data-i18n="umkmDash.desc">Deskripsi usaha</span><span class="form-label__req" aria-hidden="true">*</span></label>
+                <textarea id="umkm-desc" name="description" class="form-control" required data-i18n-placeholder="umkmDash.descPlaceholder" placeholder="Ceritakan produk unggulan, bahan, atau keunikan usaha Anda (minimal 15 karakter)."></textarea>
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="umkm-address">Alamat lengkap<span class="form-label__req" aria-hidden="true">*</span></label>
+                <label class="form-label" for="umkm-address"><span data-i18n="umkmDash.address">Alamat lengkap</span><span class="form-label__req" aria-hidden="true">*</span></label>
                 <input id="umkm-address" name="address" type="text" class="form-control" required maxlength="255">
               </div>
 
               <div class="form-grid-2">
                 <div class="form-field">
-                  <label class="form-label" for="umkm-phone">Telepon / WhatsApp</label>
+                  <label class="form-label" for="umkm-phone" data-i18n="detail.phoneLabel">Telepon / WhatsApp</label>
                   <input id="umkm-phone" name="phone" type="tel" class="form-control" maxlength="30" placeholder="0812xxxxxxxx">
                 </div>
                 <div class="form-field">
-                  <label class="form-label" for="umkm-video">Tautan video profil (opsional)</label>
+                  <label class="form-label" for="umkm-video" data-i18n="umkmDash.video">Tautan video profil (opsional)</label>
                   <input id="umkm-video" name="video_url" type="url" class="form-control" placeholder="https://...">
                 </div>
               </div>
 
               <!-- Peta pin lokasi geser -->
               <div class="form-field">
-                <span class="form-label">Titik lokasi di peta<span class="form-label__req" aria-hidden="true">*</span></span>
+                <span class="form-label"><span data-i18n="umkmDash.coords">Titik lokasi di peta</span><span class="form-label__req" aria-hidden="true">*</span></span>
                 <div id="picker-map-status"></div>
                 <div id="picker-map" class="map-figure__canvas map-figure__canvas--mini" aria-label="Peta pemilih koordinat usaha — geser pin atau klik titik lokasi"></div>
                 <div class="form-grid-2" style="margin-top:var(--space-2);">
@@ -124,69 +125,69 @@
 
               <!-- Editor jam operasional 7 hari -->
               <div class="form-field">
-                <span class="form-label">Jam operasional (WIB)</span>
+                <span class="form-label" data-i18n="umkmDash.hours">Jam operasional (WIB)</span>
                 <div id="hours-editor" class="hours-editor"></div>
               </div>
 
               <div class="hero__actions">
-                <button type="submit" id="umkm-submit" class="btn btn--primary btn--lg">Simpan &amp; Ajukan Verifikasi</button>
+                <button type="submit" id="umkm-submit" class="btn btn--primary btn--lg" data-i18n="umkmDash.submitNew">Simpan &amp; Ajukan Verifikasi</button>
               </div>
             </form>
           </section>
 
           <!-- Panel unggah foto & kelola produk (muncul setelah UMKM tersimpan) -->
           <section id="photo-panel" class="dashboard-panel" aria-labelledby="judul-foto" hidden>
-            <h2 id="judul-foto" class="dashboard-panel__title">Unggah Foto Usaha</h2>
+            <h2 id="judul-foto" class="dashboard-panel__title" data-i18n="umkmDash.photoTitle">Unggah Foto Usaha</h2>
             <form id="photo-form" class="form-stack">
               <div class="form-grid-2">
                 <div class="form-field">
-                  <label class="form-label" for="photo-file">Berkas foto (JPG/PNG/WEBP, maks. 2 MB)</label>
+                  <label class="form-label" for="photo-file" data-i18n="umkmDash.photoFile">Berkas foto (JPG/PNG/WEBP, maks. 2 MB)</label>
                   <input id="photo-file" name="photo" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" required>
                 </div>
                 <div class="form-field">
-                  <label class="form-label" for="photo-alt">Keterangan singkat (alt text)</label>
-                  <input id="photo-alt" name="alt_text" type="text" class="form-control" placeholder="Contoh: Tampak depan gerai">
+                  <label class="form-label" for="photo-alt" data-i18n="umkmDash.photoAlt">Keterangan singkat (alt text)</label>
+                  <input id="photo-alt" name="alt_text" type="text" class="form-control" data-i18n-placeholder="umkmDash.photoAltPh" placeholder="Contoh: Tampak depan gerai">
                 </div>
               </div>
               <label class="checkbox-inline">
                 <input type="checkbox" id="photo-cover" name="is_cover">
-                <span>Jadikan sebagai foto sampul utama</span>
+                <span data-i18n="umkmDash.photoCover">Jadikan sebagai foto sampul utama</span>
               </label>
               <div>
-                <button type="submit" id="photo-submit" class="btn btn--secondary">Unggah Foto</button>
+                <button type="submit" id="photo-submit" class="btn btn--secondary" data-i18n="umkmDash.photoBtn">Unggah Foto</button>
               </div>
             </form>
           </section>
 
           <section id="product-panel" class="dashboard-panel" aria-labelledby="judul-kelola-produk" hidden>
-            <h2 id="judul-kelola-produk" class="dashboard-panel__title">Kelola Produk &amp; Harga</h2>
-            <p class="text-small text-muted" style="margin-bottom:var(--space-4);">
-              Menambah, mengubah, atau menghapus produk <strong>tidak</strong> mengembalikan status verifikasi usaha.
+            <h2 id="judul-kelola-produk" class="dashboard-panel__title" data-i18n="umkmDash.prodTitle">Kelola Produk &amp; Harga</h2>
+            <p class="text-small text-muted" style="margin-bottom:var(--space-4);" data-i18n="umkmDash.prodHint">
+              Menambah, mengubah, atau menghapus produk tidak mengembalikan status verifikasi usaha.
             </p>
 
             <form id="product-form" class="form-stack" style="padding-bottom:var(--space-4);border-bottom:1px solid var(--color-hairline-sogan);margin-bottom:var(--space-4);" novalidate>
               <input type="hidden" id="prod-id" value="">
               <div class="form-grid-2">
                 <div class="form-field">
-                  <label class="form-label" for="prod-name">Nama produk<span class="form-label__req" aria-hidden="true">*</span></label>
+                  <label class="form-label" for="prod-name"><span data-i18n="umkmDash.prodName">Nama produk</span><span class="form-label__req" aria-hidden="true">*</span></label>
                   <input id="prod-name" type="text" class="form-control" required maxlength="140">
                 </div>
                 <div class="form-field">
-                  <label class="form-label" for="prod-price">Harga (Rp)<span class="form-label__req" aria-hidden="true">*</span></label>
+                  <label class="form-label" for="prod-price"><span data-i18n="umkmDash.prodPrice">Harga (Rp)</span><span class="form-label__req" aria-hidden="true">*</span></label>
                   <input id="prod-price" type="number" min="0" step="500" class="form-control num-tabular" required>
                 </div>
               </div>
               <div class="form-field">
-                <label class="form-label" for="prod-desc">Deskripsi singkat</label>
+                <label class="form-label" for="prod-desc" data-i18n="umkmDash.prodDesc">Deskripsi singkat</label>
                 <input id="prod-desc" type="text" class="form-control" maxlength="255">
               </div>
               <label class="checkbox-inline">
                 <input type="checkbox" id="prod-available" checked>
-                <span>Produk tersedia</span>
+                <span data-i18n="umkmDash.prodAvail">Produk tersedia</span>
               </label>
               <div class="hero__actions">
-                <button type="submit" id="prod-submit" class="btn btn--primary btn--sm">Tambah Produk</button>
-                <button type="button" id="prod-cancel" class="btn btn--ghost btn--sm" hidden>Batal ubah</button>
+                <button type="submit" id="prod-submit" class="btn btn--primary btn--sm" data-i18n="umkmDash.prodAdd">Tambah Produk</button>
+                <button type="button" id="prod-cancel" class="btn btn--ghost btn--sm" hidden data-i18n="umkmDash.prodCancel">Batal ubah</button>
               </div>
             </form>
 
@@ -199,7 +200,7 @@
 
   <footer class="site-footer">
     <div class="container site-footer__bottom" style="margin-top:0;border-top:0;padding-top:0;">
-      <p>&copy; <span data-current-year>2026</span> JogjaLoka · Portal Pelaku UMKM Prawirotaman.</p>
+      <p>&copy; <span data-current-year>2026</span> <span data-i18n="footer.dashUmkm">JogjaLoka · Portal Pelaku UMKM Prawirotaman.</span></p>
     </div>
   </footer>
 

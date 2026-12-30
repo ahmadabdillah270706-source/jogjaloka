@@ -1,0 +1,253 @@
+/*
+ * JogjaLoka — Mode Gelap "Editorial Elegant" (Batik Sogan Malam)
+ * Palet hangat espresso, krem perkamen, terakota lembut, dan emas keraton.
+ * Diaktifkan melalui atribut <html data-theme="dark"> dengan transisi halus.
+ */
+
+html,
+body,
+.site-header,
+.site-footer,
+.section,
+.umkm-card,
+.feature-card,
+.area-card,
+.cta-band,
+.search-panel,
+.map-figure,
+.story-stats-card,
+.auth-card,
+.dashboard-panel,
+.stat-card {
+  transition:
+    background-color 260ms var(--ease-editorial),
+    border-color 260ms var(--ease-editorial),
+    color 220ms var(--ease-editorial);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #17120e;
+  --color-bg-alt: #1f1914;
+  --color-surface: #251d17;
+  --color-surface-warm: #2c231c;
+
+  --color-text: #f3ece0;
+  --color-text-muted: #c8b9a6;
+  --color-text-inverse: #17120e;
+
+  --color-primary: #d06546;
+  --color-primary-hover: #b85235;
+  --color-primary-soft: rgba(208, 101, 70, 0.18);
+
+  --color-secondary: #8fb4e3;
+  --color-secondary-hover: #709bd2;
+  --color-secondary-soft: rgba(143, 180, 227, 0.16);
+
+  --color-sogan: #d7b286;
+  --color-gold: #d2a24a;
+
+  --color-border: #3d3127;
+  --color-border-strong: #5b4a3c;
+  --color-hairline-gold: rgba(210, 162, 74, 0.4);
+  --color-hairline-sogan: rgba(215, 178, 134, 0.2);
+
+  --color-success: #79cc9f;
+  --color-success-bg: #1b3025;
+  --color-warning: #e9be63;
+  --color-warning-bg: #362a14;
+  --color-error: #f18d8d;
+  --color-error-bg: #3a1f1f;
+
+  --color-focus: #e9be63;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Latar batik lembut berona emas/sogan hangat di mode gelap */
+html[data-theme="dark"] .kawung-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23D2A24A' stroke-opacity='0.09' stroke-width='1'%3E%3Ccircle cx='32' cy='32' r='9'/%3E%3Cellipse cx='32' cy='15' rx='7' ry='14'/%3E%3Cellipse cx='32' cy='49' rx='7' ry='14'/%3E%3Cellipse cx='15' cy='32' rx='14' ry='7'/%3E%3Cellipse cx='49' cy='32' rx='14' ry='7'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='64' cy='0' r='5'/%3E%3Ccircle cx='0' cy='64' r='5'/%3E%3Ccircle cx='64' cy='64' r='5'/%3E%3Ccircle cx='32' cy='32' r='2' fill='%23D2A24A' fill-opacity='0.14' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+html[data-theme="dark"] .batik-parang-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23D2A24A' stroke-opacity='0.08' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M-10 30 Q10 10 30 30 T70 30 T110 30'/%3E%3Cpath d='M-10 70 Q10 50 30 70 T70 70 T110 70'/%3E%3Cpath d='M10 10 L30 30 M50 10 L70 30 M10 50 L30 70 M50 50 L70 70' stroke='%23D7B286' stroke-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+html[data-theme="dark"] .site-header {
+  background-color: rgba(23, 18, 14, 0.94);
+  border-bottom-color: var(--color-hairline-sogan);
+}
+
+html[data-theme="dark"] .site-header--overlay:not(.is-scrolled) {
+  background: linear-gradient(180deg, rgba(16, 12, 9, 0.62) 0%, rgba(16, 12, 9, 0.25) 65%, rgba(16, 12, 9, 0) 100%);
+  border-bottom-color: transparent;
+}
+
+html[data-theme="dark"] .site-header--overlay.is-scrolled {
+  background: rgba(23, 18, 14, 0.96);
+  border-bottom-color: var(--color-hairline-sogan);
+}
+
+html[data-theme="dark"] .site-header--overlay.is-scrolled .site-nav__actions .btn--secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+html[data-theme="dark"] .story-stats-card {
+  background-color: rgba(37, 29, 23, 0.92);
+}
+
+html[data-theme="dark"] .cta-band {
+  background-color: var(--color-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D2A24A' stroke-opacity='0.09' stroke-width='1.5'%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3Cellipse cx='60' cy='28' rx='13' ry='26'/%3E%3Cellipse cx='60' cy='92' rx='13' ry='26'/%3E%3Cellipse cx='28' cy='60' rx='26' ry='13'/%3E%3Cellipse cx='92' cy='60' rx='26' ry='13'/%3E%3Ccircle cx='60' cy='60' r='5' fill='%23D2A24A' fill-opacity='0.14' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+html[data-theme="dark"] .site-footer {
+  background-color: var(--color-bg-alt);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23D2A24A' stroke-opacity='0.08' stroke-width='1'%3E%3Ccircle cx='36' cy='36' r='10'/%3E%3Cellipse cx='36' cy='17' rx='7.5' ry='15'/%3E%3Cellipse cx='36' cy='55' rx='7.5' ry='15'/%3E%3Cellipse cx='17' cy='36' rx='15' ry='7.5'/%3E%3Cellipse cx='55' cy='36' rx='15' ry='7.5'/%3E%3Ccircle cx='36' cy='36' r='2.2' fill='%23D2A24A' fill-opacity='0.14' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Tombol utama & indigo kontras nyaman di mode gelap */
+html[data-theme="dark"] .btn--primary {
+  background-color: #b84c2e;
+  border-color: #b84c2e;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .btn--primary:hover {
+  background-color: #9e3f25;
+  border-color: #9e3f25;
+}
+
+html[data-theme="dark"] .btn--indigo {
+  background-color: #264873;
+  border-color: #264873;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .btn--indigo:hover {
+  background-color: #1e3b60;
+  border-color: #1e3b60;
+}
+
+html[data-theme="dark"] .btn--secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+html[data-theme="dark"] .btn--secondary:hover {
+  background-color: var(--color-surface-warm);
+  border-color: var(--color-sogan);
+}
+
+html[data-theme="dark"] .chip[aria-pressed="true"] {
+  background-color: #264873;
+  border-color: #264873;
+  color: #ffffff;
+}
+
+/* Pill kartu UMKM */
+html[data-theme="dark"] .umkm-card__pill {
+  background-color: rgba(23, 18, 14, 0.9);
+  color: #f3ece0;
+  border: 1px solid rgba(215, 178, 134, 0.25);
+}
+
+html[data-theme="dark"] .umkm-card__pill--verified {
+  background-color: rgba(27, 48, 37, 0.94);
+  color: #8ee0b4;
+}
+
+html[data-theme="dark"] .umkm-card__pill--pending {
+  background-color: rgba(54, 42, 20, 0.94);
+  color: #f0c975;
+}
+
+/* Form & kontrol */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: #1c1611;
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #9e8f7e;
+}
+
+/* Peta & popup Leaflet menyatu dengan tema gelap hangat */
+html[data-theme="dark"] .map-figure {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+html[data-theme="dark"] .map-figure__canvas {
+  background-color: #221c17;
+  border-color: var(--color-border);
+}
+
+html[data-theme="dark"] .leaflet-tile-pane {
+  filter: brightness(0.84) contrast(1.06) sepia(0.1);
+}
+
+html[data-theme="dark"] .jl-leaflet-popup .leaflet-popup-content-wrapper,
+html[data-theme="dark"] .jl-leaflet-popup .leaflet-popup-tip {
+  background-color: #251d17;
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+html[data-theme="dark"] .leaflet-container .leaflet-control-attribution {
+  background-color: rgba(23, 18, 14, 0.9);
+  color: var(--color-text);
+}
+
+html[data-theme="dark"] .leaflet-container .leaflet-control-attribution a {
+  color: #9bc0ee;
+}
+
+html[data-theme="dark"] .leaflet-bar a {
+  background-color: #251d17;
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+html[data-theme="dark"] .leaflet-bar a:hover {
+  background-color: #342920;
+}
+
+html[data-theme="dark"] .jl-marker {
+  border-color: #17120e;
+}
+
+html[data-theme="dark"] .toast {
+  background-color: #2c231c;
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  .site-header,
+  .site-footer,
+  .section,
+  .umkm-card,
+  .feature-card,
+  .area-card,
+  .cta-band,
+  .search-panel,
+  .map-figure,
+  .story-stats-card,
+  .auth-card,
+  .dashboard-panel,
+  .stat-card {
+    transition: none;
+  }
+}

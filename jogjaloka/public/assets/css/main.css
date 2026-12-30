@@ -27,3 +27,6 @@
 @import url('./pages/detail.css');
 @import url('./pages/auth.css');
 @import url('./pages/dashboard.css');
+
+/* Theme override (Mode Gelap Editorial Elegant) */
+@import url('./base/dark.css');

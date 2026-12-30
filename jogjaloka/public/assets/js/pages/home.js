@@ -4,6 +4,7 @@
  */
 import { BASE_PATH } from '../config.js';
 import { clearElement, el, initScrollReveal, initSiteChrome, qs } from '../core/dom.js';
+import { t } from '../core/i18n.js';
 import { umkmService } from '../services/umkm.js';
 import { requestCurrentLocation } from '../services/geo.js';
 import { createMapView } from '../components/mapView.js';
@@ -301,38 +302,38 @@ function renderLoading() {
       ]),
     ]));
   }
-  if (countNode) countNode.textContent = 'Memuat direktori UMKM…';
+  if (countNode) countNode.textContent = t('explorer.loadingCount');
 }
 
 function renderError(message) {
   if (!listContainer) return;
   clearElement(listContainer);
   listContainer.appendChild(el('div', { className: 'state-box state-box--error', role: 'alert' }, [
-    el('h3', { className: 'state-box__title', text: 'Data belum dapat dimuat' }),
+    el('h3', { className: 'state-box__title', text: t('explorer.errorTitle') }),
     el('p', { className: 'state-box__text', text: message }),
     el('button', {
       type: 'button',
       className: 'btn btn--primary btn--sm',
-      text: 'Coba lagi',
+      text: t('explorer.errorRetry'),
       onClick: () => refreshResults(),
     }),
   ]));
-  if (countNode) countNode.textContent = 'Gagal memuat data';
+  if (countNode) countNode.textContent = t('explorer.errorTitle');
 }
 
 function renderEmpty() {
   if (!listContainer) return;
   clearElement(listContainer);
   listContainer.appendChild(el('div', { className: 'state-box state-box--center' }, [
-    el('h3', { className: 'state-box__title', text: 'Belum ada UMKM yang cocok' }),
+    el('h3', { className: 'state-box__title', text: t('explorer.emptyTitle') }),
     el('p', {
       className: 'state-box__text',
-      text: 'Coba kurangi kata kunci pencarian atau pilih kategori lain di kawasan Prawirotaman.',
+      text: t('explorer.emptyText'),
     }),
     el('button', {
       type: 'button',
       className: 'btn btn--primary btn--sm',
-      text: 'Reset filter',
+      text: t('explorer.emptyReset'),
       onClick: () => resetAll(),
     }),
   ]));
@@ -377,8 +378,9 @@ function applyResults(items) {
   }
 
   if (countNode) {
-    const sortNote = state.userLocation ? ' · diurutkan dari yang terdekat' : '';
-    countNode.textContent = `Menampilkan ${items.length} UMKM Prawirotaman${sortNote}`;
+    countNode.textContent = state.userLocation
+      ? t('explorer.resultCountSorted', { count: items.length })
+      : t('explorer.resultCount', { count: items.length });
   }
 }
 
@@ -422,13 +424,13 @@ async function handleNearby() {
     state.userLocation = null;
     if (mapView) mapView.clearUserLocation();
     if (filterBar) filterBar.setNearbyActive(false);
-    setStatus('Urutan berdasarkan lokasi Anda dimatikan.');
+    setStatus(t('explorer.nearbyOff'));
     refreshResults();
     return;
   }
 
   if (filterBar) filterBar.setNearbyLoading(true);
-  setStatus('Meminta izin lokasi perangkat Anda…');
+  setStatus(t('explorer.nearbyRequest'));
 
   try {
     const loc = await requestCurrentLocation();
@@ -438,8 +440,8 @@ async function handleNearby() {
       mv.setUserLocation(loc.lat, loc.lng, loc.accuracy);
     }
     if (filterBar) filterBar.setNearbyActive(true);
-    setStatus('Menampilkan UMKM Prawirotaman yang diurutkan dari lokasi terdekat Anda.');
-    showToast('Lokasi ditemukan — hasil diurutkan dari jarak terdekat.', 'success');
+    setStatus(t('explorer.nearbyActive'));
+    showToast(t('explorer.nearbyToast'), 'success');
     await refreshResults();
   } catch (err) {
     setStatus(err.message, 'error');
@@ -531,6 +533,10 @@ async function bootstrap() {
     bindAreaCards();
     updateUrlQuery();
     applyResults(initialItems);
+
+    window.addEventListener('jogjaloka:langchange', () => {
+      applyResults(latestItems);
+    });
 
     // Jika halaman dibuka dengan filter aktif, perbarui total UMKM hero di latar belakang
     if (hasInitialFilter && (heroUmkmCount || heroVerifiedCount)) {

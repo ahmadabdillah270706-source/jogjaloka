@@ -1,7 +1,12 @@
 /**
  * Utilitas DOM aman (utamakan textContent untuk mencegah XSS)
- * dan perilaku navigasi bersama di seluruh halaman.
+ * dan perilaku navigasi bersama di seluruh halaman (i18n, tema, musik, status login).
  */
+import { BASE_PATH } from '../config.js';
+import { applyInitialTheme, syncThemeButtons, toggleTheme } from './theme.js';
+import { applyTranslations, getLang, setLang, t } from './i18n.js';
+import { initBackgroundAudio, syncAudioButtons, toggleAudio } from './audio.js';
+import { fetchSession } from './session.js';
 
 export function qs(selector, root = document) {
   return root.querySelector(selector);
@@ -52,7 +57,128 @@ export function clearElement(node) {
   }
 }
 
+function buildNavUtilsNode() {
+  const langIdBtn = el('button', {
+    type: 'button',
+    className: `nav-lang-btn ${getLang() === 'id' ? 'is-active' : ''}`,
+    dataset: { langBtn: 'id' },
+    'aria-pressed': String(getLang() === 'id'),
+    text: 'ID',
+    onClick: () => setLang('id'),
+  });
+
+  const langEnBtn = el('button', {
+    type: 'button',
+    className: `nav-lang-btn ${getLang() === 'en' ? 'is-active' : ''}`,
+    dataset: { langBtn: 'en' },
+    'aria-pressed': String(getLang() === 'en'),
+    text: 'EN',
+    onClick: () => setLang('en'),
+  });
+
+  const langSwitch = el('div', {
+    className: 'nav-lang-switch',
+    role: 'group',
+    'aria-label': t('controls.langLabel'),
+    dataset: { i18nAria: 'controls.langLabel' },
+  }, [langIdBtn, langEnBtn]);
+
+  const themeBtn = el('button', {
+    type: 'button',
+    className: 'nav-icon-btn',
+    dataset: { themeToggle: '' },
+    onClick: () => toggleTheme(),
+  });
+
+  const audioBtn = el('button', {
+    type: 'button',
+    className: 'nav-icon-btn',
+    dataset: { audioToggle: '' },
+    onClick: () => toggleAudio(),
+  });
+
+  return el('div', { className: 'nav-utils' }, [langSwitch, themeBtn, audioBtn]);
+}
+
+function mountHeaderUtilities() {
+  const headerBar = qs('.site-header__bar');
+  if (!headerBar) return;
+
+  // Jangan ganda jika sudah dipasang
+  if (qs('.nav-utils', headerBar)) return;
+
+  const actions = qs('.site-nav__actions', headerBar);
+  const inlineNav = qs('.site-nav-inline', headerBar);
+  const navToggle = qs('[data-nav-toggle]', headerBar);
+
+  if (actions) {
+    // Sisipkan grup ID | EN, tema, musik di sisi kiri tombol Masuk/Profil
+    actions.insertBefore(buildNavUtilsNode(), actions.firstChild);
+
+    // Untuk layar mobile (< 900px), tampilkan kontrol utilitas ringkas di sebelah tombol hamburger
+    if (navToggle) {
+      const mobileWrap = el('div', { className: 'site-header__mobile-controls' }, [
+        buildNavUtilsNode(),
+      ]);
+      navToggle.parentNode.insertBefore(mobileWrap, navToggle);
+      mobileWrap.appendChild(navToggle);
+    }
+  } else if (inlineNav) {
+    inlineNav.insertBefore(buildNavUtilsNode(), inlineNav.firstChild);
+  } else {
+    headerBar.appendChild(buildNavUtilsNode());
+  }
+
+  syncThemeButtons();
+  syncAudioButtons();
+}
+
+export async function refreshAuthNavbar() {
+  const authLinks = qsa('[data-nav-auth]');
+  const registerLinks = qsa('[data-nav-register]');
+  if (authLinks.length === 0 && registerLinks.length === 0) return null;
+
+  const user = await fetchSession();
+  for (const link of authLinks) {
+    if (!user) {
+      link.setAttribute('href', `${BASE_PATH}/masuk.html`);
+      link.setAttribute('data-i18n', 'nav.login');
+      link.textContent = t('nav.login');
+      link.classList.remove('btn--indigo');
+      link.classList.add('btn--secondary');
+    } else if (user.role === 'admin_dinas') {
+      link.setAttribute('href', `${BASE_PATH}/dashboard/admin.html`);
+      link.setAttribute('data-i18n', 'nav.adminPanel');
+      link.textContent = t('nav.adminPanel');
+      link.classList.remove('btn--secondary');
+      link.classList.add('btn--indigo');
+    } else {
+      link.setAttribute('href', `${BASE_PATH}/dashboard/umkm.html`);
+      link.setAttribute('data-i18n', 'nav.profile');
+      link.textContent = t('nav.profile');
+      link.classList.remove('btn--indigo');
+      link.classList.add('btn--secondary');
+    }
+  }
+
+  // Sembunyikan tombol "Daftarkan Usaha" di navbar saat pengguna sudah login agar rapi
+  for (const regLink of registerLinks) {
+    regLink.hidden = Boolean(user);
+  }
+
+  return user;
+}
+
 export function initSiteChrome() {
+  applyInitialTheme();
+  mountHeaderUtilities();
+  applyTranslations(document);
+
+  window.addEventListener('jogjaloka:langchange', () => {
+    syncThemeButtons();
+    syncAudioButtons();
+  });
+
   const toggle = qs('[data-nav-toggle]');
   const nav = qs('[data-site-nav]');
 
@@ -89,6 +215,8 @@ export function initSiteChrome() {
   }
 
   initScrollReveal(document);
+  initBackgroundAudio();
+  refreshAuthNavbar();
 }
 
 let revealObserver = null;

@@ -3,6 +3,7 @@
  */
 import { BASE_PATH } from '../config.js';
 import { initSiteChrome, qs } from '../core/dom.js';
+import { t } from '../core/i18n.js';
 import { fetchSession } from '../core/session.js';
 import { authService } from '../services/auth.js';
 import { isEmail, isRequired } from '../utils/validate.js';
@@ -60,32 +61,32 @@ form?.addEventListener('submit', async (event) => {
   let valid = true;
 
   if (!isEmail(email)) {
-    showFieldError(emailInput, emailErr, 'Masukkan alamat email yang valid.');
+    showFieldError(emailInput, emailErr, t('auth.regErrEmail'));
     valid = false;
   }
   if (!isRequired(password)) {
-    showFieldError(passInput, passErr, 'Kata sandi wajib diisi.');
+    showFieldError(passInput, passErr, t('auth.loginErrRequired'));
     valid = false;
   }
   if (!valid) {
-    summaryErr.textContent = 'Periksa kembali email dan kata sandi Anda.';
+    summaryErr.textContent = t('auth.loginErrFailed');
     summaryErr.hidden = false;
     return;
   }
 
   submitBtn.disabled = true;
-  submitBtn.textContent = 'Memproses…';
+  submitBtn.textContent = t('auth.loginLoading');
 
   try {
     const user = await authService.login({ email, password });
     redirectByRole(user);
   } catch (err) {
-    summaryErr.textContent = err.message || 'Gagal masuk. Periksa kembali kredensial Anda.';
+    summaryErr.textContent = err.message || t('auth.loginErrFailed');
     summaryErr.hidden = false;
     if (err.fields?.email) showFieldError(emailInput, emailErr, err.fields.email);
     if (err.fields?.password) showFieldError(passInput, passErr, err.fields.password);
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Masuk';
+    submitBtn.textContent = t('auth.loginBtn');
   }
 });

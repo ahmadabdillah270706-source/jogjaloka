@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JogjaLoka — Direktori &amp; Peta UMKM Prawirotaman, Yogyakarta</title>
   <meta name="description" content="Temukan berbagai UMKM di kawasan Prawirotaman, Yogyakarta. Jelajahi kuliner, minuman, kerajinan, fashion, oleh-oleh, jasa, dan produk kreatif dalam satu peta terpadu.">
+  <script>(function(){try{var t=localStorage.getItem('jogjaloka_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('jogjaloka_lang');if(l==='en'||l==='id')document.documentElement.lang=l;}catch(e){}})();</script>
 
   <!-- Preload poster video hero agar frame pertama tampil instan -->
   <link rel="preload" as="image" href="./assets/img/hero-video-poster.webp" fetchpriority="high">
@@ -23,7 +24,7 @@
   </noscript>
 
   <!-- CSS Beranda tergabung & terminifikasi (1 permintaan; sumber modular di css/base, layout, components, pages) -->
-  <link rel="stylesheet" href="./assets/css/home.min.css?v=12">
+  <link rel="stylesheet" href="./assets/css/home.min.css?v=13">
   <!-- CSS Leaflet dimuat non-blocking karena peta berada di bawah lipatan awal -->
   <link rel="preload" as="style" href="./assets/vendor/leaflet/leaflet.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css"></noscript>
@@ -35,8 +36,8 @@
   <link rel="modulepreload" href="./assets/js/datasource/apiSource.js">
   <link rel="modulepreload" href="./assets/js/services/umkm.js">
 </head>
-<body>
-  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+<body data-i18n-title="meta.homeTitle">
+  <a class="skip-link" href="#konten-utama" data-i18n="common.skipLink">Lewati ke konten utama</a>
 
   <header class="site-header site-header--overlay" data-overlay-header>
     <div class="container site-header__bar">
@@ -44,7 +45,7 @@
         <img class="brand__mark" src="./assets/img/logo-jogjaloka.svg" alt="" width="38" height="38">
         <span class="brand__text">
           <span class="brand__name">JogjaLoka</span>
-          <span class="brand__tagline">UMKM Prawirotaman</span>
+          <span class="brand__tagline" data-i18n="common.brandTagline">UMKM Prawirotaman</span>
         </span>
       </a>
 
@@ -55,24 +56,25 @@
         aria-expanded="false"
         aria-controls="navigasi-utama"
         aria-label="Buka atau tutup menu navigasi"
+        data-i18n-aria="controls.navToggleAria"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16"/>
         </svg>
-        <span>Menu</span>
+        <span data-i18n="common.menu">Menu</span>
       </button>
 
       <nav class="site-nav" id="navigasi-utama" data-site-nav aria-label="Navigasi utama">
         <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="./index.html" aria-current="page">Beranda</a></li>
-          <li><a class="site-nav__link" href="#cerita-jogja">Cerita</a></li>
-          <li><a class="site-nav__link" href="#jelajah-umkm">Jelajah Peta</a></li>
-          <li><a class="site-nav__link" href="#kategori-prawirotaman">Kategori</a></li>
-          <li><a class="site-nav__link" href="#tentang-verifikasi">Verifikasi</a></li>
+          <li><a class="site-nav__link" href="./index.html" aria-current="page" data-i18n="nav.home">Beranda</a></li>
+          <li><a class="site-nav__link" href="#cerita-jogja" data-i18n="nav.story">Cerita</a></li>
+          <li><a class="site-nav__link" href="#jelajah-umkm" data-i18n="nav.explore">Jelajah Peta</a></li>
+          <li><a class="site-nav__link" href="#kategori-prawirotaman" data-i18n="nav.categories">Kategori</a></li>
+          <li><a class="site-nav__link" href="#tentang-verifikasi" data-i18n="nav.verify">Verifikasi</a></li>
         </ul>
         <div class="site-nav__actions">
-          <a class="btn btn--secondary btn--sm" href="./masuk.html">Masuk</a>
-          <a class="btn btn--primary btn--sm" href="./daftar.html">Daftarkan Usaha</a>
+          <a class="btn btn--secondary btn--sm" href="./masuk.html" data-nav-auth data-i18n="nav.login">Masuk</a>
+          <a class="btn btn--primary btn--sm" href="./daftar.html" data-nav-register data-i18n="nav.register">Daftarkan Usaha</a>
         </div>
       </nav>
     </div>
@@ -111,23 +113,23 @@
         <div class="hero__content">
           <p class="hero__pill">
             <span class="hero__pill-dot" aria-hidden="true"></span>
-            <span>Kawasan Prawirotaman · Yogyakarta</span>
+            <span data-i18n="hero.pill">Kawasan Prawirotaman · Yogyakarta</span>
           </p>
-          <h1 class="hero__title" id="judul-hero">Jelajahi Cerita dan Kekayaan UMKM Prawirotaman</h1>
-          <p class="hero__tagline">Satu Kawasan · Satu Direktori Terpadu</p>
-          <p class="hero__lead">
+          <h1 class="hero__title" id="judul-hero" data-i18n="hero.title">Jelajahi Cerita dan Kekayaan UMKM Prawirotaman</h1>
+          <p class="hero__tagline" data-i18n="hero.tagline">Satu Kawasan · Satu Direktori Terpadu</p>
+          <p class="hero__lead" data-i18n="hero.lead">
             Temukan berbagai UMKM di kawasan Prawirotaman. Jelajahi kuliner, kerajinan,
             produk kreatif, dan berbagai usaha lokal yang menghadirkan pengalaman menarik
             bagi masyarakat maupun wisatawan.
           </p>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg hero__btn-primary" href="#jelajah-umkm">
-              <span>Jelajahi UMKM</span>
+              <span data-i18n="hero.ctaExplore">Jelajahi UMKM</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M12 5v14M6 13l6 6 6-6"/>
               </svg>
             </a>
-            <a class="btn btn--lg hero__btn-ghost" href="./daftar.html">Daftarkan Usaha</a>
+            <a class="btn btn--lg hero__btn-ghost" href="./daftar.html" data-i18n="hero.ctaRegister">Daftarkan Usaha</a>
           </div>
         </div>
       </div>
@@ -146,24 +148,24 @@
       <div class="container">
         <div class="story-grid">
           <div class="story-copy" data-reveal>
-            <p class="eyebrow eyebrow--accent">Kenali Prawirotaman</p>
-            <h2 class="story-copy__title" id="judul-cerita">Cerita usaha lokal di koridor Prawirotaman</h2>
-            <p class="story-copy__text">
+            <p class="eyebrow eyebrow--accent" data-i18n="story.eyebrow">Kenali Prawirotaman</p>
+            <h2 class="story-copy__title" id="judul-cerita" data-i18n="story.title">Cerita usaha lokal di koridor Prawirotaman</h2>
+            <p class="story-copy__text" data-i18n="story.p1">
               Di sepanjang kawasan Prawirotaman, Brontokusuman, Yogyakarta, tumbuh beragam
               usaha lokal — mulai dari kuliner hangat, kedai kopi dan minuman rempah, butik
               batik, kerajinan tangan, hingga studio produk kreatif independen.
             </p>
-            <p class="story-copy__text">
+            <p class="story-copy__text" data-i18n="story.p2">
               JogjaLoka hadir khusus untuk memetakan UMKM kawasan Prawirotaman dalam satu
               direktori terpadu, sehingga masyarakat maupun wisatawan dapat menemukan lokasi
               usaha, produk, serta informasi kunjungan secara lebih mudah.
             </p>
             <div class="story-actions">
               <a class="btn btn--secondary" href="#jelajah-umkm">
-                <span>Jelajahi peta</span>
+                <span data-i18n="story.ctaMap">Jelajahi peta</span>
                 <span aria-hidden="true">→</span>
               </a>
-              <a class="btn btn--ghost" href="#tentang-verifikasi">Alur verifikasi</a>
+              <a class="btn btn--ghost" href="#tentang-verifikasi" data-i18n="story.ctaFlow">Alur verifikasi</a>
             </div>
           </div>
 
@@ -186,19 +188,19 @@
         <dl class="story-stats-card" data-reveal style="--reveal-delay:120ms" aria-label="Ringkasan statistik direktori UMKM Prawirotaman">
           <div class="story-stat">
             <dd class="story-stat__value num-tabular" id="stat-umkm-count">9</dd>
-            <dt class="story-stat__label">usaha terdaftar di kawasan Prawirotaman</dt>
+            <dt class="story-stat__label" data-i18n="story.statTotal">usaha terdaftar di kawasan Prawirotaman</dt>
           </div>
           <div class="story-stat">
             <dd class="story-stat__value num-tabular" id="stat-verified-count">0</dd>
-            <dt class="story-stat__label">telah diverifikasi pengelola</dt>
+            <dt class="story-stat__label" data-i18n="story.statVerified">telah diverifikasi pengelola</dt>
           </div>
           <div class="story-stat">
             <dd class="story-stat__value num-tabular" id="stat-category-count">7</dd>
-            <dt class="story-stat__label">kategori usaha kuliner, kriya &amp; kreatif</dt>
+            <dt class="story-stat__label" data-i18n="story.statCategories">kategori usaha kuliner, kriya &amp; kreatif</dt>
           </div>
           <div class="story-stat">
             <dd class="story-stat__value num-tabular" id="stat-area-count">1</dd>
-            <dt class="story-stat__label">kawasan fokus: Prawirotaman</dt>
+            <dt class="story-stat__label" data-i18n="story.statArea">kawasan fokus: Prawirotaman</dt>
           </div>
         </dl>
       </div>
@@ -208,14 +210,13 @@
     <section class="section" id="jelajah-umkm" aria-labelledby="judul-jelajah">
       <div class="container">
         <header class="section-header" data-reveal>
-          <p class="eyebrow">Direktori Prawirotaman</p>
+          <p class="eyebrow" data-i18n="explorer.eyebrow">Direktori Prawirotaman</p>
           <div class="section-header__meta">
-            <h2 id="judul-jelajah">Cari UMKM &amp; telusuri lokasinya di Prawirotaman</h2>
-            <p class="text-small text-muted" id="results-count" role="status" aria-live="polite">Memuat direktori UMKM…</p>
+            <h2 id="judul-jelajah" data-i18n="explorer.title">Cari UMKM &amp; telusuri lokasinya di Prawirotaman</h2>
+            <p class="text-small text-muted" id="results-count" role="status" aria-live="polite" data-i18n="explorer.loadingCount">Memuat direktori UMKM…</p>
           </div>
           <p class="text-small text-muted">
-            Informasi usaha dihimpun dari sumber publik resmi dan direktori terbuka. Usaha yang belum
-            melalui pemeriksaan pengelola ditampilkan dengan lencana <strong>Menunggu Verifikasi</strong>.
+            <span data-i18n="explorer.notePrefix">Informasi usaha dihimpun dari sumber publik resmi dan direktori terbuka. Usaha yang belum melalui pemeriksaan pengelola ditampilkan dengan lencana </span><strong data-i18n="explorer.noteBadge">Menunggu Verifikasi</strong><span data-i18n="explorer.noteSuffix">.</span>
           </p>
         </header>
 
@@ -223,39 +224,40 @@
           <form class="search-panel" id="home-search-form" role="search" aria-label="Pencarian UMKM Prawirotaman">
             <div class="search-bar">
               <div class="search-bar__field">
-                <label class="sr-only" for="search-query">Cari nama usaha atau produk</label>
+                <label class="sr-only" for="search-query" data-i18n="explorer.searchPlaceholder">Cari nama usaha atau produk</label>
                 <input
                   id="search-query"
                   class="search-bar__input"
                   type="search"
                   name="q"
-                  placeholder="Cari kopi, gudeg, batik, keramik, produk kreatif, atau nama usaha…"
+                  placeholder="Cari kopi, gelato, sourdough, rawon, produk kreatif, atau nama usaha…"
+                  data-i18n-placeholder="explorer.searchPlaceholder"
                   autocomplete="off"
                 >
               </div>
-              <button type="submit" class="btn btn--primary">Cari UMKM</button>
+              <button type="submit" class="btn btn--primary" data-i18n="explorer.searchBtn">Cari UMKM</button>
             </div>
 
             <div class="filter-bar">
               <div class="filter-bar__controls">
                 <div class="filter-group">
-                  <label class="filter-group__label" for="filter-category">Kategori</label>
+                  <label class="filter-group__label" for="filter-category" data-i18n="explorer.categoryLabel">Kategori</label>
                   <select id="filter-category" class="filter-select" name="category">
-                    <option value="">Semua kategori</option>
-                    <option value="kuliner">Kuliner</option>
-                    <option value="kerajinan">Kerajinan</option>
-                    <option value="fashion-batik">Fashion / Batik</option>
-                    <option value="oleh-oleh">Oleh-oleh</option>
-                    <option value="jasa">Jasa</option>
-                    <option value="minuman">Minuman</option>
-                    <option value="produk-kreatif">Produk Kreatif</option>
+                    <option value="" data-i18n="explorer.allCategories">Semua kategori</option>
+                    <option value="kuliner" data-i18n="cat.kuliner">Kuliner</option>
+                    <option value="kerajinan" data-i18n="cat.kerajinan">Kerajinan</option>
+                    <option value="fashion-batik" data-i18n="cat.fashion-batik">Fashion / Batik</option>
+                    <option value="oleh-oleh" data-i18n="cat.oleh-oleh">Oleh-oleh</option>
+                    <option value="jasa" data-i18n="cat.jasa">Jasa</option>
+                    <option value="minuman" data-i18n="cat.minuman">Minuman</option>
+                    <option value="produk-kreatif" data-i18n="cat.produk-kreatif">Produk Kreatif</option>
                   </select>
                 </div>
 
                 <div class="filter-group">
-                  <label class="filter-group__label" for="filter-area">Kawasan</label>
+                  <label class="filter-group__label" for="filter-area" data-i18n="explorer.areaLabel">Kawasan</label>
                   <select id="filter-area" class="filter-select" name="area">
-                    <option value="prawirotaman">Prawirotaman (cakupan proyek)</option>
+                    <option value="prawirotaman">Prawirotaman</option>
                   </select>
                 </div>
 
@@ -266,9 +268,9 @@
                       <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
                       <circle cx="12" cy="12" r="7"/>
                     </svg>
-                    <span>Dekat saya</span>
+                    <span data-i18n="explorer.nearby">Dekat saya</span>
                   </button>
-                  <button type="button" class="btn btn--ghost" id="btn-reset-filter">Reset</button>
+                  <button type="button" class="btn btn--ghost" id="btn-reset-filter" data-i18n="common.reset">Reset</button>
                 </div>
               </div>
 
@@ -293,13 +295,13 @@
               aria-label="Peta interaktif UMKM kawasan Prawirotaman, Yogyakarta"
             >
               <div class="map-figure__placeholder">
-                <p class="eyebrow eyebrow--indigo">Memuat Peta</p>
-                <h3>Menyiapkan peta Prawirotaman…</h3>
+                <p class="eyebrow eyebrow--indigo" data-i18n="explorer.mapLoadingEyebrow">Memuat Peta</p>
+                <h3 data-i18n="explorer.mapLoadingTitle">Menyiapkan peta Prawirotaman…</h3>
               </div>
             </div>
             <figcaption class="map-figure__caption" id="keterangan-peta">
-              <span class="map-figure__fig-label">Figur 02 · Peta Prawirotaman</span>
-              <span>Klik marker untuk ringkasan usaha dan tautan rute</span>
+              <span class="map-figure__fig-label" data-i18n="explorer.mapFigLabel">Figur 02 · Peta Prawirotaman</span>
+              <span data-i18n="explorer.mapFigHint">Klik marker untuk ringkasan usaha dan tautan rute</span>
             </figcaption>
           </figure>
         </div>
@@ -310,33 +312,33 @@
     <section class="section section--alt" id="kategori-prawirotaman" aria-labelledby="judul-kategori">
       <div class="container">
         <header class="section-header" data-reveal>
-          <p class="eyebrow">Ragam Usaha Lokal</p>
+          <p class="eyebrow" data-i18n="categories.eyebrow">Ragam Usaha Lokal</p>
           <div class="section-header__meta">
-            <h2 id="judul-kategori">Jelajahi kategori UMKM Prawirotaman</h2>
-            <p class="text-small text-muted">Pilih kategori untuk menyaring direktori di atas</p>
+            <h2 id="judul-kategori" data-i18n="categories.title">Jelajahi kategori UMKM Prawirotaman</h2>
+            <p class="text-small text-muted" data-i18n="categories.sub">Pilih kategori untuk menyaring direktori di atas</p>
           </div>
         </header>
 
         <div class="grid grid--areas">
           <a class="area-card" data-reveal style="--reveal-delay:0ms" href="#jelajah-umkm" data-category-slug="kuliner">
-            <span class="area-card__title">Kuliner</span>
-            <span class="area-card__sub">Masakan rumahan &amp; menu malam</span>
+            <span class="area-card__title" data-i18n="cat.kuliner">Kuliner</span>
+            <span class="area-card__sub" data-i18n="categories.kulinerSub">Masakan rumahan &amp; menu malam</span>
           </a>
           <a class="area-card" data-reveal style="--reveal-delay:70ms" href="#jelajah-umkm" data-category-slug="minuman">
-            <span class="area-card__title">Minuman</span>
-            <span class="area-card__sub">Kopi, teh &amp; wedang rempah</span>
+            <span class="area-card__title" data-i18n="cat.minuman">Minuman</span>
+            <span class="area-card__sub" data-i18n="categories.minumanSub">Kopi, gelato &amp; wedang rempah</span>
           </a>
           <a class="area-card" data-reveal style="--reveal-delay:140ms" href="#jelajah-umkm" data-category-slug="kerajinan">
-            <span class="area-card__title">Kerajinan</span>
-            <span class="area-card__sub">Keramik, rotan &amp; kriya tangan</span>
+            <span class="area-card__title" data-i18n="cat.kerajinan">Kerajinan</span>
+            <span class="area-card__sub" data-i18n="categories.kerajinanSub">Keramik, rotan &amp; kriya tangan</span>
           </a>
           <a class="area-card" data-reveal style="--reveal-delay:210ms" href="#jelajah-umkm" data-category-slug="fashion-batik">
-            <span class="area-card__title">Fashion / Batik</span>
-            <span class="area-card__sub">Busana katun, linen &amp; batik</span>
+            <span class="area-card__title" data-i18n="cat.fashion-batik">Fashion / Batik</span>
+            <span class="area-card__sub" data-i18n="categories.batikSub">Busana katun, linen &amp; batik</span>
           </a>
           <a class="area-card" data-reveal style="--reveal-delay:280ms" href="#jelajah-umkm" data-category-slug="produk-kreatif">
-            <span class="area-card__title">Produk Kreatif</span>
-            <span class="area-card__sub">Ilustrasi, cetak &amp; suvenir lokal</span>
+            <span class="area-card__title" data-i18n="cat.produk-kreatif">Produk Kreatif</span>
+            <span class="area-card__sub" data-i18n="categories.kreatifSub">Ilustrasi, cetak &amp; suvenir lokal</span>
           </a>
         </div>
       </div>
@@ -346,33 +348,33 @@
     <section class="section" id="tentang-verifikasi" aria-labelledby="judul-verifikasi">
       <div class="container">
         <header class="section-header" data-reveal>
-          <p class="eyebrow">Alur Kurasi</p>
-          <h2 id="judul-verifikasi">Mengapa verifikasi UMKM Prawirotaman penting</h2>
+          <p class="eyebrow" data-i18n="verify.eyebrow">Alur Kurasi</p>
+          <h2 id="judul-verifikasi" data-i18n="verify.title">Mengapa verifikasi UMKM Prawirotaman penting</h2>
         </header>
 
         <div class="grid grid--cards grid--cards-3">
           <article class="feature-card" data-reveal style="--reveal-delay:0ms">
             <span class="feature-card__index num-tabular" aria-hidden="true">01</span>
-            <h3>Pengajuan Mandiri Pelaku</h3>
-            <p class="text-small text-muted">
+            <h3 data-i18n="verify.s1Title">Pengajuan Mandiri Pelaku</h3>
+            <p class="text-small text-muted" data-i18n="verify.s1Desc">
               Pelaku usaha di kawasan Prawirotaman mendaftarkan profil lengkap, titik lokasi
               pada peta, jam operasional, serta daftar produk dan harga secara terbuka.
             </p>
           </article>
           <article class="feature-card" data-reveal style="--reveal-delay:90ms">
             <span class="feature-card__index num-tabular" aria-hidden="true">02</span>
-            <h3>Pemeriksaan Tim Dinas</h3>
-            <p class="text-small text-muted">
+            <h3 data-i18n="verify.s2Title">Pemeriksaan Tim Dinas</h3>
+            <p class="text-small text-muted" data-i18n="verify.s2Desc">
               Pengajuan masuk ke antrian tinjauan pada dashboard pengelola untuk diperiksa
               kelengkapan profil serta kesesuaian cakupannya, lengkap dengan riwayat keputusan.
             </p>
           </article>
           <article class="feature-card" data-reveal style="--reveal-delay:180ms">
             <span class="feature-card__index num-tabular" aria-hidden="true">03</span>
-            <h3>Tampil dengan Status Jelas</h3>
-            <p class="text-small text-muted">
-              Setiap usaha menampilkan status verifikasinya secara terbuka: <em>Menunggu Verifikasi</em>
-              hingga diperiksa pengelola, dan <em>Terverifikasi</em> setelah disetujui.
+            <h3 data-i18n="verify.s3Title">Tampil dengan Status Jelas</h3>
+            <p class="text-small text-muted" data-i18n="verify.s3Desc">
+              Setiap usaha menampilkan status verifikasinya secara terbuka: Menunggu Verifikasi
+              hingga diperiksa pengelola, dan Terverifikasi setelah disetujui.
               Perubahan nama atau lokasi otomatis memicu tinjauan ulang demi akurasi data.
             </p>
           </article>
@@ -392,16 +394,16 @@
 
         <div class="cta-band" data-reveal="scale">
           <div>
-            <p class="eyebrow eyebrow--accent">Untuk Pelaku UMKM</p>
-            <h2>Usaha Anda berada di kawasan Prawirotaman?</h2>
-            <p class="lead">
+            <p class="eyebrow eyebrow--accent" data-i18n="cta.eyebrow">Untuk Pelaku UMKM</p>
+            <h2 data-i18n="cta.title">Usaha Anda berada di kawasan Prawirotaman?</h2>
+            <p class="lead" data-i18n="cta.lead">
               Daftarkan profil usaha Anda secara mudah agar lebih mudah ditemukan oleh
               masyarakat maupun wisatawan dalam direktori terpadu Prawirotaman.
             </p>
           </div>
           <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="./daftar.html">Daftarkan Usaha</a>
-            <a class="btn btn--secondary btn--lg" href="./masuk.html">Masuk Akun</a>
+            <a class="btn btn--primary btn--lg" href="./daftar.html" data-i18n="cta.register">Daftarkan Usaha</a>
+            <a class="btn btn--secondary btn--lg" href="./masuk.html" data-i18n="cta.login">Masuk Akun</a>
           </div>
         </div>
       </div>
@@ -419,33 +421,33 @@
               <span class="brand__tagline">Prawirotaman, Yogyakarta</span>
             </span>
           </a>
-          <p class="site-footer__brand-desc">
+          <p class="site-footer__brand-desc" data-i18n="footer.desc">
             Direktori dan Peta UMKM terpadu berbasis web khusus kawasan Prawirotaman, Yogyakarta.
           </p>
         </div>
 
         <div>
-          <h2 class="site-footer__heading">Navigasi</h2>
+          <h2 class="site-footer__heading" data-i18n="footer.navHeading">Navigasi</h2>
           <ul class="site-footer__list">
-            <li><a class="site-footer__link" href="./index.html">Beranda</a></li>
-            <li><a class="site-footer__link" href="#jelajah-umkm">Jelajah Peta</a></li>
-            <li><a class="site-footer__link" href="#kategori-prawirotaman">Kategori UMKM</a></li>
-            <li><a class="site-footer__link" href="./daftar.html">Daftar UMKM</a></li>
+            <li><a class="site-footer__link" href="./index.html" data-i18n="nav.home">Beranda</a></li>
+            <li><a class="site-footer__link" href="#jelajah-umkm" data-i18n="nav.explore">Jelajah Peta</a></li>
+            <li><a class="site-footer__link" href="#kategori-prawirotaman" data-i18n="footer.listCategories">Kategori UMKM</a></li>
+            <li><a class="site-footer__link" href="./daftar.html" data-i18n="footer.listRegister">Daftar UMKM</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 class="site-footer__heading">Portal</h2>
+          <h2 class="site-footer__heading" data-i18n="footer.portalHeading">Portal</h2>
           <ul class="site-footer__list">
-            <li><a class="site-footer__link" href="./masuk.html">Masuk Pelaku &amp; Pengelola</a></li>
-            <li><a class="site-footer__link" href="./dashboard/umkm.html">Dashboard Pelaku</a></li>
-            <li><a class="site-footer__link" href="./dashboard/admin.html">Dashboard Admin Dinas</a></li>
+            <li><a class="site-footer__link" href="./masuk.html" data-i18n="footer.portalLogin">Masuk Pelaku &amp; Pengelola</a></li>
+            <li><a class="site-footer__link" href="./dashboard/umkm.html" data-i18n="footer.portalUmkm">Dashboard Pelaku</a></li>
+            <li><a class="site-footer__link" href="./dashboard/admin.html" data-i18n="footer.portalAdmin">Dashboard Admin Dinas</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 class="site-footer__heading">Ruang Lingkup Proyek</h2>
-          <p class="site-footer__note">
+          <h2 class="site-footer__heading" data-i18n="footer.scopeHeading">Ruang Lingkup Proyek</h2>
+          <p class="site-footer__note" data-i18n="footer.scopeText">
             Proyek mata kuliah Pengembangan Aplikasi Berbasis Web (SIF302) dengan fokus
             tunggal kawasan UMKM Prawirotaman, Yogyakarta.
           </p>
@@ -454,7 +456,7 @@
 
       <div class="site-footer__bottom">
         <p>&copy; <span data-current-year>2026</span> JogjaLoka · Kelompok 9 SIF302.</p>
-        <p>Direktori UMKM kawasan Prawirotaman · Status verifikasi ditetapkan melalui proses tinjauan pengelola.</p>
+        <p data-i18n="footer.bottomRight">Direktori UMKM kawasan Prawirotaman · Status verifikasi ditetapkan melalui proses tinjauan pengelola.</p>
       </div>
     </div>
   </footer>

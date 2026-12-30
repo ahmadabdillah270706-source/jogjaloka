@@ -8,21 +8,40 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/main.css">
+  <script>(function(){try{var t=localStorage.getItem('jogjaloka_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('jogjaloka_lang');if(l==='en'||l==='id')document.documentElement.lang=l;}catch(e){}})();</script>
 </head>
-<body>
-  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+<body data-i18n-title="meta.notFoundTitle">
+  <a class="skip-link" href="#konten-utama" data-i18n="common.skipLink">Lewati ke konten utama</a>
+  <header class="site-header">
+    <div class="container site-header__bar site-header__bar--wrap">
+      <a class="brand" href="./index.html" aria-label="Beranda JogjaLoka">
+        <img class="brand__mark" src="./assets/img/logo-jogjaloka.svg" alt="" width="38" height="38">
+        <span class="brand__text">
+          <span class="brand__name">JogjaLoka</span>
+          <span class="brand__tagline" data-i18n="common.brandTagline">UMKM Prawirotaman</span>
+        </span>
+      </a>
+      <div class="site-nav-inline">
+        <a class="btn btn--secondary btn--sm" href="./index.html" data-i18n="common.backHome">Kembali ke Beranda</a>
+      </div>
+    </div>
+  </header>
   <main id="konten-utama" class="section">
     <div class="container container--narrow">
       <div class="state-box state-box--center">
-        <p class="eyebrow eyebrow--accent">Galat 404</p>
-        <h1>Halaman tidak ditemukan</h1>
-        <p class="state-box__text">
+        <p class="eyebrow eyebrow--accent" data-i18n="notFound.eyebrow">Galat 404</p>
+        <h1 data-i18n="notFound.title">Halaman tidak ditemukan</h1>
+        <p class="state-box__text" data-i18n="notFound.text">
           Maaf, tautan yang Anda buka tidak tersedia atau telah dipindahkan.
           Silakan kembali ke beranda untuk menelusuri direktori UMKM kawasan Prawirotaman, Yogyakarta.
         </p>
-        <a class="btn btn--primary" href="./index.html">Kembali ke Beranda</a>
+        <a class="btn btn--primary" href="./index.html" data-i18n="common.backHome">Kembali ke Beranda</a>
       </div>
     </div>
   </main>
+  <script type="module">
+    import { initSiteChrome } from './assets/js/core/dom.js';
+    initSiteChrome();
+  </script>
 </body>
 </html>

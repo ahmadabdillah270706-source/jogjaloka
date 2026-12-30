@@ -2,6 +2,8 @@
  * Layanan geolokasi browser & perhitungan jarak Haversine (km).
  */
 
+import { t } from '../core/i18n.js';
+
 export function haversineKm(lat1, lng1, lat2, lng2) {
   const R = 6371;
   const toRad = (deg) => (deg * Math.PI) / 180;
@@ -18,7 +20,7 @@ export function haversineKm(lat1, lng1, lat2, lng2) {
 export function requestCurrentLocation() {
   return new Promise((resolve, reject) => {
     if (!('geolocation' in navigator)) {
-      reject(new Error('Peramban Anda belum mendukung fitur lokasi otomatis. Anda tetap dapat menelusuri direktori UMKM Prawirotaman secara manual.'));
+      reject(new Error(t('geo.unsupported')));
       return;
     }
 
@@ -31,13 +33,13 @@ export function requestCurrentLocation() {
         });
       },
       (err) => {
-        let message = 'Lokasi belum dapat diakses saat ini. Anda tetap dapat menelusuri direktori UMKM Prawirotaman berdasarkan kategori.';
+        let message = t('geo.generic');
         if (err && err.code === 1) {
-          message = 'Izin lokasi ditolak. Tidak masalah — Anda tetap dapat menelusuri UMKM Prawirotaman berdasarkan kategori.';
+          message = t('geo.denied');
         } else if (err && err.code === 2) {
-          message = 'Posisi Anda belum dapat ditentukan oleh perangkat. Coba gunakan filter kategori di atas.';
+          message = t('geo.unavailable');
         } else if (err && err.code === 3) {
-          message = 'Permintaan lokasi melebihi batas waktu. Silakan coba lagi atau gunakan filter kategori.';
+          message = t('geo.timeout');
         }
         reject(new Error(message));
       },

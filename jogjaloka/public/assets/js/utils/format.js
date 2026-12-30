@@ -2,6 +2,11 @@
  * Utilitas pemformatan rupiah, jarak, jam operasional WIB, dan tautan eksternal aman.
  */
 import { BASE_PATH } from '../config.js';
+import { t } from '../core/i18n.js';
+
+export function getDayName(dayOfWeek) {
+  return t(`day.${Number(dayOfWeek)}`);
+}
 
 export const DAY_NAMES = Object.freeze({
   1: 'Senin',
@@ -92,14 +97,14 @@ export function formatTimeDot(timeStr) {
  */
 export function getOpenStatus(hours = []) {
   if (!Array.isArray(hours) || hours.length === 0) {
-    return { isOpen: false, label: 'Jam belum tersedia', todayRange: null, dayOfWeek: getNowWib().dayOfWeek };
+    return { isOpen: false, label: t('detail.hoursUnavailable'), todayRange: null, dayOfWeek: getNowWib().dayOfWeek };
   }
 
   const now = getNowWib();
   const today = hours.find((h) => Number(h.day_of_week) === now.dayOfWeek);
 
   if (!today || today.is_closed) {
-    return { isOpen: false, label: 'Tutup hari ini', todayRange: 'Tutup', dayOfWeek: now.dayOfWeek };
+    return { isOpen: false, label: t('card.closedToday'), todayRange: 'Tutup', dayOfWeek: now.dayOfWeek };
   }
 
   const openMin = parseTimeToMinutes(today.open_time);
@@ -107,13 +112,13 @@ export function getOpenStatus(hours = []) {
   const range = `${formatTimeDot(today.open_time)}–${formatTimeDot(today.close_time)} WIB`;
 
   if (openMin === null || closeMin === null) {
-    return { isOpen: false, label: 'Jam belum lengkap', todayRange: range, dayOfWeek: now.dayOfWeek };
+    return { isOpen: false, label: t('detail.hoursIncomplete'), todayRange: range, dayOfWeek: now.dayOfWeek };
   }
 
   const isOpen = now.minutes >= openMin && now.minutes < closeMin;
   return {
     isOpen,
-    label: isOpen ? 'Buka sekarang' : 'Tutup sekarang',
+    label: isOpen ? t('detail.openNow') : t('detail.closedNow'),
     todayRange: range,
     dayOfWeek: now.dayOfWeek,
   };

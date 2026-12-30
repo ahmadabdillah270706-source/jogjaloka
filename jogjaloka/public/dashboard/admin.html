@@ -9,10 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="../assets/css/main.css">
+  <script>(function(){try{var t=localStorage.getItem('jogjaloka_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('jogjaloka_lang');if(l==='en'||l==='id')document.documentElement.lang=l;}catch(e){}})();</script>
   <script defer src="../assets/vendor/leaflet/leaflet.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+<body data-i18n-title="meta.dashAdminTitle">
+  <a class="skip-link" href="#konten-utama" data-i18n="common.skipLink">Lewati ke konten utama</a>
 
   <header class="site-header">
     <div class="container site-header__bar site-header__bar--wrap">
@@ -20,12 +21,12 @@
         <img class="brand__mark" src="../assets/img/logo-jogjaloka.svg" alt="" width="38" height="38">
         <span class="brand__text">
           <span class="brand__name">JogjaLoka</span>
-          <span class="brand__tagline">Admin Dinas</span>
+          <span class="brand__tagline" data-i18n="adminDash.tagline">Admin Dinas</span>
         </span>
       </a>
       <nav class="site-nav-inline" aria-label="Menu admin dinas">
-        <a class="btn btn--secondary btn--sm" href="../index.html">Lihat Peta Publik</a>
-        <button type="button" id="btn-logout" class="btn btn--ghost btn--sm">Keluar</button>
+        <a class="btn btn--secondary btn--sm" href="../index.html" data-i18n="nav.viewPublicMap">Lihat Peta Publik</a>
+        <button type="button" id="btn-logout" class="btn btn--ghost btn--sm" data-i18n="common.logout">Keluar</button>
       </nav>
     </div>
   </header>
@@ -33,39 +34,39 @@
   <main id="konten-utama" class="dashboard-shell">
     <div class="container">
       <header class="dashboard-header">
-        <p class="eyebrow eyebrow--indigo">Panel Admin · Kawasan Prawirotaman</p>
+        <p class="eyebrow eyebrow--indigo" data-i18n="adminDash.eyebrow">Panel Admin · Kawasan Prawirotaman</p>
         <div class="dashboard-header__row">
           <div>
-            <h1 style="font-size:var(--text-2xl);">Antrian Verifikasi UMKM Prawirotaman</h1>
-            <p class="text-small text-muted" id="admin-welcome">Memeriksa sesi admin…</p>
+            <h1 style="font-size:var(--text-2xl);" data-i18n="adminDash.title">Antrian Verifikasi UMKM Prawirotaman</h1>
+            <p class="text-small text-muted" id="admin-welcome" data-i18n="adminDash.checking">Memeriksa sesi admin…</p>
           </div>
         </div>
       </header>
 
       <div id="admin-guard-state" class="state-box" role="status" aria-live="polite">
-        <p class="state-box__text">Memuat data verifikasi dinas…</p>
+        <p class="state-box__text" data-i18n="adminDash.loading">Memuat data verifikasi dinas…</p>
       </div>
 
       <div id="admin-content" hidden>
         <!-- Ringkasan status -->
-        <p class="text-small text-muted" style="margin-bottom:var(--space-3);">
-          Status <strong>Terverifikasi</strong> hanya diberikan setelah pemeriksaan kelengkapan profil, lokasi, dan konfirmasi pengelola selesai.
+        <p class="text-small text-muted" style="margin-bottom:var(--space-3);" data-i18n="adminDash.policyNote">
+          Status Terverifikasi hanya diberikan setelah pemeriksaan kelengkapan profil, lokasi, dan konfirmasi pengelola selesai.
         </p>
         <section class="stat-grid" aria-label="Ringkasan jumlah UMKM berdasarkan status">
           <div class="stat-card">
-            <p class="stat-card__label">Menunggu</p>
+            <p class="stat-card__label" data-i18n="adminDash.statPending">Menunggu</p>
             <p class="stat-card__value num-tabular" id="stat-pending">0</p>
           </div>
           <div class="stat-card">
-            <p class="stat-card__label">Terverifikasi</p>
+            <p class="stat-card__label" data-i18n="adminDash.statVerified">Terverifikasi</p>
             <p class="stat-card__value num-tabular" id="stat-verified">0</p>
           </div>
           <div class="stat-card">
-            <p class="stat-card__label">Ditolak</p>
+            <p class="stat-card__label" data-i18n="adminDash.statRejected">Ditolak</p>
             <p class="stat-card__value num-tabular" id="stat-rejected">0</p>
           </div>
           <div class="stat-card">
-            <p class="stat-card__label">Total</p>
+            <p class="stat-card__label" data-i18n="adminDash.statTotal">Total</p>
             <p class="stat-card__value num-tabular" id="stat-total">0</p>
           </div>
         </section>
@@ -74,23 +75,23 @@
         <section class="dashboard-panel" style="margin-bottom:var(--space-5);" aria-label="Filter antrian UMKM">
           <div class="filter-bar__controls" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));display:grid;gap:var(--space-3);">
             <div class="filter-group">
-              <label class="filter-group__label" for="admin-filter-status">Status</label>
+              <label class="filter-group__label" for="admin-filter-status" data-i18n="adminDash.filterStatus">Status</label>
               <select id="admin-filter-status" class="filter-select">
-                <option value="">Semua status</option>
-                <option value="pending">Menunggu verifikasi</option>
-                <option value="verified">Terverifikasi</option>
-                <option value="rejected">Ditolak</option>
+                <option value="" data-i18n="adminDash.allStatus">Semua status</option>
+                <option value="pending" data-i18n="card.pending">Menunggu Verifikasi</option>
+                <option value="verified" data-i18n="card.verified">Terverifikasi</option>
+                <option value="rejected" data-i18n="card.rejected">Ditolak</option>
               </select>
             </div>
             <div class="filter-group">
-              <label class="filter-group__label" for="admin-filter-category">Kategori</label>
+              <label class="filter-group__label" for="admin-filter-category" data-i18n="explorer.categoryLabel">Kategori</label>
               <select id="admin-filter-category" class="filter-select">
-                <option value="">Semua kategori</option>
+                <option value="" data-i18n="explorer.allCategories">Semua kategori</option>
               </select>
             </div>
             <div class="filter-group">
-              <label class="filter-group__label" for="admin-filter-q">Cari nama usaha / pemilik</label>
-              <input id="admin-filter-q" type="search" class="filter-select" placeholder="Ketik kata kunci…">
+              <label class="filter-group__label" for="admin-filter-q" data-i18n="adminDash.filterSearch">Cari nama usaha / pemilik</label>
+              <input id="admin-filter-q" type="search" class="filter-select" data-i18n-placeholder="adminDash.filterSearchPh" placeholder="Ketik kata kunci…">
             </div>
           </div>
         </section>
@@ -98,16 +99,16 @@
         <div class="dashboard-layout dashboard-layout--admin">
           <!-- Tabel antrian -->
           <section class="dashboard-panel" aria-labelledby="judul-tabel-antrian">
-            <h2 id="judul-tabel-antrian" class="dashboard-panel__title">Daftar Pengajuan</h2>
+            <h2 id="judul-tabel-antrian" class="dashboard-panel__title" data-i18n="adminDash.queueTitle">Daftar Pengajuan</h2>
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th scope="col">Usaha</th>
-                    <th scope="col">Kategori</th>
-                    <th scope="col">Pemilik</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Aksi</th>
+                    <th scope="col" data-i18n="adminDash.colBiz">Usaha</th>
+                    <th scope="col" data-i18n="adminDash.colCat">Kategori</th>
+                    <th scope="col" data-i18n="adminDash.colOwner">Pemilik</th>
+                    <th scope="col" data-i18n="adminDash.colStatus">Status</th>
+                    <th scope="col" data-i18n="adminDash.colAction">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="admin-queue-body"></tbody>
@@ -117,30 +118,30 @@
 
           <!-- Panel detail & keputusan -->
           <aside class="dashboard-panel" aria-labelledby="judul-panel-tinjau">
-            <h2 id="judul-panel-tinjau" class="dashboard-panel__title">Panel Tinjauan</h2>
+            <h2 id="judul-panel-tinjau" class="dashboard-panel__title" data-i18n="adminDash.panelTitle">Panel Tinjauan</h2>
             <div id="admin-detail-panel">
-              <p class="text-small text-muted">Pilih salah satu baris UMKM di tabel untuk melihat detail, lokasi peta, dan mengambil keputusan verifikasi.</p>
+              <p class="text-small text-muted" data-i18n="adminDash.panelHint">Pilih salah satu baris UMKM di tabel untuk melihat detail, lokasi peta, dan mengambil keputusan verifikasi.</p>
             </div>
           </aside>
         </div>
 
         <!-- Tambah kategori / kawasan ringkas -->
         <section class="dashboard-panel" style="margin-top:var(--space-5);" aria-labelledby="judul-master-data">
-          <h2 id="judul-master-data" class="dashboard-panel__title">Tambah Kategori / Kawasan</h2>
+          <h2 id="judul-master-data" class="dashboard-panel__title" data-i18n="adminDash.masterTitle">Tambah Kategori / Kawasan</h2>
           <div class="form-grid-2">
             <form id="add-category-form" class="form-stack">
               <div class="form-field">
-                <label class="form-label" for="new-cat-name">Nama kategori baru</label>
-                <input id="new-cat-name" type="text" class="form-control" required maxlength="80" placeholder="Mis. Aksesori">
+                <label class="form-label" for="new-cat-name" data-i18n="adminDash.newCatLabel">Nama kategori baru</label>
+                <input id="new-cat-name" type="text" class="form-control" required maxlength="80" data-i18n-placeholder="adminDash.newCatPh" placeholder="Mis. Aksesori">
               </div>
               <div>
-                <button type="submit" class="btn btn--secondary btn--sm">Tambah Kategori</button>
+                <button type="submit" class="btn btn--secondary btn--sm" data-i18n="adminDash.addCatBtn">Tambah Kategori</button>
               </div>
             </form>
             <form id="add-area-form" class="form-stack">
               <div class="form-field">
-                <label class="form-label" for="new-area-name">Nama kawasan baru</label>
-                <input id="new-area-name" type="text" class="form-control" required maxlength="100" placeholder="Mis. Prawirotaman II">
+                <label class="form-label" for="new-area-name" data-i18n="adminDash.newAreaLabel">Nama kawasan baru</label>
+                <input id="new-area-name" type="text" class="form-control" required maxlength="100" data-i18n-placeholder="adminDash.newAreaPh" placeholder="Mis. Prawirotaman II">
               </div>
               <div class="form-grid-2">
                 <div class="form-field">
@@ -153,7 +154,7 @@
                 </div>
               </div>
               <div>
-                <button type="submit" class="btn btn--secondary btn--sm">Tambah Kawasan</button>
+                <button type="submit" class="btn btn--secondary btn--sm" data-i18n="adminDash.addAreaBtn">Tambah Kawasan</button>
               </div>
             </form>
           </div>
@@ -164,7 +165,7 @@
 
   <footer class="site-footer">
     <div class="container site-footer__bottom" style="margin-top:0;border-top:0;padding-top:0;">
-      <p>&copy; <span data-current-year>2026</span> JogjaLoka · Panel Admin Verifikasi Prawirotaman.</p>
+      <p>&copy; <span data-current-year>2026</span> <span data-i18n="footer.dashAdmin">JogjaLoka · Panel Admin Verifikasi Prawirotaman.</span></p>
     </div>
   </footer>
 

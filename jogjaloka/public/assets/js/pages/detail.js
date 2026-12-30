@@ -3,6 +3,7 @@
  * dan F-04 (mini-peta Leaflet + tombol Rute Google Maps tanpa API key).
  */
 import { clearElement, el, initSiteChrome, qs } from '../core/dom.js';
+import { t, translateCategory } from '../core/i18n.js';
 import { umkmService } from '../services/umkm.js';
 import { createMapView } from '../components/mapView.js';
 import { createHoursTable } from '../components/hoursTable.js';
@@ -54,7 +55,7 @@ function buildGallery(umkm) {
     gallery.appendChild(el('p', {
       className: 'text-small text-muted',
       style: 'margin-top:var(--space-2);',
-      text: 'Menampilkan ilustrasi kategori netral — foto asli usaha belum diunggah oleh pengelola.',
+      text: t('detail.neutralCaption'),
     }));
   }
 
@@ -102,8 +103,8 @@ function renderDetail(umkm) {
   const safeVideoUrl = sanitizeHttpUrl(umkm.video_url);
 
   // Breadcrumb
-  const breadcrumb = el('nav', { className: 'breadcrumb', 'aria-label': 'Jejak navigasi' }, [
-    el('a', { href: './index.html', text: 'Beranda' }),
+  const breadcrumb = el('nav', { className: 'breadcrumb', 'aria-label': 'Breadcrumb' }, [
+    el('a', { href: './index.html', text: t('nav.home') }),
     el('span', { 'aria-hidden': 'true', text: '/' }),
     umkm.area_slug
       ? el('a', { href: `./index.html?area=${encodeURIComponent(umkm.area_slug)}`, text: umkm.area_name })
@@ -116,10 +117,10 @@ function renderDetail(umkm) {
   const isVerified = umkm.status === 'verified';
   const header = el('header', { className: 'detail-header' }, [
     el('div', { className: 'detail-header__badges' }, [
-      el('span', { className: 'badge badge--category', text: umkm.category_name || 'UMKM' }),
+      el('span', { className: 'badge badge--category', text: translateCategory(umkm.category_name, umkm.category_slug) || 'UMKM' }),
       el('span', {
         className: isVerified ? 'badge badge--verified' : 'badge badge--pending',
-        text: isVerified ? '✓ Terverifikasi' : 'Menunggu Verifikasi',
+        text: isVerified ? `✓ ${t('card.verified')}` : t('card.pending'),
       }),
       el('span', {
         className: openStatus.todayRange
@@ -136,19 +137,19 @@ function renderDetail(umkm) {
         href: routeUrl,
         target: '_blank',
         rel: 'noopener noreferrer',
-        text: 'Rute via Google Maps',
+        text: t('detail.routeBtn'),
       }),
       phoneHref
-        ? el('a', { className: 'btn btn--secondary', href: phoneHref, text: `Hubungi ${umkm.phone}` })
+        ? el('a', { className: 'btn btn--secondary', href: phoneHref, text: t('detail.callBtn', { phone: umkm.phone }) })
         : null,
-      el('a', { className: 'btn btn--ghost', href: './index.html', text: 'Kembali ke peta' }),
+      el('a', { className: 'btn btn--ghost', href: './index.html', text: t('common.backMap') }),
     ]),
   ]);
 
   // Kolom utama: galeri, deskripsi, produk
   const mainCol = el('div', { className: 'detail-main' }, [
     el('section', { className: 'detail-section', 'aria-labelledby': 'judul-galeri' }, [
-      el('h2', { id: 'judul-galeri', className: 'detail-section__title', text: 'Galeri & Profil' }),
+      el('h2', { id: 'judul-galeri', className: 'detail-section__title', text: t('detail.galleryHeading') }),
       buildGallery(umkm),
       el('p', {
         style: 'margin-top:var(--space-4);line-height:1.72;',
@@ -158,7 +159,7 @@ function renderDetail(umkm) {
         ? el('p', {
           className: 'text-small text-muted',
           style: 'margin-top:var(--space-3);padding:0.75rem 1rem;border-left:3px solid var(--color-warning);background:var(--color-bg-alt);border-radius:var(--radius-sm);',
-          text: 'Profil ini bersumber dari informasi publik dan masih menunggu pemeriksaan serta persetujuan resmi pengelola melalui sistem verifikasi.',
+          text: t('detail.pendingBanner'),
         })
         : null,
       safeVideoUrl
@@ -168,13 +169,13 @@ function renderDetail(umkm) {
             target: '_blank',
             rel: 'noopener noreferrer',
             className: 'btn btn--outline-primary btn--sm',
-            text: 'Lihat tautan video profil',
+            text: t('detail.videoLink'),
           }),
         ])
         : null,
     ]),
     el('section', { className: 'detail-section', 'aria-labelledby': 'judul-produk' }, [
-      el('h2', { id: 'judul-produk', className: 'detail-section__title', text: 'Produk & Harga' }),
+      el('h2', { id: 'judul-produk', className: 'detail-section__title', text: t('detail.productsHeading') }),
       createProductList(umkm.products),
     ]),
   ]);
@@ -185,19 +186,19 @@ function renderDetail(umkm) {
 
   const contactItems = [
     el('div', {}, [
-      el('dt', { text: 'Alamat Lengkap' }),
+      el('dt', { text: t('detail.addrLabel') }),
       el('dd', { text: umkm.address }),
     ]),
   ];
   if (umkm.area_name) {
     contactItems.push(el('div', {}, [
-      el('dt', { text: 'Kawasan' }),
+      el('dt', { text: t('detail.areaLabel') }),
       el('dd', { text: umkm.area_name }),
     ]));
   }
   if (umkm.phone) {
     contactItems.push(el('div', {}, [
-      el('dt', { text: 'Telepon / WhatsApp' }),
+      el('dt', { text: t('detail.phoneLabel') }),
       el('dd', {}, [
         phoneHref
           ? el('a', { href: phoneHref, text: umkm.phone })
@@ -206,32 +207,32 @@ function renderDetail(umkm) {
     ]));
   }
   contactItems.push(el('div', {}, [
-    el('dt', { text: 'Koordinat Lokasi' }),
+    el('dt', { text: t('detail.coordLabel') }),
     el('dd', {
       className: 'num-tabular',
       text: `${Number(umkm.latitude).toFixed(6)}, ${Number(umkm.longitude).toFixed(6)}`,
     }),
   ]));
 
-  const asideCol = el('aside', { className: 'detail-aside', 'aria-label': 'Informasi kunjungan' }, [
+  const asideCol = el('aside', { className: 'detail-aside', 'aria-label': t('detail.contactHeading') }, [
     el('section', { className: 'detail-section', 'aria-labelledby': 'judul-jam' }, [
-      el('h2', { id: 'judul-jam', className: 'detail-section__title', text: 'Jam Operasional (WIB)' }),
+      el('h2', { id: 'judul-jam', className: 'detail-section__title', text: `${t('detail.hoursHeading')} (WIB)` }),
       createHoursTable(umkm.operating_hours),
     ]),
     el('section', { className: 'detail-section', 'aria-labelledby': 'judul-kontak' }, [
-      el('h2', { id: 'judul-kontak', className: 'detail-section__title', text: 'Kontak & Lokasi' }),
+      el('h2', { id: 'judul-kontak', className: 'detail-section__title', text: t('detail.contactHeading') }),
       el('dl', { className: 'contact-list' }, contactItems),
     ]),
     el('figure', { className: 'map-figure', 'aria-labelledby': 'caption-mini-peta' }, [
       miniMapStatus,
       miniMapBox,
       el('figcaption', { className: 'map-figure__caption', id: 'caption-mini-peta' }, [
-        el('span', { className: 'map-figure__fig-label', text: 'Mini Peta' }),
+        el('span', { className: 'map-figure__fig-label', text: t('detail.mapFigLabel') }),
         el('a', {
           href: routeUrl,
           target: '_blank',
           rel: 'noopener noreferrer',
-          text: 'Buka rute Google Maps',
+          text: t('detail.routeBtn'),
         }),
       ]),
     ]),
@@ -278,6 +279,7 @@ async function bootstrap() {
       return;
     }
     renderDetail(umkm);
+    window.addEventListener('jogjaloka:langchange', () => renderDetail(umkm));
   } catch (err) {
     console.error(err);
     renderState(

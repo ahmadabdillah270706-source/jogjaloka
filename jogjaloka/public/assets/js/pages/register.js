@@ -3,6 +3,7 @@
  */
 import { BASE_PATH } from '../config.js';
 import { initSiteChrome, qs } from '../core/dom.js';
+import { t } from '../core/i18n.js';
 import { fetchSession } from '../core/session.js';
 import { authService } from '../services/auth.js';
 import { isEmail, isMinLength } from '../utils/validate.js';
@@ -59,38 +60,38 @@ form?.addEventListener('submit', async (event) => {
   let valid = true;
 
   if (!isMinLength(name, 3)) {
-    showFieldError(nameInput, nameErr, 'Nama lengkap minimal 3 karakter.');
+    showFieldError(nameInput, nameErr, t('auth.regErrName'));
     valid = false;
   }
   if (!isEmail(email)) {
-    showFieldError(emailInput, emailErr, 'Alamat email tidak valid.');
+    showFieldError(emailInput, emailErr, t('auth.regErrEmail'));
     valid = false;
   }
   if (!isMinLength(password, 8)) {
-    showFieldError(passInput, passErr, 'Kata sandi minimal 8 karakter.');
+    showFieldError(passInput, passErr, t('auth.regErrPass'));
     valid = false;
   }
 
   if (!valid) {
-    summaryErr.textContent = 'Mohon periksa kembali isian yang ditandai.';
+    summaryErr.textContent = t('auth.regErrFailed');
     summaryErr.hidden = false;
     return;
   }
 
   submitBtn.disabled = true;
-  submitBtn.textContent = 'Mendaftarkan akun…';
+  submitBtn.textContent = t('auth.regLoading');
 
   try {
     await authService.register({ name, email, phone, password });
     window.location.replace(`${BASE_PATH}/dashboard/umkm.html`);
   } catch (err) {
-    summaryErr.textContent = err.message || 'Gagal mendaftar. Silakan coba lagi.';
+    summaryErr.textContent = err.message || t('auth.regErrFailed');
     summaryErr.hidden = false;
     if (err.fields?.name) showFieldError(nameInput, nameErr, err.fields.name);
     if (err.fields?.email) showFieldError(emailInput, emailErr, err.fields.email);
     if (err.fields?.password) showFieldError(passInput, passErr, err.fields.password);
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Buat Akun Pelaku UMKM';
+    submitBtn.textContent = t('auth.regBtn');
   }
 });

@@ -4,6 +4,7 @@
  */
 import { BASE_PATH } from '../config.js';
 import { el } from '../core/dom.js';
+import { t, translateCategory } from '../core/i18n.js';
 import {
   formatDistance,
   formatRupiah,
@@ -53,14 +54,14 @@ export function createUmkmCard(umkm, { onHighlight } = {}) {
     areaParts.push(formatDistance(umkm.distance_km));
   }
   if (status.todayRange && status.todayRange !== 'Tutup') {
-    areaParts.push(status.isOpen ? 'Buka' : 'Tutup');
+    areaParts.push(status.isOpen ? t('card.open') : t('card.closed'));
   } else if (status.todayRange === 'Tutup') {
-    areaParts.push('Tutup hari ini');
+    areaParts.push(t('card.closedToday'));
   }
 
   const priceText = Number.isFinite(Number(umkm.min_price)) && Number(umkm.min_price) > 0
-    ? `Mulai ${formatRupiah(umkm.min_price)}`
-    : 'Lihat produk';
+    ? t('card.fromPrice', { price: formatRupiah(umkm.min_price) })
+    : t('card.seeProducts');
 
   const card = el('article', {
     className: 'umkm-card',
@@ -73,21 +74,21 @@ export function createUmkmCard(umkm, { onHighlight } = {}) {
   const statusPill = isVerified
     ? el('span', { className: 'umkm-card__pill umkm-card__pill--verified' }, [
       createCheckIcon(),
-      'Terverifikasi',
+      t('card.verified'),
     ])
-    : el('span', { className: 'umkm-card__pill umkm-card__pill--pending', text: 'Menunggu Verifikasi' });
+    : el('span', { className: 'umkm-card__pill umkm-card__pill--pending', text: t('card.pending') });
 
   const media = el('div', { className: 'umkm-card__media' }, [
     el('img', {
       className: 'umkm-card__img',
       src: resolveAssetUrl(umkm.cover_photo),
-      alt: umkm.cover_alt || `Ilustrasi kategori — foto usaha belum tersedia untuk ${umkm.name}`,
+      alt: umkm.cover_alt || umkm.name,
       width: 640,
       height: 480,
       loading: 'lazy',
     }),
     el('div', { className: 'umkm-card__media-badges' }, [
-      el('span', { className: 'umkm-card__pill', text: umkm.category_name || 'UMKM' }),
+      el('span', { className: 'umkm-card__pill', text: translateCategory(umkm.category_name, umkm.category_slug) || 'UMKM' }),
       statusPill,
     ]),
   ]);
@@ -95,8 +96,8 @@ export function createUmkmCard(umkm, { onHighlight } = {}) {
   const locateBtn = el('button', {
     type: 'button',
     className: 'umkm-card__locate-btn',
-    text: 'Sorot di peta',
-    'aria-label': `Sorot lokasi ${umkm.name} di peta`,
+    text: t('card.locate'),
+    'aria-label': `${t('card.locate')}: ${umkm.name}`,
     onClick: () => {
       if (typeof onHighlight === 'function') onHighlight(umkm.id);
     },
@@ -105,7 +106,7 @@ export function createUmkmCard(umkm, { onHighlight } = {}) {
   const arrowLink = el('a', {
     className: 'umkm-card__arrow-btn',
     href: detailUrl,
-    'aria-label': `Lihat detail ${umkm.name}`,
+    'aria-label': `${t('card.detail')}: ${umkm.name}`,
   }, [createArrowIcon()]);
 
   const body = el('div', { className: 'umkm-card__body' }, [

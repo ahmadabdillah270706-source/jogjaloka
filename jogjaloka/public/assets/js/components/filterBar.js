@@ -2,6 +2,7 @@
  * Komponen sinkronisasi filter kategori, kawasan, kata kunci, chip cepat, & tombol "Dekat saya".
  */
 import { clearElement, el, qs } from '../core/dom.js';
+import { t, translateCategory } from '../core/i18n.js';
 import { debounce } from '../utils/debounce.js';
 
 export function initFilterBar({ categories = [], areas = [], initialState = {}, onChange, onNearby, onReset }) {
@@ -13,29 +14,71 @@ export function initFilterBar({ categories = [], areas = [], initialState = {}, 
   const nearbyBtn = qs('#btn-nearby');
   const resetBtn = qs('#btn-reset-filter');
 
-  if (categorySelect) {
-    clearElement(categorySelect);
-    categorySelect.appendChild(el('option', { value: '', text: 'Semua kategori' }));
-    for (const cat of categories) {
-      categorySelect.appendChild(el('option', { value: cat.slug, text: cat.name }));
+  function renderOptions() {
+    const prevCat = categorySelect ? categorySelect.value : (initialState.category || '');
+    const prevArea = areaSelect ? areaSelect.value : (initialState.area || '');
+
+    if (categorySelect) {
+      clearElement(categorySelect);
+      categorySelect.appendChild(el('option', { value: '', text: t('explorer.allCategories') }));
+      for (const cat of categories) {
+        categorySelect.appendChild(el('option', { value: cat.slug, text: translateCategory(cat.name, cat.slug) }));
+      }
+      categorySelect.value = prevCat;
     }
-    categorySelect.value = initialState.category || '';
+
+    if (areaSelect) {
+      clearElement(areaSelect);
+      if (areas.length <= 1) {
+        const onlyArea = areas[0] || { slug: 'prawirotaman', name: 'Prawirotaman' };
+        areaSelect.appendChild(el('option', {
+          value: onlyArea.slug,
+          text: `${onlyArea.name} (${t('explorer.areaScopeSuffix')})`,
+        }));
+        areaSelect.value = onlyArea.slug;
+      } else {
+        areaSelect.appendChild(el('option', { value: '', text: t('explorer.allAreas') }));
+        for (const area of areas) {
+          areaSelect.appendChild(el('option', { value: area.slug, text: area.name }));
+        }
+        areaSelect.value = prevArea;
+      }
+    }
   }
 
-  if (areaSelect) {
-    clearElement(areaSelect);
-    if (areas.length <= 1) {
-      const onlyArea = areas[0] || { slug: 'prawirotaman', name: 'Prawirotaman' };
-      areaSelect.appendChild(el('option', { value: onlyArea.slug, text: `${onlyArea.name} (cakupan proyek)` }));
-      areaSelect.value = onlyArea.slug;
-    } else {
-      areaSelect.appendChild(el('option', { value: '', text: 'Semua kawasan' }));
-      for (const area of areas) {
-        areaSelect.appendChild(el('option', { value: area.slug, text: area.name }));
-      }
-      areaSelect.value = initialState.area || '';
+  function renderChips(activeSlug = '') {
+    if (!chipRow) return;
+    clearElement(chipRow);
+    chipRow.appendChild(el('button', {
+      type: 'button',
+      className: 'chip',
+      dataset: { slug: '' },
+      'aria-pressed': String(!activeSlug),
+      text: t('explorer.chipAll'),
+    }));
+
+    for (const cat of categories) {
+      chipRow.appendChild(el('button', {
+        type: 'button',
+        className: 'chip',
+        dataset: { slug: cat.slug },
+        'aria-pressed': String(activeSlug === cat.slug),
+        text: translateCategory(cat.name, cat.slug),
+      }));
     }
   }
+
+  renderOptions();
+  renderChips(initialState.category || '');
+
+  window.addEventListener('jogjaloka:langchange', () => {
+    renderOptions();
+    renderChips(categorySelect ? categorySelect.value : '');
+    if (nearbyBtn) {
+      const label = nearbyBtn.querySelector('span');
+      if (label && !nearbyBtn.disabled) label.textContent = t('explorer.nearby');
+    }
+  });
 
   if (queryInput) {
     queryInput.value = initialState.q || '';
@@ -50,26 +93,6 @@ export function initFilterBar({ categories = [], areas = [], initialState = {}, 
   }
 
   if (chipRow) {
-    clearElement(chipRow);
-    const allChip = el('button', {
-      type: 'button',
-      className: 'chip',
-      dataset: { slug: '' },
-      'aria-pressed': String(!(initialState.category)),
-      text: 'Semua',
-    });
-    chipRow.appendChild(allChip);
-
-    for (const cat of categories) {
-      chipRow.appendChild(el('button', {
-        type: 'button',
-        className: 'chip',
-        dataset: { slug: cat.slug },
-        'aria-pressed': String(initialState.category === cat.slug),
-        text: cat.name,
-      }));
-    }
-
     chipRow.addEventListener('click', (event) => {
       const btn = event.target.closest('.chip');
       if (!btn) return;
@@ -152,7 +175,7 @@ export function initFilterBar({ categories = [], areas = [], initialState = {}, 
       if (!nearbyBtn) return;
       nearbyBtn.disabled = loading;
       const label = nearbyBtn.querySelector('span');
-      if (label) label.textContent = loading ? 'Mencari lokasi…' : 'Dekat saya';
+      if (label) label.textContent = loading ? t('explorer.nearbyLoading') : t('explorer.nearby');
     },
   };
 }

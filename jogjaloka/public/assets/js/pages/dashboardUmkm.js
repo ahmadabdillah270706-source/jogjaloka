@@ -7,13 +7,14 @@
  */
 import { BASE_PATH, CONFIG } from '../config.js';
 import { clearElement, el, initSiteChrome, qs } from '../core/dom.js';
+import { t, translateCategory } from '../core/i18n.js';
 import { requireRole } from '../core/guard.js';
 import { authService } from '../services/auth.js';
 import { umkmService } from '../services/umkm.js';
 import { productService } from '../services/product.js';
 import { createMapView } from '../components/mapView.js';
 import { showToast } from '../components/toast.js';
-import { DAY_NAMES, formatRupiah } from '../utils/format.js';
+import { formatRupiah, getDayName } from '../utils/format.js';
 import { isMinLength, isRequired, isValidCoord, isValidOptionalUrl } from '../utils/validate.js';
 
 initSiteChrome();
@@ -59,9 +60,9 @@ let myUmkm = [];
 let selectedUmkmId = null;
 
 function statusBadge(status) {
-  if (status === 'verified') return el('span', { className: 'badge badge--verified', text: '✓ Terverifikasi' });
-  if (status === 'rejected') return el('span', { className: 'badge badge--rejected', text: '✕ Ditolak' });
-  return el('span', { className: 'badge badge--pending', text: 'Menunggu Verifikasi' });
+  if (status === 'verified') return el('span', { className: 'badge badge--verified', text: `✓ ${t('card.verified')}` });
+  if (status === 'rejected') return el('span', { className: 'badge badge--rejected', text: `✕ ${t('card.rejected')}` });
+  return el('span', { className: 'badge badge--pending', text: t('card.pending') });
 }
 
 function renderHoursEditor(hours = []) {
@@ -74,14 +75,14 @@ function renderHoursEditor(hours = []) {
       type: 'time',
       id: `hour-open-${d}`,
       value: existing.open_time || '09:00',
-      'aria-label': `Jam buka hari ${DAY_NAMES[d]}`,
+      'aria-label': `${getDayName(d)} open`,
       disabled: Boolean(existing.is_closed),
     });
     const closeInput = el('input', {
       type: 'time',
       id: `hour-close-${d}`,
       value: existing.close_time || '17:00',
-      'aria-label': `Jam tutup hari ${DAY_NAMES[d]}`,
+      'aria-label': `${getDayName(d)} close`,
       disabled: Boolean(existing.is_closed),
     });
     const closedInput = el('input', {
@@ -95,16 +96,16 @@ function renderHoursEditor(hours = []) {
     });
 
     hoursEditor.appendChild(el('div', { className: 'hours-editor__row', dataset: { day: String(d) } }, [
-      el('span', { className: 'hours-editor__day', text: DAY_NAMES[d] }),
+      el('span', { className: 'hours-editor__day', text: getDayName(d) }),
       el('div', { className: 'hours-editor__times' }, [
         openInput,
-        el('span', { text: 's.d.' }),
+        el('span', { text: '–' }),
         closeInput,
         el('span', { className: 'text-small text-muted', text: 'WIB' }),
       ]),
       el('label', { className: 'checkbox-inline' }, [
         closedInput,
-        el('span', { text: 'Libur' }),
+        el('span', { text: t('umkmDash.holiday') }),
       ]),
     ]));
   }
@@ -136,25 +137,25 @@ function renderStatusBanner(umkm) {
 
   if (umkm.status === 'rejected') {
     statusBanner.className = 'rejection-banner';
-    statusBanner.appendChild(el('strong', { text: 'Pendaftaran ditolak Admin Dinas.' }));
+    statusBanner.appendChild(el('strong', { text: t('umkmDash.bannerRejectedTitle') }));
     statusBanner.appendChild(el('p', {
       style: 'margin-top:0.35rem;',
-      text: note ? `Catatan: ${note}` : 'Silakan perbaiki profil usaha lalu simpan kembali untuk mengajukan ulang.',
+      text: note ? t('umkmDash.notePrefix', { note }) : t('umkmDash.bannerRejectedFallback'),
     }));
   } else if (umkm.status === 'pending') {
     statusBanner.className = 'pending-banner';
-    statusBanner.appendChild(el('strong', { text: 'Status: Menunggu verifikasi Admin Dinas.' }));
+    statusBanner.appendChild(el('strong', { text: t('umkmDash.bannerPendingTitle') }));
     statusBanner.appendChild(el('p', {
       style: 'margin-top:0.35rem;',
-      text: 'Usaha tampil di direktori publik dengan lencana Menunggu Verifikasi hingga diperiksa dan disetujui oleh pengelola.',
+      text: t('umkmDash.bannerPendingDesc'),
     }));
   } else if (umkm.status === 'verified') {
     statusBanner.className = 'state-box state-box--info';
-    statusBanner.appendChild(el('strong', { text: '✓ Usaha telah diverifikasi dan tampil sebagai Terverifikasi di peta publik.' }));
+    statusBanner.appendChild(el('strong', { text: t('umkmDash.bannerVerifiedTitle') }));
     statusBanner.appendChild(el('a', {
       className: 'btn btn--outline-primary btn--sm',
       href: `${BASE_PATH}/umkm.html?id=${encodeURIComponent(umkm.id)}`,
-      text: 'Lihat halaman publik',
+      text: t('umkmDash.bannerViewPublic'),
     }));
   }
 }
@@ -164,7 +165,7 @@ function renderOwnerList() {
   if (myUmkm.length === 0) {
     listWrap.appendChild(el('p', {
       className: 'text-small text-muted',
-      text: 'Belum ada usaha terdaftar. Isi formulir di samping untuk mengajukan usaha pertama Anda.',
+      text: t('umkmDash.emptyList'),
     }));
     return;
   }
@@ -176,7 +177,7 @@ function renderOwnerList() {
       onClick: () => selectUmkm(item),
     }, [
       el('strong', { text: item.name }),
-      el('span', { className: 'text-small text-muted', text: item.category_name || '' }),
+      el('span', { className: 'text-small text-muted', text: translateCategory(item.category_name, item.category_slug) }),
       statusBadge(item.status),
     ]);
     listWrap.appendChild(btn);
@@ -189,7 +190,7 @@ function resetProductForm() {
   prodPriceInput.value = '';
   prodDescInput.value = '';
   prodAvailInput.checked = true;
-  prodSubmitBtn.textContent = 'Tambah Produk';
+  prodSubmitBtn.textContent = t('umkmDash.prodAdd');
   prodCancelBtn.hidden = true;
 }
 
@@ -198,7 +199,7 @@ function renderProducts(products = []) {
   if (!Array.isArray(products) || products.length === 0) {
     productListWrap.appendChild(el('p', {
       className: 'text-small text-muted',
-      text: 'Belum ada produk. Tambahkan produk pertama melalui formulir di atas.',
+      text: t('umkmDash.prodEmpty'),
     }));
     return;
   }
@@ -209,7 +210,7 @@ function renderProducts(products = []) {
         el('strong', { text: prod.name }),
         el('p', {
           className: 'text-small text-muted num-tabular',
-          text: `${formatRupiah(prod.price)}${prod.is_available ? '' : ' · Stok kosong'}`,
+          text: `${formatRupiah(prod.price)}${prod.is_available ? '' : ` · ${t('umkmDash.prodOut')}`}`,
         }),
         prod.description ? el('p', { className: 'text-small text-muted', text: prod.description }) : null,
       ]),
@@ -217,14 +218,14 @@ function renderProducts(products = []) {
         el('button', {
           type: 'button',
           className: 'btn btn--secondary btn--sm',
-          text: 'Ubah',
+          text: t('common.edit'),
           onClick: () => {
             prodIdInput.value = String(prod.id);
             prodNameInput.value = prod.name;
             prodPriceInput.value = String(prod.price);
             prodDescInput.value = prod.description || '';
             prodAvailInput.checked = Boolean(prod.is_available);
-            prodSubmitBtn.textContent = 'Simpan Produk';
+            prodSubmitBtn.textContent = t('umkmDash.prodSave');
             prodCancelBtn.hidden = false;
             prodNameInput.focus();
           },
@@ -233,7 +234,7 @@ function renderProducts(products = []) {
           type: 'button',
           className: 'btn btn--ghost btn--sm',
           style: 'color:var(--color-error);',
-          text: 'Hapus',
+          text: t('common.delete'),
           onClick: async () => {
             if (!window.confirm(`Hapus produk "${prod.name}"?`)) return;
             try {
@@ -274,7 +275,7 @@ function selectUmkm(umkm) {
     const [defLat, defLng] = CONFIG.defaultMapCenter;
     setFormCoords(defLat, defLng);
     renderHoursEditor([]);
-    umkmSubmit.textContent = 'Simpan & Ajukan Verifikasi';
+    umkmSubmit.textContent = t('umkmDash.submitNew');
     photoPanel.hidden = true;
     productPanel.hidden = true;
     if (pickerMap) pickerMap.setDraggablePin(defLat, defLng, setFormCoords);
@@ -290,7 +291,7 @@ function selectUmkm(umkm) {
   videoInput.value = umkm.video_url || '';
   setFormCoords(umkm.latitude, umkm.longitude);
   renderHoursEditor(umkm.operating_hours || []);
-  umkmSubmit.textContent = 'Simpan Perubahan Usaha';
+  umkmSubmit.textContent = t('umkmDash.submitEdit');
   photoPanel.hidden = false;
   productPanel.hidden = false;
   renderProducts(umkm.products || []);
@@ -353,17 +354,17 @@ umkmForm?.addEventListener('submit', async (event) => {
   };
 
   if (!isRequired(payload.name) || !payload.category_id || !isMinLength(payload.description, 15) || !isRequired(payload.address)) {
-    formError.textContent = 'Lengkapi nama usaha, kategori, alamat, dan deskripsi minimal 15 karakter.';
+    formError.textContent = t('umkmDash.errRequired');
     formError.hidden = false;
     return;
   }
   if (!isValidCoord(payload.latitude, payload.longitude)) {
-    formError.textContent = 'Koordinat lokasi tidak valid. Geser pin pada peta.';
+    formError.textContent = t('umkmDash.errCoord');
     formError.hidden = false;
     return;
   }
   if (!isValidOptionalUrl(payload.video_url)) {
-    formError.textContent = 'Tautan video profil harus diawali http:// atau https://.';
+    formError.textContent = t('umkmDash.errVideo');
     formError.hidden = false;
     return;
   }
@@ -459,7 +460,7 @@ async function bootstrap() {
   const user = await requireRole(['pelaku_umkm', 'admin_dinas']);
   if (!user) return;
 
-  welcomeNode.textContent = `Masuk sebagai ${user.name} (${user.email})`;
+  welcomeNode.textContent = t('umkmDash.welcome', { name: user.name, email: user.email });
   guardState.hidden = true;
   contentWrap.hidden = false;
 
@@ -468,21 +469,44 @@ async function bootstrap() {
     umkmService.getAreas(),
   ]);
 
-  clearElement(catSelect);
-  catSelect.appendChild(el('option', { value: '', text: 'Pilih kategori' }));
-  categories.forEach((c) => catSelect.appendChild(el('option', { value: String(c.id), text: c.name })));
+  const populateSelects = () => {
+    const prevCat = catSelect.value;
+    const prevArea = areaSelect.value;
+    clearElement(catSelect);
+    catSelect.appendChild(el('option', { value: '', text: t('explorer.categoryLabel') }));
+    categories.forEach((c) => catSelect.appendChild(el('option', { value: String(c.id), text: translateCategory(c.name, c.slug) })));
+    if (prevCat) catSelect.value = prevCat;
 
-  clearElement(areaSelect);
-  if (areas.length <= 1) {
-    const onlyArea = areas[0];
-    if (onlyArea) {
-      areaSelect.appendChild(el('option', { value: String(onlyArea.id), text: `${onlyArea.name} (cakupan proyek)` }));
-      areaSelect.value = String(onlyArea.id);
+    clearElement(areaSelect);
+    if (areas.length <= 1) {
+      const onlyArea = areas[0];
+      if (onlyArea) {
+        areaSelect.appendChild(el('option', { value: String(onlyArea.id), text: `${onlyArea.name} (${t('explorer.areaScopeSuffix')})` }));
+        areaSelect.value = String(onlyArea.id);
+      }
+    } else {
+      areaSelect.appendChild(el('option', { value: '', text: t('explorer.allAreas') }));
+      areas.forEach((a) => areaSelect.appendChild(el('option', { value: String(a.id), text: a.name })));
+      if (prevArea) areaSelect.value = prevArea;
     }
-  } else {
-    areaSelect.appendChild(el('option', { value: '', text: 'Tidak dipilih / lainnya' }));
-    areas.forEach((a) => areaSelect.appendChild(el('option', { value: String(a.id), text: a.name })));
-  }
+  };
+  populateSelects();
+
+  window.addEventListener('jogjaloka:langchange', () => {
+    welcomeNode.textContent = t('umkmDash.welcome', { name: user.name, email: user.email });
+    populateSelects();
+    const cur = myUmkm.find((u) => Number(u.id) === Number(selectedUmkmId)) || null;
+    renderOwnerList();
+    renderStatusBanner(cur);
+    renderHoursEditor(readHoursEditor());
+    if (cur) {
+      renderProducts(cur.products || []);
+      umkmSubmit.textContent = t('umkmDash.submitEdit');
+    } else {
+      umkmSubmit.textContent = t('umkmDash.submitNew');
+    }
+    prodSubmitBtn.textContent = prodIdInput.value ? t('umkmDash.prodSave') : t('umkmDash.prodAdd');
+  });
 
   pickerMap = createMapView(qs('#picker-map'), {
     center: CONFIG.defaultMapCenter,

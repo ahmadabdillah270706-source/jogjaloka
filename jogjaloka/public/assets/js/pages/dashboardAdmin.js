@@ -8,6 +8,7 @@
  */
 import { BASE_PATH } from '../config.js';
 import { clearElement, el, initSiteChrome, qs } from '../core/dom.js';
+import { t, translateCategory } from '../core/i18n.js';
 import { requireRole } from '../core/guard.js';
 import { authService } from '../services/auth.js';
 import { adminService } from '../services/admin.js';
@@ -39,16 +40,16 @@ let queueItems = [];
 let selectedId = null;
 
 function statusBadge(status) {
-  if (status === 'verified') return el('span', { className: 'badge badge--verified', text: '✓ Terverifikasi' });
-  if (status === 'rejected') return el('span', { className: 'badge badge--rejected', text: '✕ Ditolak' });
-  return el('span', { className: 'badge badge--pending', text: 'Menunggu' });
+  if (status === 'verified') return el('span', { className: 'badge badge--verified', text: `✓ ${t('card.verified')}` });
+  if (status === 'rejected') return el('span', { className: 'badge badge--rejected', text: `✕ ${t('card.rejected')}` });
+  return el('span', { className: 'badge badge--pending', text: t('card.pending') });
 }
 
 function renderQueue() {
   clearElement(queueBody);
   if (queueItems.length === 0) {
     queueBody.appendChild(el('tr', {}, [
-      el('td', { colSpan: 5, className: 'text-small text-muted', text: 'Tidak ada data UMKM yang sesuai filter.' }),
+      el('td', { colSpan: 5, className: 'text-small text-muted', text: t('adminDash.emptyQueue') }),
     ]));
     return;
   }
@@ -59,14 +60,14 @@ function renderQueue() {
         el('strong', { text: item.name }),
         el('div', { className: 'text-small text-muted', text: item.area_name || '—' }),
       ]),
-      el('td', { text: item.category_name }),
+      el('td', { text: translateCategory(item.category_name, item.category_slug) }),
       el('td', { text: item.owner_name || '—' }),
       el('td', {}, [statusBadge(item.status)]),
       el('td', {}, [
         el('button', {
           type: 'button',
           className: 'btn btn--secondary btn--sm',
-          text: 'Tinjau',
+          text: t('adminDash.reviewBtn'),
           onClick: () => openDetail(item.id),
         }),
       ]),
@@ -81,7 +82,7 @@ function renderDetailPanel(umkm) {
   const noteInput = el('textarea', {
     id: 'verify-note',
     className: 'form-control',
-    placeholder: 'Wajib diisi saat menolak (minimal 5 karakter), opsional saat menyetujui.',
+    placeholder: t('adminDash.notePh'),
     rows: 3,
     'aria-describedby': 'verify-note-err',
   });
@@ -91,13 +92,13 @@ function renderDetailPanel(umkm) {
   const approveBtn = el('button', {
     type: 'button',
     className: 'btn btn--indigo btn--sm',
-    text: 'Setujui & Publikasikan',
+    text: t('adminDash.approveBtn'),
   });
 
   const rejectBtn = el('button', {
     type: 'button',
     className: 'btn btn--primary btn--sm',
-    text: 'Tolak Pendaftaran',
+    text: t('adminDash.rejectBtn'),
   });
 
   async function submitDecision(decision) {
@@ -105,7 +106,7 @@ function renderDetailPanel(umkm) {
     noteInput.removeAttribute('aria-invalid');
     const note = noteInput.value.trim();
     if (decision === 'rejected' && note.length < 5) {
-      actionError.textContent = 'Catatan wajib diisi minimal 5 karakter saat menolak pendaftaran.';
+      actionError.textContent = t('adminDash.noteErr');
       actionError.hidden = false;
       noteInput.setAttribute('aria-invalid', 'true');
       noteInput.focus();
@@ -140,10 +141,10 @@ function renderDetailPanel(umkm) {
   const verifItems = (umkm.verifications || []).map((v) =>
     el('li', { className: 'verif-log__item' }, [
       el('div', { style: 'display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;' }, [
-        el('strong', { text: v.decision === 'verified' ? 'Disetujui' : 'Ditolak' }),
+        el('strong', { text: v.decision === 'verified' ? t('adminDash.logApproved') : t('adminDash.logRejected') }),
         el('span', { className: 'text-small text-muted num-tabular', text: v.decided_at }),
       ]),
-      el('p', { className: 'text-small text-muted', text: `Oleh: ${v.admin_name}` }),
+      el('p', { className: 'text-small text-muted', text: t('adminDash.logBy', { name: v.admin_name }) }),
       v.note ? el('p', { style: 'margin-top:0.25rem;', text: v.note }) : null,
     ])
   );
@@ -155,35 +156,35 @@ function renderDetailPanel(umkm) {
   detailPanel.appendChild(el('div', { className: 'form-stack' }, [
     el('div', { style: 'display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;' }, [
       statusBadge(umkm.status),
-      el('span', { className: 'badge badge--category', text: umkm.category_name }),
+      el('span', { className: 'badge badge--category', text: translateCategory(umkm.category_name, umkm.category_slug) }),
     ]),
     el('h3', { style: 'font-size:1.55rem;', text: umkm.name }),
     el('p', { className: 'text-small text-muted', text: umkm.address }),
     el('p', { className: 'text-small', text: umkm.description }),
     el('div', { className: 'text-small text-muted' }, [
-      el('p', { text: `Pemilik: ${umkm.owner_name || '—'} (${umkm.owner_email || '—'})` }),
-      el('p', { text: `Telepon: ${umkm.phone || '—'}` }),
-      el('p', { className: 'num-tabular', text: `Koordinat: ${Number(umkm.latitude).toFixed(6)}, ${Number(umkm.longitude).toFixed(6)}` }),
+      el('p', { text: t('adminDash.ownerLabel', { name: umkm.owner_name || '—', email: umkm.owner_email || '—' }) }),
+      el('p', { text: t('adminDash.phoneLabel', { phone: umkm.phone || '—' }) }),
+      el('p', { className: 'num-tabular', text: t('adminDash.coordLabel', { lat: Number(umkm.latitude).toFixed(6), lng: Number(umkm.longitude).toFixed(6) }) }),
     ]),
     el('div', {}, [miniMapStatus, miniMapBox]),
     el('div', {}, [
-      el('h4', { style: 'font-size:1rem;margin-bottom:0.25rem;', text: `Produk (${productsSummary.length})` }),
+      el('h4', { style: 'font-size:1rem;margin-bottom:0.25rem;', text: t('adminDash.productsTitle', { count: productsSummary.length }) }),
       productsSummary.length
         ? el('ul', { style: 'padding-left:1.1rem;' }, productsSummary)
-        : el('p', { className: 'text-small text-muted', text: 'Belum ada produk.' }),
+        : el('p', { className: 'text-small text-muted', text: t('adminDash.noProducts') }),
     ]),
     el('hr', { className: 'editorial-rule', style: 'margin-block:0.5rem;' }),
     el('div', { className: 'form-field' }, [
-      el('label', { className: 'form-label', htmlFor: 'verify-note', text: 'Catatan Verifikasi / Alasan Penolakan' }),
+      el('label', { className: 'form-label', htmlFor: 'verify-note', text: t('adminDash.noteLabel') }),
       noteInput,
       actionError,
     ]),
     el('div', { className: 'hero__actions' }, [approveBtn, rejectBtn]),
     el('div', { style: 'margin-top:var(--space-3);' }, [
-      el('h4', { style: 'font-size:1rem;margin-bottom:0.5rem;', text: 'Jejak Verifikasi' }),
+      el('h4', { style: 'font-size:1rem;margin-bottom:0.5rem;', text: t('adminDash.logTitle') }),
       verifItems.length
         ? el('ul', { className: 'verif-log' }, verifItems)
-        : el('p', { className: 'text-small text-muted', text: 'Belum ada riwayat verifikasi.' }),
+        : el('p', { className: 'text-small text-muted', text: t('adminDash.logEmpty') }),
     ]),
   ]));
 
@@ -230,8 +231,8 @@ async function refreshCategories() {
   const cats = await umkmService.getCategories();
   const prev = catFilter.value;
   clearElement(catFilter);
-  catFilter.appendChild(el('option', { value: '', text: 'Semua kategori' }));
-  cats.forEach((c) => catFilter.appendChild(el('option', { value: c.slug, text: c.name })));
+  catFilter.appendChild(el('option', { value: '', text: t('explorer.allCategories') }));
+  cats.forEach((c) => catFilter.appendChild(el('option', { value: c.slug, text: translateCategory(c.name, c.slug) })));
   catFilter.value = prev;
 }
 
@@ -284,7 +285,7 @@ async function bootstrap() {
   const user = await requireRole(['admin_dinas']);
   if (!user) return;
 
-  welcomeNode.textContent = `Masuk sebagai ${user.name} (${user.email})`;
+  welcomeNode.textContent = t('umkmDash.welcome', { name: user.name, email: user.email });
   guardState.hidden = true;
   contentWrap.hidden = false;
 
@@ -294,6 +295,15 @@ async function bootstrap() {
   if (firstPending) {
     await openDetail(firstPending.id);
   }
+
+  window.addEventListener('jogjaloka:langchange', () => {
+    welcomeNode.textContent = t('umkmDash.welcome', { name: user.name, email: user.email });
+    refreshCategories().catch(() => {});
+    renderQueue();
+    if (selectedId) {
+      openDetail(selectedId).catch(() => {});
+    }
+  });
 }
 
 bootstrap().catch((err) => {

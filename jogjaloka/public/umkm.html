@@ -10,10 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="./assets/css/main.css">
+  <script>(function(){try{var t=localStorage.getItem('jogjaloka_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('jogjaloka_lang');if(l==='en'||l==='id')document.documentElement.lang=l;}catch(e){}})();</script>
   <script defer src="./assets/vendor/leaflet/leaflet.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+<body data-i18n-title="meta.detailTitle">
+  <a class="skip-link" href="#konten-utama" data-i18n="common.skipLink">Lewati ke konten utama</a>
 
   <header class="site-header">
     <div class="container site-header__bar">
@@ -21,7 +22,7 @@
         <img class="brand__mark" src="./assets/img/logo-jogjaloka.svg" alt="" width="38" height="38">
         <span class="brand__text">
           <span class="brand__name">JogjaLoka</span>
-          <span class="brand__tagline">UMKM Prawirotaman</span>
+          <span class="brand__tagline" data-i18n="common.brandTagline">UMKM Prawirotaman</span>
         </span>
       </a>
       <button
@@ -31,20 +32,21 @@
         aria-expanded="false"
         aria-controls="navigasi-utama"
         aria-label="Buka atau tutup menu navigasi"
+        data-i18n-aria="controls.navToggleAria"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16"/>
         </svg>
-        <span>Menu</span>
+        <span data-i18n="common.menu">Menu</span>
       </button>
       <nav class="site-nav" id="navigasi-utama" data-site-nav aria-label="Navigasi utama">
         <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="./index.html">Beranda</a></li>
-          <li><a class="site-nav__link" href="./index.html#jelajah-umkm">Jelajah Peta</a></li>
+          <li><a class="site-nav__link" href="./index.html" data-i18n="nav.home">Beranda</a></li>
+          <li><a class="site-nav__link" href="./index.html#jelajah-umkm" data-i18n="nav.explore">Jelajah Peta</a></li>
         </ul>
         <div class="site-nav__actions">
-          <a class="btn btn--secondary btn--sm" href="./masuk.html">Masuk</a>
-          <a class="btn btn--primary btn--sm" href="./daftar.html">Daftarkan Usaha</a>
+          <a class="btn btn--secondary btn--sm" href="./masuk.html" data-nav-auth data-i18n="nav.login">Masuk</a>
+          <a class="btn btn--primary btn--sm" href="./daftar.html" data-nav-register data-i18n="nav.register">Daftarkan Usaha</a>
         </div>
       </nav>
     </div>
@@ -53,8 +55,8 @@
   <main id="konten-utama" class="section">
     <div class="container" id="detail-root">
       <div class="state-box" role="status" aria-live="polite">
-        <p class="eyebrow">Memuat</p>
-        <p class="state-box__text">Mengambil informasi lengkap UMKM…</p>
+        <p class="eyebrow" data-i18n="common.loading">Memuat</p>
+        <p class="state-box__text" data-i18n="detail.loading">Mengambil informasi lengkap UMKM…</p>
       </div>
     </div>
   </main>
@@ -62,7 +64,7 @@
   <footer class="site-footer">
     <div class="container site-footer__bottom" style="margin-top:0;border-top:0;padding-top:0;">
       <p>&copy; <span data-current-year>2026</span> JogjaLoka · Kelompok 9 SIF302.</p>
-      <p>Direktori UMKM kawasan Prawirotaman, Yogyakarta.</p>
+      <p data-i18n="footer.subRight">Direktori UMKM kawasan Prawirotaman, Yogyakarta.</p>
     </div>
   </footer>
 

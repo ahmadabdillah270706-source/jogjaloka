@@ -11,6 +11,7 @@
  */
 import { BASE_PATH, CONFIG } from '../config.js';
 import { el, clearElement } from '../core/dom.js';
+import { t, translateCategory } from '../core/i18n.js';
 import { formatDistance, buildRouteUrl } from '../utils/format.js';
 
 function createIcons(L) {
@@ -39,15 +40,15 @@ function createIcons(L) {
 function buildPopupNode(umkm, detailHref) {
   const wrap = el('div', { className: 'jl-popup' });
   wrap.appendChild(el('h3', { className: 'jl-popup__title', text: umkm.name }));
-  const statusLabel = umkm.status === 'verified' ? '✓ Terverifikasi' : 'Menunggu Verifikasi';
-  const sub = [umkm.category_name, statusLabel].filter(Boolean).join(' · ');
+  const statusLabel = umkm.status === 'verified' ? `✓ ${t('card.verified')}` : t('card.pending');
+  const sub = [translateCategory(umkm.category_name, umkm.category_slug), statusLabel].filter(Boolean).join(' · ');
   if (sub) {
     wrap.appendChild(el('p', { className: 'jl-popup__meta', text: sub }));
   }
   if (Number.isFinite(umkm.distance_km)) {
     wrap.appendChild(el('p', {
       className: 'jl-popup__meta jl-popup__dist',
-      text: `Jarak ± ${formatDistance(umkm.distance_km)}`,
+      text: t('card.distance', { dist: formatDistance(umkm.distance_km) }),
     }));
   }
   const routeUrl = buildRouteUrl(umkm.latitude, umkm.longitude);
@@ -55,15 +56,15 @@ function buildPopupNode(umkm, detailHref) {
     el('a', {
       className: 'btn btn--indigo btn--sm jl-popup__btn',
       href: detailHref,
-      text: 'Lihat detail',
+      text: t('card.detail'),
     }),
     el('a', {
       className: 'btn btn--secondary btn--sm jl-popup__btn',
       href: routeUrl,
       target: '_blank',
       rel: 'noopener noreferrer',
-      'aria-label': `Rute Google Maps ke ${umkm.name}`,
-      text: 'Rute',
+      'aria-label': `${t('card.route')}: ${umkm.name}`,
+      text: t('card.route'),
     }),
   ]);
   wrap.appendChild(actions);
@@ -87,15 +88,19 @@ export function createMapView(container, options = {}) {
   clearElement(container);
 
   // Banner offline / gagal muat tile
+  const offlineTitle = el('strong', { text: t('explorer.mapOfflineTitle') });
+  const offlineBody = el('span', { text: t('explorer.mapOfflineBody') });
   const offlineBanner = el('div', {
     className: 'map-offline-banner',
     role: 'status',
     'aria-live': 'polite',
     hidden: true,
-  }, [
-    el('strong', { text: 'Peta membutuhkan koneksi internet.' }),
-    el('span', { text: ' Daftar UMKM di samping tetap dapat dibaca dan digunakan sepenuhnya.' }),
-  ]);
+  }, [offlineTitle, offlineBody]);
+
+  window.addEventListener('jogjaloka:langchange', () => {
+    offlineTitle.textContent = t('explorer.mapOfflineTitle');
+    offlineBody.textContent = t('explorer.mapOfflineBody');
+  });
 
   const targetParent = statusContainer || container.parentElement;
   if (targetParent) {

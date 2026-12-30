@@ -282,12 +282,12 @@
 }
 
 .nav-lang-btn.is-active {
-  background-color: var(--color-secondary);
+  background-color: var(--color-primary);
   color: #ffffff;
 }
 
 html[data-theme="dark"] .nav-lang-btn.is-active {
-  background-color: #2b5080;
+  background-color: #b84c2e;
   color: #ffffff;
 }
 
